@@ -1,0 +1,381 @@
+{
+  "format": "math3d-scene",
+  "version": 1,
+  "dehydrated": {
+    "metadata": {
+      "title": "Solenoid magnetic field (simplified model, cross-section toggle)"
+    },
+    "sortableTree": {
+      "setup": [
+        "cameraFolder",
+        "axes"
+      ],
+      "cameraFolder": [
+        "camera"
+      ],
+      "axes": [
+        "axis-x",
+        "axis-y",
+        "axis-z",
+        "grid-xy",
+        "grid-yz",
+        "grid-zx"
+      ],
+      "root": [
+        "mainFolder"
+      ],
+      "mainFolder": [
+        "s01",
+        "b02",
+        "s03",
+        "v04",
+        "v05",
+        "v06",
+        "v07",
+        "v08",
+        "v09",
+        "v0a",
+        "v0b",
+        "v0c",
+        "v0d",
+        "v0e",
+        "v0f",
+        "v10",
+        "v11",
+        "v12",
+        "c13",
+        "p14",
+        "p15",
+        "p16",
+        "p17",
+        "p18",
+        "p19",
+        "p1a",
+        "f1b"
+      ]
+    },
+    "folders": {
+      "cameraFolder": {
+        "isCollapsed": true,
+        "isDropDisabled": true,
+        "isDragDisabled": true,
+        "description": "Camera Controls"
+      },
+      "axes": {
+        "isCollapsed": false,
+        "isDropDisabled": true,
+        "isDragDisabled": true,
+        "description": "Axes and Grids"
+      },
+      "mainFolder": {
+        "description": "Solenoid: B field, current slider, vertical cross-section"
+      }
+    },
+    "mathSymbols": {
+      "s01": {
+        "type": "VARIABLE_SLIDER",
+        "name": "Icur",
+        "value": null,
+        "min": "0.5",
+        "max": "5",
+        "description": "Current I (relative units; sets the field strength and the number of field lines)",
+        "isAnimating": false,
+        "speedMultiplier": 1
+      },
+      "b02": {
+        "type": "BOOLEAN_VARIABLE",
+        "name": "sliceOn",
+        "value": false,
+        "description": "Show vertical cross-section (plane x = 0)"
+      },
+      "s03": {
+        "type": "VARIABLE_SLIDER",
+        "name": "ph",
+        "value": null,
+        "min": "0",
+        "max": "1",
+        "description": "Charge animation phase (loops over one period)",
+        "isAnimating": true,
+        "speedMultiplier": 1
+      },
+      "v04": {
+        "type": "VARIABLE",
+        "name": "Rs",
+        "value": "1",
+        "description": "Solenoid radius R"
+      },
+      "v05": {
+        "type": "VARIABLE",
+        "name": "Lh",
+        "value": "\\frac{3}{2}\\cdot Rs",
+        "description": "Half-length L/2 of the solenoid (L = 3R)"
+      },
+      "v06": {
+        "type": "VARIABLE",
+        "name": "cq1",
+        "value": "\\cos\\left(\\frac{\\pi}{8}\\right)",
+        "description": "Quadrature node 1: cos of the azimuth angle pi/8"
+      },
+      "v07": {
+        "type": "VARIABLE",
+        "name": "cq2",
+        "value": "\\cos\\left(\\frac{3\\cdot \\pi}{8}\\right)",
+        "description": "Quadrature node 2: cos of the azimuth angle 3*pi/8"
+      },
+      "v08": {
+        "type": "VARIABLE",
+        "name": "cq3",
+        "value": "\\cos\\left(\\frac{5\\cdot \\pi}{8}\\right)",
+        "description": "Quadrature node 3: cos of the azimuth angle 5*pi/8"
+      },
+      "v09": {
+        "type": "VARIABLE",
+        "name": "cq4",
+        "value": "\\cos\\left(\\frac{7\\cdot \\pi}{8}\\right)",
+        "description": "Quadrature node 4: cos of the azimuth angle 7*pi/8"
+      },
+      "v0a": {
+        "type": "VARIABLE",
+        "name": "rh\\left(x,y\\right)",
+        "value": "\\sqrt{x^{2}+y^{2}+10^{\\left(-12\\right)}}",
+        "description": "Cylindrical radius rho (regularised on the axis)"
+      },
+      "v0b": {
+        "type": "VARIABLE",
+        "name": "bs\\left(x,y,c\\right)",
+        "value": "Rs^{2}+rh\\left(x,\\ y\\right)^{2}-2\\cdot Rs\\cdot rh\\left(x,\\ y\\right)\\cdot c",
+        "description": "b^2 = R^2 + rho^2 - 2 R rho cos(angle): squared distance to the current ring element"
+      },
+      "v0c": {
+        "type": "VARIABLE",
+        "name": "pz\\left(b2,w\\right)",
+        "value": "\\frac{w}{\\sqrt{b2+w^{2}}}",
+        "description": "Helper: w / sqrt(b^2 + w^2)"
+      },
+      "v0d": {
+        "type": "VARIABLE",
+        "name": "ash\\left(b2,w\\right)",
+        "value": "log\\left(\\frac{w}{\\sqrt{b2}}+\\sqrt{\\frac{w^{2}}{b2}+1}\\right)",
+        "description": "Helper: asinh(w / b) written with log"
+      },
+      "v0e": {
+        "type": "VARIABLE",
+        "name": "nt\\left(x,y,z,c\\right)",
+        "value": "\\left[c\\cdot \\left(\\frac{1}{\\sqrt{bs\\left(x,\\ y,\\ c\\right)+\\left(z+Lh\\right)^{2}}}-\\frac{1}{\\sqrt{bs\\left(x,\\ y,\\ c\\right)+\\left(z-Lh\\right)^{2}}}\\right),\\ c\\cdot \\left(ash\\left(bs\\left(x,\\ y,\\ c\\right),\\ z+Lh\\right)-ash\\left(bs\\left(x,\\ y,\\ c\\right),\\ z-Lh\\right)\\right),\\ \\frac{-c\\cdot \\left(rh\\left(x,\\ y\\right)-Rs\\cdot c\\right)}{bs\\left(x,\\ y,\\ c\\right)}\\cdot \\left(pz\\left(bs\\left(x,\\ y,\\ c\\right),\\ z+Lh\\right)-pz\\left(bs\\left(x,\\ y,\\ c\\right),\\ z-Lh\\right)\\right)\\right]",
+        "description": "One quadrature node: [dA/dz, A_phi, dA_phi/drho] contributions"
+      },
+      "v0f": {
+        "type": "VARIABLE",
+        "name": "Ssum\\left(x,y,z\\right)",
+        "value": "\\frac{\\left(nt\\left(x,\\ y,\\ z,\\ cq1\\right)+nt\\left(x,\\ y,\\ z,\\ cq2\\right)+nt\\left(x,\\ y,\\ z,\\ cq3\\right)+nt\\left(x,\\ y,\\ z,\\ cq4\\right)\\right)}{4}",
+        "description": "4-point quadrature sum over the azimuth: [dA/dz, A_phi, dA_phi/drho]"
+      },
+      "v10": {
+        "type": "VARIABLE",
+        "name": "Bfrom\\left(x,y,S\\right)",
+        "value": "\\left[\\frac{-x}{rh\\left(x,\\ y\\right)}\\cdot S\\left[1\\right],\\ \\frac{-y}{rh\\left(x,\\ y\\right)}\\cdot S\\left[1\\right],\\ \\frac{S\\left[2\\right]}{rh\\left(x,\\ y\\right)}+S\\left[3\\right]\\right]",
+        "description": "B = [-dA/dz * x/rho, -dA/dz * y/rho, A/rho + dA/drho] from the quadrature sums S"
+      },
+      "v11": {
+        "type": "VARIABLE",
+        "name": "Bsol\\left(x,y,z\\right)",
+        "value": "Bfrom\\left(x,\\ y,\\ Ssum\\left(x,\\ y,\\ z\\right)\\right)",
+        "description": "Magnetic field of the solenoid for unit current"
+      },
+      "v12": {
+        "type": "VARIABLE",
+        "name": "hel\\left(t\\right)",
+        "value": "\\left[Rs\\cdot \\cos\\left(t\\right),\\ Rs\\cdot \\sin\\left(t\\right),\\ -Lh+\\frac{2\\cdot Lh\\cdot t}{\\left(28\\cdot \\pi\\right)}\\right]",
+        "description": "Helical winding (14 turns), parameter t"
+      }
+    },
+    "mathGraphics": {
+      "camera": {
+        "type": "CAMERA",
+        "isOrthographic": false,
+        "isPanEnabled": false,
+        "isZoomEnabled": true,
+        "isRotateEnabled": true,
+        "useComputed": false,
+        "computedPosition": "\\left[7,\\ -7,\\ 4\\right]",
+        "computedLookAt": "\\left[0,\\ 0,\\ 0\\right]"
+      },
+      "axis-x": {
+        "type": "AXIS",
+        "label": "x",
+        "axis": "x",
+        "min": "-5",
+        "max": "5",
+        "scale": "1",
+        "color": "#808080",
+        "labelVisible": true,
+        "ticksVisible": true,
+        "size": "2",
+        "width": "1"
+      },
+      "axis-y": {
+        "type": "AXIS",
+        "label": "y",
+        "axis": "y",
+        "min": "-5",
+        "max": "5",
+        "scale": "1",
+        "color": "#808080",
+        "labelVisible": true,
+        "ticksVisible": true,
+        "size": "2",
+        "width": "1"
+      },
+      "axis-z": {
+        "type": "AXIS",
+        "label": "z",
+        "axis": "z",
+        "min": "-5",
+        "max": "5",
+        "scale": "1",
+        "color": "#808080",
+        "labelVisible": true,
+        "ticksVisible": true,
+        "size": "2",
+        "width": "1"
+      },
+      "grid-xy": {
+        "type": "GRID",
+        "axes": "xy",
+        "color": "#808080",
+        "width": "1/2",
+        "divisions": "\\left[10,\\ 10\\right]",
+        "snap": false,
+        "visible": true
+      },
+      "grid-yz": {
+        "type": "GRID",
+        "axes": "yz",
+        "color": "#808080",
+        "width": "1/2",
+        "divisions": "\\left[10,\\ 10\\right]",
+        "snap": false,
+        "visible": false
+      },
+      "grid-zx": {
+        "type": "GRID",
+        "axes": "zx",
+        "color": "#808080",
+        "width": "1/2",
+        "divisions": "\\left[10,\\ 10\\right]",
+        "snap": false,
+        "visible": false
+      },
+      "c13": {
+        "type": "PARAMETRIC_CURVE",
+        "description": "Winding (copper helix, 14 turns)",
+        "expr": "_f(t)=hel\\left(t\\right)",
+        "range": "\\left[0,\\ 28\\cdot \\pi\\right]",
+        "color": "#b87333",
+        "samples": "700",
+        "width": "4",
+        "size": "6",
+        "visible": true
+      },
+      "p14": {
+        "type": "POINT",
+        "description": "Moving charge 1",
+        "coords": "hel\\left(\\operatorname{mod}\\left(28\\cdot \\pi\\cdot \\left(ph+\\frac{0}{7}\\right),\\ 28\\cdot \\pi\\right)\\right)",
+        "color": "#ff1e42",
+        "size": "9",
+        "visible": true,
+        "labelVisible": false,
+        "label": ""
+      },
+      "p15": {
+        "type": "POINT",
+        "description": "Moving charge 2",
+        "coords": "hel\\left(\\operatorname{mod}\\left(28\\cdot \\pi\\cdot \\left(ph+\\frac{1}{7}\\right),\\ 28\\cdot \\pi\\right)\\right)",
+        "color": "#ff1e42",
+        "size": "9",
+        "visible": true,
+        "labelVisible": false,
+        "label": ""
+      },
+      "p16": {
+        "type": "POINT",
+        "description": "Moving charge 3",
+        "coords": "hel\\left(\\operatorname{mod}\\left(28\\cdot \\pi\\cdot \\left(ph+\\frac{2}{7}\\right),\\ 28\\cdot \\pi\\right)\\right)",
+        "color": "#ff1e42",
+        "size": "9",
+        "visible": true,
+        "labelVisible": false,
+        "label": ""
+      },
+      "p17": {
+        "type": "POINT",
+        "description": "Moving charge 4",
+        "coords": "hel\\left(\\operatorname{mod}\\left(28\\cdot \\pi\\cdot \\left(ph+\\frac{3}{7}\\right),\\ 28\\cdot \\pi\\right)\\right)",
+        "color": "#ff1e42",
+        "size": "9",
+        "visible": true,
+        "labelVisible": false,
+        "label": ""
+      },
+      "p18": {
+        "type": "POINT",
+        "description": "Moving charge 5",
+        "coords": "hel\\left(\\operatorname{mod}\\left(28\\cdot \\pi\\cdot \\left(ph+\\frac{4}{7}\\right),\\ 28\\cdot \\pi\\right)\\right)",
+        "color": "#ff1e42",
+        "size": "9",
+        "visible": true,
+        "labelVisible": false,
+        "label": ""
+      },
+      "p19": {
+        "type": "POINT",
+        "description": "Moving charge 6",
+        "coords": "hel\\left(\\operatorname{mod}\\left(28\\cdot \\pi\\cdot \\left(ph+\\frac{5}{7}\\right),\\ 28\\cdot \\pi\\right)\\right)",
+        "color": "#ff1e42",
+        "size": "9",
+        "visible": true,
+        "labelVisible": false,
+        "label": ""
+      },
+      "p1a": {
+        "type": "POINT",
+        "description": "Moving charge 7",
+        "coords": "hel\\left(\\operatorname{mod}\\left(28\\cdot \\pi\\cdot \\left(ph+\\frac{6}{7}\\right),\\ 28\\cdot \\pi\\right)\\right)",
+        "color": "#ff1e42",
+        "size": "9",
+        "visible": true,
+        "labelVisible": false,
+        "label": ""
+      },
+      "f1b": {
+        "type": "VECTOR_FIELD",
+        "description": "Magnetic field lines B (color = strength)",
+        "expr": "_f(x,y,z)=Icur\\cdot Bsol\\left(x,\\ y,\\ z\\right)",
+        "rangeX": "\\left[-4,\\ 4\\right]",
+        "rangeY": "\\left[-4,\\ 4\\right]",
+        "rangeZ": "\\left[-5,\\ 5\\right]",
+        "color": "rainbow",
+        "colorExpr": "_f(m)=\\frac{\\sqrt{m}\\cdot Icur}{5}",
+        "fieldLines": true,
+        "seedPlane": "\\left[3,\\ 0\\right]",
+        "lines": "round\\left(8\\cdot Icur\\right)",
+        "seeds": "",
+        "slice": "\\left[sliceOn\\cdot 1,\\ 0\\right]",
+        "sliceFrame": true,
+        "sliceHeatmap": true,
+        "seedPattern": "rings",
+        "samples": "\\left[1,\\ 13,\\ 17\\right]",
+        "scale": "1",
+        "width": "2",
+        "end": true,
+        "arrowCount": "2",
+        "size": "6",
+        "visible": true
+      }
+    },
+    "sliderValues": {
+      "s01": 3,
+      "s03": 0
+    }
+  }
+}

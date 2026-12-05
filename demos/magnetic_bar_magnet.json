@@ -1,0 +1,507 @@
+{
+  "format": "math3d-scene",
+  "version": 1,
+  "dehydrated": {
+    "metadata": {
+      "title": "Bar Magnet Magnetic Field (exact charged-face model, vertical cross-section toggle)"
+    },
+    "sortableTree": {
+      "setup": [
+        "cameraFolder",
+        "axes"
+      ],
+      "cameraFolder": [
+        "camera"
+      ],
+      "axes": [
+        "axis-x",
+        "axis-y",
+        "axis-z",
+        "grid-xy",
+        "grid-yz",
+        "grid-zx"
+      ],
+      "root": [
+        "mainFolder",
+        "magnetWallsFolder"
+      ],
+      "mainFolder": [
+        "s01",
+        "s02",
+        "s03",
+        "s04",
+        "b05",
+        "v06",
+        "v07",
+        "v08",
+        "v09",
+        "v0a",
+        "v0b",
+        "v0c",
+        "v0d",
+        "v0e",
+        "c19",
+        "p1a",
+        "p1b",
+        "f1c"
+      ],
+      "magnetWallsFolder": [
+        "m0f",
+        "m10",
+        "m11",
+        "m12",
+        "m13",
+        "m14",
+        "m15",
+        "m16",
+        "m17",
+        "m18"
+      ]
+    },
+    "folders": {
+      "cameraFolder": {
+        "isCollapsed": true,
+        "isDropDisabled": true,
+        "isDragDisabled": true,
+        "description": "Camera Controls"
+      },
+      "axes": {
+        "isCollapsed": false,
+        "isDropDisabled": true,
+        "isDragDisabled": true,
+        "description": "Axes and Grids"
+      },
+      "mainFolder": {
+        "description": "Bar Magnet: B = H + M closed loops, adjustable dimensions"
+      },
+      "magnetWallsFolder": {
+        "isCollapsed": true,
+        "description": "Magnet body walls (semi-transparent N/S halves)"
+      }
+    },
+    "mathSymbols": {
+      "s01": {
+        "type": "VARIABLE_SLIDER",
+        "name": "Br",
+        "value": null,
+        "min": "-4",
+        "max": "4",
+        "description": "Remanent magnetization B_r (T; sign flips N and S poles)",
+        "isAnimating": false,
+        "speedMultiplier": 1
+      },
+      "s02": {
+        "type": "VARIABLE_SLIDER",
+        "name": "mw",
+        "value": null,
+        "min": "1.2",
+        "max": "5",
+        "description": "Magnet width along x",
+        "isAnimating": false,
+        "speedMultiplier": 1
+      },
+      "s03": {
+        "type": "VARIABLE_SLIDER",
+        "name": "md",
+        "value": null,
+        "min": "1",
+        "max": "4.4",
+        "description": "Magnet depth along y",
+        "isAnimating": false,
+        "speedMultiplier": 1
+      },
+      "s04": {
+        "type": "VARIABLE_SLIDER",
+        "name": "mh",
+        "value": null,
+        "min": "1",
+        "max": "5",
+        "description": "Magnet height along z",
+        "isAnimating": false,
+        "speedMultiplier": 1
+      },
+      "b05": {
+        "type": "BOOLEAN_VARIABLE",
+        "name": "sliceOn",
+        "value": false,
+        "description": "Show vertical cross-section (plane y = 0)"
+      },
+      "v06": {
+        "type": "VARIABLE",
+        "name": "hx",
+        "value": "\\frac{mw}{2}",
+        "description": "Half-width along x"
+      },
+      "v07": {
+        "type": "VARIABLE",
+        "name": "hy",
+        "value": "\\frac{md}{2}",
+        "description": "Half-depth along y"
+      },
+      "v08": {
+        "type": "VARIABLE",
+        "name": "hz",
+        "value": "\\frac{mh}{2}",
+        "description": "Half-height along z"
+      },
+      "v09": {
+        "type": "VARIABLE",
+        "name": "sgnB",
+        "value": "sign\\left(Br+10^{\\left(-6\\right)}\\right)",
+        "description": "Polarity sign (+1: top N, -1: bottom N)"
+      },
+      "v0a": {
+        "type": "VARIABLE",
+        "name": "vreg\\left(w\\right)",
+        "value": "sign\\left(w+10^{\\left(-12\\right)}\\right)\\cdot \\max\\left(\\operatorname{abs}\\left(w\\right),\\ 10^{\\left(-6\\right)}\\right)",
+        "description": "Regularised normal distance to a pole face"
+      },
+      "v0b": {
+        "type": "VARIABLE",
+        "name": "fcT\\left(u,w,v\\right)",
+        "value": "\\left[-\\operatorname{arcsinh}\\left(\\frac{w}{\\sqrt{u^{2}+v^{2}+10^{\\left(-12\\right)}}}\\right),\\ -\\operatorname{arcsinh}\\left(\\frac{u}{\\sqrt{w^{2}+v^{2}+10^{\\left(-12\\right)}}}\\right),\\ \\arctan\\left(\\frac{u\\cdot w}{v\\cdot \\sqrt{u^{2}+w^{2}+v^{2}+10^{\\left(-12\\right)}}}\\right)\\right]",
+        "description": "Corner antiderivative term for uniformly charged rectangular pole face"
+      },
+      "v0c": {
+        "type": "VARIABLE",
+        "name": "fc\\left(x,y,zr\\right)",
+        "value": "\\frac{1}{4\\cdot \\pi}\\cdot \\left(fcT\\left(x-hx,\\ y-hy,\\ vreg\\left(zr\\right)\\right)-fcT\\left(x+hx,\\ y-hy,\\ vreg\\left(zr\\right)\\right)-fcT\\left(x-hx,\\ y+hy,\\ vreg\\left(zr\\right)\\right)+fcT\\left(x+hx,\\ y+hy,\\ vreg\\left(zr\\right)\\right)\\right)",
+        "description": "Magnetic field H of unit-charge rectangular pole face [-hx,hx]x[-hy,hy] at offset zr"
+      },
+      "v0d": {
+        "type": "VARIABLE",
+        "name": "inbox\\left(x,y,z\\right)",
+        "value": "\\max\\left(0,\\ sign\\left(hx-\\operatorname{abs}\\left(x\\right)\\right)\\right)\\cdot \\max\\left(0,\\ sign\\left(hy-\\operatorname{abs}\\left(y\\right)\\right)\\right)\\cdot \\max\\left(0,\\ sign\\left(hz-\\operatorname{abs}\\left(z\\right)\\right)\\right)",
+        "description": "Indicator (1 inside the magnet body, 0 outside)"
+      },
+      "v0e": {
+        "type": "VARIABLE",
+        "name": "Bbar\\left(x,y,z\\right)",
+        "value": "Br\\cdot \\left(fc\\left(x,\\ y,\\ z-hz\\right)-fc\\left(x,\\ y,\\ z+hz\\right)+\\left[0,\\ 0,\\ inbox\\left(x,\\ y,\\ z\\right)\\right]\\right)",
+        "description": "Exact total magnetic flux density B = H + M (continuous closed field lines)"
+      }
+    },
+    "mathGraphics": {
+      "camera": {
+        "type": "CAMERA",
+        "isOrthographic": false,
+        "isPanEnabled": false,
+        "isZoomEnabled": true,
+        "isRotateEnabled": true,
+        "useComputed": false,
+        "computedPosition": "\\left[8,\\ -8,\\ 5\\right]",
+        "computedLookAt": "\\left[0,\\ 0,\\ 0\\right]"
+      },
+      "axis-x": {
+        "type": "AXIS",
+        "label": "x",
+        "axis": "x",
+        "min": "-5",
+        "max": "5",
+        "scale": "1",
+        "color": "#808080",
+        "labelVisible": true,
+        "ticksVisible": true,
+        "size": "2",
+        "width": "1"
+      },
+      "axis-y": {
+        "type": "AXIS",
+        "label": "y",
+        "axis": "y",
+        "min": "-5",
+        "max": "5",
+        "scale": "1",
+        "color": "#808080",
+        "labelVisible": true,
+        "ticksVisible": true,
+        "size": "2",
+        "width": "1"
+      },
+      "axis-z": {
+        "type": "AXIS",
+        "label": "z",
+        "axis": "z",
+        "min": "-5",
+        "max": "5",
+        "scale": "1",
+        "color": "#808080",
+        "labelVisible": true,
+        "ticksVisible": true,
+        "size": "2",
+        "width": "1"
+      },
+      "grid-xy": {
+        "type": "GRID",
+        "axes": "xy",
+        "color": "#808080",
+        "width": "1/2",
+        "divisions": "\\left[10,\\ 10\\right]",
+        "snap": false,
+        "visible": true
+      },
+      "grid-yz": {
+        "type": "GRID",
+        "axes": "yz",
+        "color": "#808080",
+        "width": "1/2",
+        "divisions": "\\left[10,\\ 10\\right]",
+        "snap": false,
+        "visible": false
+      },
+      "grid-zx": {
+        "type": "GRID",
+        "axes": "zx",
+        "color": "#808080",
+        "width": "1/2",
+        "divisions": "\\left[10,\\ 10\\right]",
+        "snap": false,
+        "visible": false
+      },
+      "m0f": {
+        "type": "PARAMETRIC_SURFACE",
+        "description": "Top end face z = +hz",
+        "expr": "_f(u,v)=\\left[u\\cdot hx,\\ v\\cdot hy,\\ hz\\right]",
+        "rangeU": "\\left[-1,\\ 1\\right]",
+        "rangeV": "\\left[-1,\\ 1\\right]",
+        "color": "bluered",
+        "colorExpr": "_f(X,Y,Z,u,v)=0.9\\cdot \\max\\left(0,\\ sgnB\\right)+0.05",
+        "shaded": true,
+        "opacity": "0.34",
+        "uSamples": "4",
+        "vSamples": "4",
+        "gridU": "0",
+        "gridV": "0",
+        "gridOpacity": "0",
+        "gridWidth": "1",
+        "visible": true
+      },
+      "m10": {
+        "type": "PARAMETRIC_SURFACE",
+        "description": "Bottom end face z = -hz",
+        "expr": "_f(u,v)=\\left[u\\cdot hx,\\ v\\cdot hy,\\ -hz\\right]",
+        "rangeU": "\\left[-1,\\ 1\\right]",
+        "rangeV": "\\left[-1,\\ 1\\right]",
+        "color": "bluered",
+        "colorExpr": "_f(X,Y,Z,u,v)=0.9\\cdot \\max\\left(0,\\ -sgnB\\right)+0.05",
+        "shaded": true,
+        "opacity": "0.34",
+        "uSamples": "4",
+        "vSamples": "4",
+        "gridU": "0",
+        "gridV": "0",
+        "gridOpacity": "0",
+        "gridWidth": "1",
+        "visible": true
+      },
+      "m11": {
+        "type": "PARAMETRIC_SURFACE",
+        "description": "Right side wall (+x, upper pole half)",
+        "expr": "_f(u,v)=\\left[hx,\\ u\\cdot hy,\\ v\\cdot hz\\right]",
+        "rangeU": "\\left[-1,\\ 1\\right]",
+        "rangeV": "\\left[0,\\ 1\\right]",
+        "color": "bluered",
+        "colorExpr": "_f(X,Y,Z,u,v)=0.9\\cdot \\max\\left(0,\\ sgnB\\right)+0.05",
+        "shaded": true,
+        "opacity": "0.34",
+        "uSamples": "4",
+        "vSamples": "4",
+        "gridU": "0",
+        "gridV": "0",
+        "gridOpacity": "0",
+        "gridWidth": "1",
+        "visible": true
+      },
+      "m12": {
+        "type": "PARAMETRIC_SURFACE",
+        "description": "Left side wall (-x, upper pole half)",
+        "expr": "_f(u,v)=\\left[-hx,\\ u\\cdot hy,\\ v\\cdot hz\\right]",
+        "rangeU": "\\left[-1,\\ 1\\right]",
+        "rangeV": "\\left[0,\\ 1\\right]",
+        "color": "bluered",
+        "colorExpr": "_f(X,Y,Z,u,v)=0.9\\cdot \\max\\left(0,\\ sgnB\\right)+0.05",
+        "shaded": true,
+        "opacity": "0.34",
+        "uSamples": "4",
+        "vSamples": "4",
+        "gridU": "0",
+        "gridV": "0",
+        "gridOpacity": "0",
+        "gridWidth": "1",
+        "visible": true
+      },
+      "m13": {
+        "type": "PARAMETRIC_SURFACE",
+        "description": "Back side wall (+y, upper pole half)",
+        "expr": "_f(u,v)=\\left[u\\cdot hx,\\ hy,\\ v\\cdot hz\\right]",
+        "rangeU": "\\left[-1,\\ 1\\right]",
+        "rangeV": "\\left[0,\\ 1\\right]",
+        "color": "bluered",
+        "colorExpr": "_f(X,Y,Z,u,v)=0.9\\cdot \\max\\left(0,\\ sgnB\\right)+0.05",
+        "shaded": true,
+        "opacity": "0.34",
+        "uSamples": "4",
+        "vSamples": "4",
+        "gridU": "0",
+        "gridV": "0",
+        "gridOpacity": "0",
+        "gridWidth": "1",
+        "visible": true
+      },
+      "m14": {
+        "type": "PARAMETRIC_SURFACE",
+        "description": "Front side wall (-y, upper pole half)",
+        "expr": "_f(u,v)=\\left[u\\cdot hx,\\ -hy,\\ v\\cdot hz\\right]",
+        "rangeU": "\\left[-1,\\ 1\\right]",
+        "rangeV": "\\left[0,\\ 1\\right]",
+        "color": "bluered",
+        "colorExpr": "_f(X,Y,Z,u,v)=0.9\\cdot \\max\\left(0,\\ sgnB\\right)+0.05",
+        "shaded": true,
+        "opacity": "0.34",
+        "uSamples": "4",
+        "vSamples": "4",
+        "gridU": "0",
+        "gridV": "0",
+        "gridOpacity": "0",
+        "gridWidth": "1",
+        "visible": true
+      },
+      "m15": {
+        "type": "PARAMETRIC_SURFACE",
+        "description": "Right side wall (+x, lower pole half)",
+        "expr": "_f(u,v)=\\left[hx,\\ u\\cdot hy,\\ v\\cdot hz\\right]",
+        "rangeU": "\\left[-1,\\ 1\\right]",
+        "rangeV": "\\left[-1,\\ 0\\right]",
+        "color": "bluered",
+        "colorExpr": "_f(X,Y,Z,u,v)=0.9\\cdot \\max\\left(0,\\ -sgnB\\right)+0.05",
+        "shaded": true,
+        "opacity": "0.34",
+        "uSamples": "4",
+        "vSamples": "4",
+        "gridU": "0",
+        "gridV": "0",
+        "gridOpacity": "0",
+        "gridWidth": "1",
+        "visible": true
+      },
+      "m16": {
+        "type": "PARAMETRIC_SURFACE",
+        "description": "Left side wall (-x, lower pole half)",
+        "expr": "_f(u,v)=\\left[-hx,\\ u\\cdot hy,\\ v\\cdot hz\\right]",
+        "rangeU": "\\left[-1,\\ 1\\right]",
+        "rangeV": "\\left[-1,\\ 0\\right]",
+        "color": "bluered",
+        "colorExpr": "_f(X,Y,Z,u,v)=0.9\\cdot \\max\\left(0,\\ -sgnB\\right)+0.05",
+        "shaded": true,
+        "opacity": "0.34",
+        "uSamples": "4",
+        "vSamples": "4",
+        "gridU": "0",
+        "gridV": "0",
+        "gridOpacity": "0",
+        "gridWidth": "1",
+        "visible": true
+      },
+      "m17": {
+        "type": "PARAMETRIC_SURFACE",
+        "description": "Back side wall (+y, lower pole half)",
+        "expr": "_f(u,v)=\\left[u\\cdot hx,\\ hy,\\ v\\cdot hz\\right]",
+        "rangeU": "\\left[-1,\\ 1\\right]",
+        "rangeV": "\\left[-1,\\ 0\\right]",
+        "color": "bluered",
+        "colorExpr": "_f(X,Y,Z,u,v)=0.9\\cdot \\max\\left(0,\\ -sgnB\\right)+0.05",
+        "shaded": true,
+        "opacity": "0.34",
+        "uSamples": "4",
+        "vSamples": "4",
+        "gridU": "0",
+        "gridV": "0",
+        "gridOpacity": "0",
+        "gridWidth": "1",
+        "visible": true
+      },
+      "m18": {
+        "type": "PARAMETRIC_SURFACE",
+        "description": "Front side wall (-y, lower pole half)",
+        "expr": "_f(u,v)=\\left[u\\cdot hx,\\ -hy,\\ v\\cdot hz\\right]",
+        "rangeU": "\\left[-1,\\ 1\\right]",
+        "rangeV": "\\left[-1,\\ 0\\right]",
+        "color": "bluered",
+        "colorExpr": "_f(X,Y,Z,u,v)=0.9\\cdot \\max\\left(0,\\ -sgnB\\right)+0.05",
+        "shaded": true,
+        "opacity": "0.34",
+        "uSamples": "4",
+        "vSamples": "4",
+        "gridU": "0",
+        "gridV": "0",
+        "gridOpacity": "0",
+        "gridWidth": "1",
+        "visible": true
+      },
+      "c19": {
+        "type": "VECTOR",
+        "description": "Magnetization M direction (S -> N)",
+        "components": "\\left[0,\\ 0,\\ sgnB\\cdot hz\\right]",
+        "tail": "\\left[0,\\ 0,\\ -sgnB\\cdot \\frac{hz}{2}\\right]",
+        "color": "#dc2626",
+        "size": "6",
+        "width": "3",
+        "end": true,
+        "label": "M",
+        "labelVisible": true,
+        "visible": true
+      },
+      "p1a": {
+        "type": "POINT",
+        "description": "North pole (N)",
+        "coords": "\\left[0,\\ 0,\\ sgnB\\cdot 0.65\\cdot hz\\right]",
+        "color": "#dc2626",
+        "size": "14",
+        "visible": true,
+        "labelVisible": true,
+        "label": "N"
+      },
+      "p1b": {
+        "type": "POINT",
+        "description": "South pole (S)",
+        "coords": "\\left[0,\\ 0,\\ -sgnB\\cdot 0.65\\cdot hz\\right]",
+        "color": "#2563eb",
+        "size": "14",
+        "visible": true,
+        "labelVisible": true,
+        "label": "S"
+      },
+      "f1c": {
+        "type": "VECTOR_FIELD",
+        "description": "Magnetic field lines B (flux-seeded through midplane)",
+        "expr": "_f(x,y,z)=Bbar\\left(x,\\ y,\\ z\\right)",
+        "rangeX": "\\left[-5,\\ 5\\right]",
+        "rangeY": "\\left[-5,\\ 5\\right]",
+        "rangeZ": "\\left[-5,\\ 5\\right]",
+        "color": "rainbow",
+        "colorExpr": "_f(m)=\\frac{\\sqrt{m}\\cdot \\operatorname{abs}\\left(Br\\right)}{4}",
+        "fieldLines": true,
+        "seedPlane": "\\left[3\\cdot sgnB,\\ 0\\right]",
+        "lines": "\\left[round\\left(3+0.5\\cdot \\operatorname{abs}\\left(Br\\right)\\right),\\ round\\left(3+0.5\\cdot \\operatorname{abs}\\left(Br\\right)\\right)\\right]",
+        "seeds": "",
+        "slice": "\\left[sliceOn\\cdot 2,\\ 0\\right]",
+        "sliceFrame": true,
+        "sliceHeatmap": true,
+        "seedPattern": "grid",
+        "samples": "\\left[4,\\ 4,\\ 3\\right]",
+        "scale": "1",
+        "width": "2",
+        "end": true,
+        "arrowCount": "2",
+        "size": "6",
+        "visible": true
+      }
+    },
+    "sliderValues": {
+      "s01": 4,
+      "s02": 2.6,
+      "s03": 2,
+      "s04": 4
+    }
+  }
+}

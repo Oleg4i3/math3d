@@ -1,0 +1,429 @@
+{
+  "format": "math3d-scene",
+  "version": 1,
+  "dehydrated": {
+    "metadata": {
+      "title": "Charged Cylinder Electric Field (analytical + quadrature model, vertical cross-section toggle)"
+    },
+    "sortableTree": {
+      "setup": [
+        "cameraFolder",
+        "axes"
+      ],
+      "cameraFolder": [
+        "camera"
+      ],
+      "axes": [
+        "axis-x",
+        "axis-y",
+        "axis-z",
+        "grid-xy",
+        "grid-yz",
+        "grid-zx"
+      ],
+      "root": [
+        "mainFolder"
+      ],
+      "mainFolder": [
+        "s01",
+        "s02",
+        "s03",
+        "b04",
+        "s05",
+        "v06",
+        "v07",
+        "v08",
+        "v09",
+        "v0a",
+        "v0b",
+        "v0c",
+        "v0d",
+        "v0e",
+        "v0f",
+        "v10",
+        "v11",
+        "v12",
+        "v13",
+        "v14",
+        "v15",
+        "v16",
+        "m17",
+        "m18",
+        "m19",
+        "i1a",
+        "i1b",
+        "f1c"
+      ]
+    },
+    "folders": {
+      "cameraFolder": {
+        "isCollapsed": true,
+        "isDropDisabled": true,
+        "isDragDisabled": true,
+        "description": "Camera Controls"
+      },
+      "axes": {
+        "isCollapsed": false,
+        "isDropDisabled": true,
+        "isDragDisabled": true,
+        "description": "Axes and Grids"
+      },
+      "mainFolder": {
+        "description": "Charged Cylinder: E(r), V(r), side + end-cap seeding, slice y = 0"
+      }
+    },
+    "mathSymbols": {
+      "s01": {
+        "type": "VARIABLE_SLIDER",
+        "name": "Q_{tot}",
+        "value": null,
+        "min": "-5",
+        "max": "5",
+        "description": "Total charge Q (microC)",
+        "isAnimating": false,
+        "speedMultiplier": 1
+      },
+      "s02": {
+        "type": "VARIABLE_SLIDER",
+        "name": "L_{c}",
+        "value": null,
+        "min": "2",
+        "max": "7.6",
+        "description": "Cylinder length L",
+        "isAnimating": false,
+        "speedMultiplier": 1
+      },
+      "s03": {
+        "type": "VARIABLE_SLIDER",
+        "name": "R_{c}",
+        "value": null,
+        "min": "0.25",
+        "max": "0.8",
+        "description": "Cylinder radius R",
+        "isAnimating": false,
+        "speedMultiplier": 1
+      },
+      "b04": {
+        "type": "BOOLEAN_VARIABLE",
+        "name": "sliceOn",
+        "value": false,
+        "description": "Show vertical cross-section (plane y = 0)"
+      },
+      "s05": {
+        "type": "VARIABLE_SLIDER",
+        "name": "V_{iso}",
+        "value": null,
+        "min": "0.3",
+        "max": "4",
+        "description": "Equipotential magnitude |V| (toggle implicit surfaces below)",
+        "isAnimating": false,
+        "speedMultiplier": 1
+      },
+      "v06": {
+        "type": "VARIABLE",
+        "name": "Lh",
+        "value": "\\frac{L_{c}}{2}",
+        "description": "Half-length L/2"
+      },
+      "v07": {
+        "type": "VARIABLE",
+        "name": "cq1",
+        "value": "\\cos\\left(\\frac{\\pi}{8}\\right)",
+        "description": "Azimuth quadrature node 1"
+      },
+      "v08": {
+        "type": "VARIABLE",
+        "name": "cq2",
+        "value": "\\cos\\left(\\frac{3\\cdot \\pi}{8}\\right)",
+        "description": "Azimuth quadrature node 2"
+      },
+      "v09": {
+        "type": "VARIABLE",
+        "name": "cq3",
+        "value": "\\cos\\left(\\frac{5\\cdot \\pi}{8}\\right)",
+        "description": "Azimuth quadrature node 3"
+      },
+      "v0a": {
+        "type": "VARIABLE",
+        "name": "cq4",
+        "value": "\\cos\\left(\\frac{7\\cdot \\pi}{8}\\right)",
+        "description": "Azimuth quadrature node 4"
+      },
+      "v0b": {
+        "type": "VARIABLE",
+        "name": "rh\\left(x,y\\right)",
+        "value": "\\sqrt{x^{2}+y^{2}+10^{\\left(-12\\right)}}",
+        "description": "Cylindrical radius rho (regularised on z axis)"
+      },
+      "v0c": {
+        "type": "VARIABLE",
+        "name": "bs\\left(x,y,r0,c\\right)",
+        "value": "r0^{2}+rh\\left(x,\\ y\\right)^{2}-2\\cdot r0\\cdot rh\\left(x,\\ y\\right)\\cdot c",
+        "description": "Squared transverse distance to ring element at radius r0"
+      },
+      "v0d": {
+        "type": "VARIABLE",
+        "name": "pz\\left(b2,w\\right)",
+        "value": "\\frac{w}{\\sqrt{b2+w^{2}}}",
+        "description": "Helper w / sqrt(b^2 + w^2)"
+      },
+      "v0e": {
+        "type": "VARIABLE",
+        "name": "ash\\left(b2,w\\right)",
+        "value": "log\\left(\\frac{w}{\\sqrt{b2}}+\\sqrt{\\frac{w^{2}}{b2}+1}\\right)",
+        "description": "Helper asinh(w / b)"
+      },
+      "v0f": {
+        "type": "VARIABLE",
+        "name": "shN\\left(x,y,z,c\\right)",
+        "value": "\\left[\\frac{rh\\left(x,\\ y\\right)-R_{c}\\cdot c}{bs\\left(x,\\ y,\\ R_{c},\\ c\\right)}\\cdot \\left(pz\\left(bs\\left(x,\\ y,\\ R_{c},\\ c\\right),\\ z+Lh\\right)-pz\\left(bs\\left(x,\\ y,\\ R_{c},\\ c\\right),\\ z-Lh\\right)\\right),\\ \\frac{1}{\\sqrt{bs\\left(x,\\ y,\\ R_{c},\\ c\\right)+\\left(z-Lh\\right)^{2}}}-\\frac{1}{\\sqrt{bs\\left(x,\\ y,\\ R_{c},\\ c\\right)+\\left(z+Lh\\right)^{2}}},\\ ash\\left(bs\\left(x,\\ y,\\ R_{c},\\ c\\right),\\ z+Lh\\right)-ash\\left(bs\\left(x,\\ y,\\ R_{c},\\ c\\right),\\ z-Lh\\right)\\right]",
+        "description": "Quadrature node for side wall [E_rho, E_z, V]"
+      },
+      "v10": {
+        "type": "VARIABLE",
+        "name": "rgN\\left(x,y,z,r0,z0,c\\right)",
+        "value": "\\left[\\frac{rh\\left(x,\\ y\\right)-r0\\cdot c}{\\left(bs\\left(x,\\ y,\\ r0,\\ c\\right)+\\left(z-z0\\right)^{2}+10^{\\left(-4\\right)}\\right)^{\\frac{3}{2}}},\\ \\frac{z-z0}{\\left(bs\\left(x,\\ y,\\ r0,\\ c\\right)+\\left(z-z0\\right)^{2}+10^{\\left(-4\\right)}\\right)^{\\frac{3}{2}}},\\ \\frac{1}{\\sqrt{bs\\left(x,\\ y,\\ r0,\\ c\\right)+\\left(z-z0\\right)^{2}+10^{\\left(-4\\right)}}}\\right]",
+        "description": "Quadrature node for end-cap ring at (r0, z0) [E_rho, E_z, V]"
+      },
+      "v11": {
+        "type": "VARIABLE",
+        "name": "totN\\left(x,y,z,c\\right)",
+        "value": "\\frac{R_{c}}{R_{c}+L_{c}}\\cdot \\left(rgN\\left(x,\\ y,\\ z,\\ 0.65\\cdot R_{c},\\ Lh,\\ c\\right)+rgN\\left(x,\\ y,\\ z,\\ 0.65\\cdot R_{c},\\ -Lh,\\ c\\right)\\right)+\\frac{1}{R_{c}+L_{c}}\\cdot shN\\left(x,\\ y,\\ z,\\ c\\right)",
+        "description": "Combined side-wall and end-cap contributions per unit charge"
+      },
+      "v12": {
+        "type": "VARIABLE",
+        "name": "Ssum\\left(x,y,z\\right)",
+        "value": "\\frac{Q_{tot}}{4}\\cdot \\left(totN\\left(x,\\ y,\\ z,\\ cq1\\right)+totN\\left(x,\\ y,\\ z,\\ cq2\\right)+totN\\left(x,\\ y,\\ z,\\ cq3\\right)+totN\\left(x,\\ y,\\ z,\\ cq4\\right)\\right)",
+        "description": "4-point azimuthal quadrature sum [E_rho, E_z, V]"
+      },
+      "v13": {
+        "type": "VARIABLE",
+        "name": "outCyl\\left(x,y,z\\right)",
+        "value": "1-\\max\\left(0,\\ sign\\left(R_{c}-rh\\left(x,\\ y\\right)\\right)\\right)\\cdot \\max\\left(0,\\ sign\\left(Lh-\\operatorname{abs}\\left(z\\right)\\right)\\right)",
+        "description": "Zero inside the conducting cylinder (rho < Rc and |z| < Lh), 1 outside"
+      },
+      "v14": {
+        "type": "VARIABLE",
+        "name": "Ecyl\\left(x,y,z\\right)",
+        "value": "outCyl\\left(x,\\ y,\\ z\\right)\\cdot \\left[\\frac{x}{rh\\left(x,\\ y\\right)}\\cdot Ssum\\left(x,\\ y,\\ z\\right)\\left[1\\right],\\ \\frac{y}{rh\\left(x,\\ y\\right)}\\cdot Ssum\\left(x,\\ y,\\ z\\right)\\left[1\\right],\\ Ssum\\left(x,\\ y,\\ z\\right)\\left[2\\right]\\right]",
+        "description": "Electrostatic field E(x, y, z) of the charged cylinder"
+      },
+      "v15": {
+        "type": "VARIABLE",
+        "name": "Vcyl\\left(x,y,z\\right)",
+        "value": "Ssum\\left(x,\\ y,\\ z\\right)\\left[3\\right]",
+        "description": "Electrostatic potential V(x, y, z)"
+      },
+      "v16": {
+        "type": "VARIABLE",
+        "name": "ringS\\left(rr,zz\\right)",
+        "value": "\\left[\\left[rr,\\ 0,\\ zz\\right],\\ \\left[rr\\cdot 0.7071,\\ rr\\cdot 0.7071,\\ zz\\right],\\ \\left[0,\\ rr,\\ zz\\right],\\ \\left[-rr\\cdot 0.7071,\\ rr\\cdot 0.7071,\\ zz\\right],\\ \\left[-rr,\\ 0,\\ zz\\right],\\ \\left[-rr\\cdot 0.7071,\\ -rr\\cdot 0.7071,\\ zz\\right],\\ \\left[0,\\ -rr,\\ zz\\right],\\ \\left[rr\\cdot 0.7071,\\ -rr\\cdot 0.7071,\\ zz\\right]\\right]",
+        "description": "8 azimuthal seed points at radius rr and height zz"
+      }
+    },
+    "mathGraphics": {
+      "camera": {
+        "type": "CAMERA",
+        "isOrthographic": false,
+        "isPanEnabled": false,
+        "isZoomEnabled": true,
+        "isRotateEnabled": true,
+        "useComputed": false,
+        "computedPosition": "\\left[7,\\ -8.5,\\ 4.5\\right]",
+        "computedLookAt": "\\left[0,\\ 0,\\ 0\\right]"
+      },
+      "axis-x": {
+        "type": "AXIS",
+        "label": "x",
+        "axis": "x",
+        "min": "-6",
+        "max": "6",
+        "scale": "1",
+        "color": "#808080",
+        "labelVisible": true,
+        "ticksVisible": true,
+        "size": "2",
+        "width": "1"
+      },
+      "axis-y": {
+        "type": "AXIS",
+        "label": "y",
+        "axis": "y",
+        "min": "-6",
+        "max": "6",
+        "scale": "1",
+        "color": "#808080",
+        "labelVisible": true,
+        "ticksVisible": true,
+        "size": "2",
+        "width": "1"
+      },
+      "axis-z": {
+        "type": "AXIS",
+        "label": "z",
+        "axis": "z",
+        "min": "-6",
+        "max": "6",
+        "scale": "1",
+        "color": "#808080",
+        "labelVisible": true,
+        "ticksVisible": true,
+        "size": "2",
+        "width": "1"
+      },
+      "grid-xy": {
+        "type": "GRID",
+        "axes": "xy",
+        "color": "#808080",
+        "width": "1/2",
+        "divisions": "\\left[12,\\ 12\\right]",
+        "snap": false,
+        "visible": true
+      },
+      "grid-yz": {
+        "type": "GRID",
+        "axes": "yz",
+        "color": "#808080",
+        "width": "1/2",
+        "divisions": "\\left[12,\\ 12\\right]",
+        "snap": false,
+        "visible": false
+      },
+      "grid-zx": {
+        "type": "GRID",
+        "axes": "zx",
+        "color": "#808080",
+        "width": "1/2",
+        "divisions": "\\left[12,\\ 12\\right]",
+        "snap": false,
+        "visible": false
+      },
+      "m17": {
+        "type": "PARAMETRIC_SURFACE",
+        "description": "Charged cylinder side wall (red: +, blue: -)",
+        "expr": "_f(u,v)=\\left[R_{c}\\cdot \\cos\\left(u\\right),\\ R_{c}\\cdot \\sin\\left(u\\right),\\ v\\cdot Lh\\right]",
+        "rangeU": "\\left[0,\\ 2\\cdot \\pi\\right]",
+        "rangeV": "\\left[-1,\\ 1\\right]",
+        "color": "bluered",
+        "colorExpr": "_f(X,Y,Z,u,v)=0.9\\cdot \\max\\left(0,\\ sign\\left(Q_{tot}+10^{\\left(-6\\right)}\\right)\\right)+0.05",
+        "shaded": true,
+        "opacity": "0.52",
+        "uSamples": "24",
+        "vSamples": "12",
+        "gridU": "8",
+        "gridV": "6",
+        "gridOpacity": "0.35",
+        "gridWidth": "1",
+        "visible": true
+      },
+      "m18": {
+        "type": "PARAMETRIC_SURFACE",
+        "description": "Top end cap",
+        "expr": "_f(u,v)=\\left[v\\cdot R_{c}\\cdot \\cos\\left(u\\right),\\ v\\cdot R_{c}\\cdot \\sin\\left(u\\right),\\ Lh\\right]",
+        "rangeU": "\\left[0,\\ 2\\cdot \\pi\\right]",
+        "rangeV": "\\left[0,\\ 1\\right]",
+        "color": "bluered",
+        "colorExpr": "_f(X,Y,Z,u,v)=0.9\\cdot \\max\\left(0,\\ sign\\left(Q_{tot}+10^{\\left(-6\\right)}\\right)\\right)+0.05",
+        "shaded": true,
+        "opacity": "0.55",
+        "uSamples": "24",
+        "vSamples": "4",
+        "gridU": "0",
+        "gridV": "0",
+        "gridOpacity": "0",
+        "gridWidth": "1",
+        "visible": true
+      },
+      "m19": {
+        "type": "PARAMETRIC_SURFACE",
+        "description": "Bottom end cap",
+        "expr": "_f(u,v)=\\left[v\\cdot R_{c}\\cdot \\cos\\left(u\\right),\\ v\\cdot R_{c}\\cdot \\sin\\left(u\\right),\\ -Lh\\right]",
+        "rangeU": "\\left[0,\\ 2\\cdot \\pi\\right]",
+        "rangeV": "\\left[0,\\ 1\\right]",
+        "color": "bluered",
+        "colorExpr": "_f(X,Y,Z,u,v)=0.9\\cdot \\max\\left(0,\\ sign\\left(Q_{tot}+10^{\\left(-6\\right)}\\right)\\right)+0.05",
+        "shaded": true,
+        "opacity": "0.55",
+        "uSamples": "24",
+        "vSamples": "4",
+        "gridU": "0",
+        "gridV": "0",
+        "gridOpacity": "0",
+        "gridWidth": "1",
+        "visible": true
+      },
+      "i1a": {
+        "type": "IMPLICIT_SURFACE",
+        "description": "Positive equipotential surface V = +Viso",
+        "lhs": "_f(x,y,z)=Vcyl\\left(x,\\ y,\\ z\\right)",
+        "rhs": "_f(x,y,z)=V_{iso}",
+        "rangeX": "\\left[-5,\\ 5\\right]",
+        "rangeY": "\\left[-5,\\ 5\\right]",
+        "rangeZ": "\\left[-5,\\ 5\\right]",
+        "color": "#ef4444",
+        "shaded": true,
+        "opacity": "0.24",
+        "samples": "24",
+        "smooth": "1",
+        "gridX": "6",
+        "gridY": "6",
+        "gridZ": "6",
+        "gridOpacity": "0.3",
+        "gridWidth": "1",
+        "visible": false
+      },
+      "i1b": {
+        "type": "IMPLICIT_SURFACE",
+        "description": "Negative equipotential surface V = -Viso",
+        "lhs": "_f(x,y,z)=Vcyl\\left(x,\\ y,\\ z\\right)",
+        "rhs": "_f(x,y,z)=-V_{iso}",
+        "rangeX": "\\left[-5,\\ 5\\right]",
+        "rangeY": "\\left[-5,\\ 5\\right]",
+        "rangeZ": "\\left[-5,\\ 5\\right]",
+        "color": "#3b82f6",
+        "shaded": true,
+        "opacity": "0.24",
+        "samples": "24",
+        "smooth": "1",
+        "gridX": "6",
+        "gridY": "6",
+        "gridZ": "6",
+        "gridOpacity": "0.3",
+        "gridWidth": "1",
+        "visible": false
+      },
+      "f1c": {
+        "type": "VECTOR_FIELD",
+        "description": "Electric field lines E (color = strength)",
+        "expr": "_f(x,y,z)=Ecyl\\left(x,\\ y,\\ z\\right)",
+        "rangeX": "\\left[-6,\\ 6\\right]",
+        "rangeY": "\\left[-6,\\ 6\\right]",
+        "rangeZ": "\\left[-6,\\ 6\\right]",
+        "color": "rainbow",
+        "colorExpr": "_f(m)=m^{0.35}",
+        "fieldLines": true,
+        "seedPlane": "",
+        "lines": "36",
+        "seeds": "concat\\left(ringS\\left(R_{c}+0.06,\\ -0.78\\cdot Lh\\right),\\ ringS\\left(R_{c}+0.06,\\ -0.40\\cdot Lh\\right),\\ ringS\\left(R_{c}+0.06,\\ 0\\right),\\ ringS\\left(R_{c}+0.06,\\ 0.40\\cdot Lh\\right),\\ ringS\\left(R_{c}+0.06,\\ 0.78\\cdot Lh\\right),\\ \\left[\\left[0,\\ 0,\\ Lh+0.06\\right],\\ \\left[0,\\ 0,\\ -Lh-0.06\\right],\\ \\left[0.65\\cdot R_{c},\\ 0,\\ Lh+0.06\\right],\\ \\left[-0.65\\cdot R_{c},\\ 0,\\ Lh+0.06\\right],\\ \\left[0.65\\cdot R_{c},\\ 0,\\ -Lh-0.06\\right],\\ \\left[-0.65\\cdot R_{c},\\ 0,\\ -Lh-0.06\\right]\\right],\\ 1\\right)",
+        "slice": "\\left[sliceOn\\cdot 2,\\ 0\\right]",
+        "sliceFrame": true,
+        "sliceHeatmap": true,
+        "seedPattern": "grid",
+        "samples": "\\left[4,\\ 4,\\ 3\\right]",
+        "scale": "1",
+        "width": "2",
+        "end": true,
+        "arrowCount": "2",
+        "size": "6",
+        "visible": true
+      }
+    },
+    "sliderValues": {
+      "s01": 3.5,
+      "s02": 4.6,
+      "s03": 0.35,
+      "s05": 1.2
+    }
+  }
+}

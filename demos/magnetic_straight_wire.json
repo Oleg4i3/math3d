@@ -1,0 +1,374 @@
+{
+  "format": "math3d-scene",
+  "version": 1,
+  "dehydrated": {
+    "metadata": {
+      "title": "Straight Wire Magnetic Field (Biot-Savart, horizontal cross-section toggle)"
+    },
+    "sortableTree": {
+      "setup": [
+        "cameraFolder",
+        "axes"
+      ],
+      "cameraFolder": [
+        "camera"
+      ],
+      "axes": [
+        "axis-x",
+        "axis-y",
+        "axis-z",
+        "grid-xy",
+        "grid-yz",
+        "grid-zx"
+      ],
+      "root": [
+        "mainFolder"
+      ],
+      "mainFolder": [
+        "s01",
+        "b02",
+        "s03",
+        "s04",
+        "v05",
+        "v06",
+        "v07",
+        "v11",
+        "v12",
+        "v13",
+        "v14",
+        "v15",
+        "v16",
+        "v17",
+        "v18",
+        "m08",
+        "p09",
+        "p0a",
+        "p0b",
+        "p0c",
+        "p0d",
+        "p0e",
+        "w0f",
+        "f10"
+      ]
+    },
+    "folders": {
+      "cameraFolder": {
+        "isCollapsed": true,
+        "isDropDisabled": true,
+        "isDragDisabled": true,
+        "description": "Camera Controls"
+      },
+      "axes": {
+        "isCollapsed": false,
+        "isDropDisabled": true,
+        "isDragDisabled": true,
+        "description": "Axes and Grids"
+      },
+      "mainFolder": {
+        "description": "Straight Wire: B(r) ~ I/r, logarithmic radial & staggered 3D seeding, slice z = zSlice"
+      }
+    },
+    "mathSymbols": {
+      "s01": {
+        "type": "VARIABLE_SLIDER",
+        "name": "Icur",
+        "value": null,
+        "min": "-10",
+        "max": "10",
+        "description": "Current I (A; sign sets current direction along z, magnitude sets field strength and line density)",
+        "isAnimating": false,
+        "speedMultiplier": 1
+      },
+      "b02": {
+        "type": "BOOLEAN_VARIABLE",
+        "name": "sliceOn",
+        "value": false,
+        "description": "Show horizontal cross-section (plane z = zSlice)"
+      },
+      "s03": {
+        "type": "VARIABLE_SLIDER",
+        "name": "zSlice",
+        "value": null,
+        "min": "-4",
+        "max": "4",
+        "description": "Horizontal slice height z",
+        "isAnimating": false,
+        "speedMultiplier": 1
+      },
+      "s04": {
+        "type": "VARIABLE_SLIDER",
+        "name": "ph",
+        "value": null,
+        "min": "0",
+        "max": "1",
+        "description": "Charge animation phase (loops over one period)",
+        "isAnimating": true,
+        "speedMultiplier": 1
+      },
+      "v05": {
+        "type": "VARIABLE",
+        "name": "Rw",
+        "value": "0.24",
+        "description": "Conductor radius"
+      },
+      "v06": {
+        "type": "VARIABLE",
+        "name": "sgnI",
+        "value": "sign\\left(Icur+10^{\\left(-6\\right)}\\right)",
+        "description": "Current direction (+1 along +z, -1 along -z)"
+      },
+      "v07": {
+        "type": "VARIABLE",
+        "name": "Bwire\\left(x,y,z\\right)",
+        "value": "\\frac{0.12\\cdot Icur}{x^{2}+y^{2}+0.04}\\cdot \\left[-y,\\ x,\\ 0\\right]",
+        "description": "Circular magnetic field B(r) around straight wire along z axis (regularised core)"
+      },
+      "v11": {
+        "type": "VARIABLE",
+        "name": "Nr",
+        "value": "\\min\\left(9,\\ \\max\\left(4,\\ round\\left(4+0.45\\cdot abs\\left(Icur\\right)\\right)\\right)\\right)",
+        "description": "Number of logarithmic radial shells"
+      },
+      "v12": {
+        "type": "VARIABLE",
+        "name": "du",
+        "value": "\\frac{log\\left(\\frac{4.65}{0.60}\\right)}{Nr-1}",
+        "description": "Logarithmic radial step"
+      },
+      "v13": {
+        "type": "VARIABLE",
+        "name": "dz",
+        "value": "2.35\\cdot du",
+        "description": "Vertical spacing matched to radial log step (constant flux B*dr*dz)"
+      },
+      "v14": {
+        "type": "VARIABLE",
+        "name": "rw\\left(k\\right)",
+        "value": "0.60\\cdot exp\\left(k\\cdot du\\right)",
+        "description": "Exponentially spaced shell radius r_k"
+      },
+      "v15": {
+        "type": "VARIABLE",
+        "name": "wPt\\left(rr,zz\\right)",
+        "value": "\\left[rr,\\ 0,\\ \\max\\left(0,\\ sign\\left(4.35-abs\\left(zz\\right)\\right)\\right)\\ ?\\ zz\\ :\\ 99\\right]",
+        "description": "Valid ring seed if |zz| < 4.35, skipped if outside box"
+      },
+      "v16": {
+        "type": "VARIABLE",
+        "name": "wShell\\left(rr,sh\\right)",
+        "value": "\\left[wPt\\left(rr,\\ \\left(-7+sh\\right)\\cdot dz\\right),\\ wPt\\left(rr,\\ \\left(-6+sh\\right)\\cdot dz\\right),\\ wPt\\left(rr,\\ \\left(-5+sh\\right)\\cdot dz\\right),\\ wPt\\left(rr,\\ \\left(-4+sh\\right)\\cdot dz\\right),\\ wPt\\left(rr,\\ \\left(-3+sh\\right)\\cdot dz\\right),\\ wPt\\left(rr,\\ \\left(-2+sh\\right)\\cdot dz\\right),\\ wPt\\left(rr,\\ \\left(-1+sh\\right)\\cdot dz\\right),\\ wPt\\left(rr,\\ sh\\cdot dz\\right),\\ wPt\\left(rr,\\ \\left(1+sh\\right)\\cdot dz\\right),\\ wPt\\left(rr,\\ \\left(2+sh\\right)\\cdot dz\\right),\\ wPt\\left(rr,\\ \\left(3+sh\\right)\\cdot dz\\right),\\ wPt\\left(rr,\\ \\left(4+sh\\right)\\cdot dz\\right),\\ wPt\\left(rr,\\ \\left(5+sh\\right)\\cdot dz\\right),\\ wPt\\left(rr,\\ \\left(6+sh\\right)\\cdot dz\\right),\\ wPt\\left(rr,\\ \\left(7+sh\\right)\\cdot dz\\right)\\right]",
+        "description": "Vertically staggered ring seeds along cylindrical shell r = rr"
+      },
+      "v17": {
+        "type": "VARIABLE",
+        "name": "w3D",
+        "value": "concat\\left(wShell\\left(rw\\left(0\\right),\\ 0\\right),\\ wShell\\left(rw\\left(1\\right),\\ 0.5\\right),\\ wShell\\left(rw\\left(2\\right),\\ 0\\right),\\ wShell\\left(rw\\left(3\\right),\\ 0.5\\right),\\ \\max\\left(0,\\ sign\\left(Nr-4.5\\right)\\right)\\ ?\\ wShell\\left(rw\\left(4\\right),\\ 0\\right)\\ :\\ \\left[\\left[99,\\ 0,\\ 99\\right]\\right],\\ \\max\\left(0,\\ sign\\left(Nr-5.5\\right)\\right)\\ ?\\ wShell\\left(rw\\left(5\\right),\\ 0.5\\right)\\ :\\ \\left[\\left[99,\\ 0,\\ 99\\right]\\right],\\ \\max\\left(0,\\ sign\\left(Nr-6.5\\right)\\right)\\ ?\\ wShell\\left(rw\\left(6\\right),\\ 0\\right)\\ :\\ \\left[\\left[99,\\ 0,\\ 99\\right]\\right],\\ \\max\\left(0,\\ sign\\left(Nr-7.5\\right)\\right)\\ ?\\ wShell\\left(rw\\left(7\\right),\\ 0.5\\right)\\ :\\ \\left[\\left[99,\\ 0,\\ 99\\right]\\right],\\ \\max\\left(0,\\ sign\\left(Nr-8.5\\right)\\right)\\ ?\\ wShell\\left(rw\\left(8\\right),\\ 0\\right)\\ :\\ \\left[\\left[99,\\ 0,\\ 99\\right]\\right],\\ 1\\right)",
+        "description": "Full 3D staggered logarithmic cylinder seed points"
+      },
+      "v18": {
+        "type": "VARIABLE",
+        "name": "wSlice",
+        "value": "\\left[\\left[rw\\left(0\\right),\\ 0,\\ zSlice\\right],\\ \\left[rw\\left(1\\right),\\ 0,\\ zSlice\\right],\\ \\left[rw\\left(2\\right),\\ 0,\\ zSlice\\right],\\ \\left[rw\\left(3\\right),\\ 0,\\ zSlice\\right],\\ \\left[\\max\\left(0,\\ sign\\left(Nr-4.5\\right)\\right)\\ ?\\ rw\\left(4\\right)\\ :\\ 99,\\ 0,\\ zSlice\\right],\\ \\left[\\max\\left(0,\\ sign\\left(Nr-5.5\\right)\\right)\\ ?\\ rw\\left(5\\right)\\ :\\ 99,\\ 0,\\ zSlice\\right],\\ \\left[\\max\\left(0,\\ sign\\left(Nr-6.5\\right)\\right)\\ ?\\ rw\\left(6\\right)\\ :\\ 99,\\ 0,\\ zSlice\\right],\\ \\left[\\max\\left(0,\\ sign\\left(Nr-7.5\\right)\\right)\\ ?\\ rw\\left(7\\right)\\ :\\ 99,\\ 0,\\ zSlice\\right],\\ \\left[\\max\\left(0,\\ sign\\left(Nr-8.5\\right)\\right)\\ ?\\ rw\\left(8\\right)\\ :\\ 99,\\ 0,\\ zSlice\\right]\\right]",
+        "description": "Single-plane logarithmic ring seeds at z = zSlice"
+      }
+    },
+    "mathGraphics": {
+      "camera": {
+        "type": "CAMERA",
+        "isOrthographic": false,
+        "isPanEnabled": false,
+        "isZoomEnabled": true,
+        "isRotateEnabled": true,
+        "useComputed": false,
+        "computedPosition": "\\left[8,\\ -8,\\ 5\\right]",
+        "computedLookAt": "\\left[0,\\ 0,\\ 0\\right]"
+      },
+      "axis-x": {
+        "type": "AXIS",
+        "label": "x",
+        "axis": "x",
+        "min": "-5",
+        "max": "5",
+        "scale": "1",
+        "color": "#808080",
+        "labelVisible": true,
+        "ticksVisible": true,
+        "size": "2",
+        "width": "1"
+      },
+      "axis-y": {
+        "type": "AXIS",
+        "label": "y",
+        "axis": "y",
+        "min": "-5",
+        "max": "5",
+        "scale": "1",
+        "color": "#808080",
+        "labelVisible": true,
+        "ticksVisible": true,
+        "size": "2",
+        "width": "1"
+      },
+      "axis-z": {
+        "type": "AXIS",
+        "label": "z",
+        "axis": "z",
+        "min": "-5",
+        "max": "5",
+        "scale": "1",
+        "color": "#808080",
+        "labelVisible": true,
+        "ticksVisible": true,
+        "size": "2",
+        "width": "1"
+      },
+      "grid-xy": {
+        "type": "GRID",
+        "axes": "xy",
+        "color": "#808080",
+        "width": "1/2",
+        "divisions": "\\left[10,\\ 10\\right]",
+        "snap": false,
+        "visible": true
+      },
+      "grid-yz": {
+        "type": "GRID",
+        "axes": "yz",
+        "color": "#808080",
+        "width": "1/2",
+        "divisions": "\\left[10,\\ 10\\right]",
+        "snap": false,
+        "visible": false
+      },
+      "grid-zx": {
+        "type": "GRID",
+        "axes": "zx",
+        "color": "#808080",
+        "width": "1/2",
+        "divisions": "\\left[10,\\ 10\\right]",
+        "snap": false,
+        "visible": false
+      },
+      "m08": {
+        "type": "PARAMETRIC_SURFACE",
+        "description": "Straight copper conductor",
+        "expr": "_f(u,v)=\\left[Rw\\cdot \\cos\\left(u\\right),\\ Rw\\cdot \\sin\\left(u\\right),\\ v\\right]",
+        "rangeU": "\\left[0,\\ 2\\cdot \\pi\\right]",
+        "rangeV": "\\left[-5,\\ 5\\right]",
+        "color": "#d97706",
+        "shaded": true,
+        "opacity": "0.38",
+        "uSamples": "24",
+        "vSamples": "12",
+        "gridU": "8",
+        "gridV": "6",
+        "gridOpacity": "0.35",
+        "gridWidth": "1",
+        "visible": true
+      },
+      "p09": {
+        "type": "POINT",
+        "description": "Moving charge 1",
+        "coords": "\\left[0,\\ 0,\\ -5+10\\cdot \\operatorname{mod}\\left(ph\\cdot sgnI+\\frac{0}{6},\\ 1\\right)\\right]",
+        "color": "#ff1e42",
+        "size": "10",
+        "visible": true,
+        "labelVisible": false,
+        "label": ""
+      },
+      "p0a": {
+        "type": "POINT",
+        "description": "Moving charge 2",
+        "coords": "\\left[0,\\ 0,\\ -5+10\\cdot \\operatorname{mod}\\left(ph\\cdot sgnI+\\frac{1}{6},\\ 1\\right)\\right]",
+        "color": "#ff1e42",
+        "size": "10",
+        "visible": true,
+        "labelVisible": false,
+        "label": ""
+      },
+      "p0b": {
+        "type": "POINT",
+        "description": "Moving charge 3",
+        "coords": "\\left[0,\\ 0,\\ -5+10\\cdot \\operatorname{mod}\\left(ph\\cdot sgnI+\\frac{2}{6},\\ 1\\right)\\right]",
+        "color": "#ff1e42",
+        "size": "10",
+        "visible": true,
+        "labelVisible": false,
+        "label": ""
+      },
+      "p0c": {
+        "type": "POINT",
+        "description": "Moving charge 4",
+        "coords": "\\left[0,\\ 0,\\ -5+10\\cdot \\operatorname{mod}\\left(ph\\cdot sgnI+\\frac{3}{6},\\ 1\\right)\\right]",
+        "color": "#ff1e42",
+        "size": "10",
+        "visible": true,
+        "labelVisible": false,
+        "label": ""
+      },
+      "p0d": {
+        "type": "POINT",
+        "description": "Moving charge 5",
+        "coords": "\\left[0,\\ 0,\\ -5+10\\cdot \\operatorname{mod}\\left(ph\\cdot sgnI+\\frac{4}{6},\\ 1\\right)\\right]",
+        "color": "#ff1e42",
+        "size": "10",
+        "visible": true,
+        "labelVisible": false,
+        "label": ""
+      },
+      "p0e": {
+        "type": "POINT",
+        "description": "Moving charge 6",
+        "coords": "\\left[0,\\ 0,\\ -5+10\\cdot \\operatorname{mod}\\left(ph\\cdot sgnI+\\frac{5}{6},\\ 1\\right)\\right]",
+        "color": "#ff1e42",
+        "size": "10",
+        "visible": true,
+        "labelVisible": false,
+        "label": ""
+      },
+      "w0f": {
+        "type": "VECTOR",
+        "description": "Current direction I",
+        "components": "\\left[0,\\ 0,\\ 1.6\\cdot sgnI\\right]",
+        "tail": "\\left[0.65,\\ 0,\\ -0.8\\cdot sgnI\\right]",
+        "color": "#dc2626",
+        "size": "6",
+        "width": "4",
+        "end": true,
+        "label": "I",
+        "labelVisible": true,
+        "visible": true
+      },
+      "f10": {
+        "type": "VECTOR_FIELD",
+        "description": "Magnetic field lines B (color = strength)",
+        "expr": "_f(x,y,z)=Bwire\\left(x,\\ y,\\ z\\right)",
+        "rangeX": "\\left[-5,\\ 5\\right]",
+        "rangeY": "\\left[-5,\\ 5\\right]",
+        "rangeZ": "\\left[-5,\\ 5\\right]",
+        "color": "rainbow",
+        "colorExpr": "_f(m)=\\frac{\\sqrt{m}\\cdot \\operatorname{abs}\\left(Icur\\right)}{10}",
+        "fieldLines": true,
+        "seedPlane": "",
+        "lines": "36",
+        "seeds": "sliceOn\\ ?\\ wSlice\\ :\\ w3D",
+        "slice": "\\left[sliceOn\\cdot 3,\\ zSlice\\right]",
+        "sliceFrame": true,
+        "sliceHeatmap": true,
+        "seedPattern": "grid",
+        "samples": "\\left[4,\\ 4,\\ 3\\right]",
+        "scale": "1",
+        "width": "2",
+        "end": true,
+        "arrowCount": "3",
+        "size": "6",
+        "visible": true
+      }
+    },
+    "sliderValues": {
+      "s01": 6,
+      "s03": 0,
+      "s04": 0
+    }
+  }
+}

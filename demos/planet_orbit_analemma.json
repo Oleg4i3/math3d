@@ -1,0 +1,308 @@
+{
+  "format": "math3d-scene",
+  "version": 1,
+  "dehydrated": {
+    "metadata": {
+      "title": "Planet and satellite (rotating planet, surface analemma, Kepler orbit)",
+      "versionAtCreation": "1.3.0",
+      "creationDate": "\"2026-12-05T10:33:52.211Z\""
+    },
+    "sortableTree": {
+      "root": [
+        "mainFolder"
+      ],
+      "mainFolder": [
+        "v01",
+        "s02",
+        "s03",
+        "s11",
+        "v04",
+        "v05",
+        "v06",
+        "v07",
+        "v08",
+        "v09",
+        "v0a",
+        "v0b",
+        "v0c",
+        "v0d",
+        "v0e",
+        "v0f",
+        "v12",
+        "v13",
+        "v14",
+        "v15",
+        "s10",
+        "c11",
+        "u12",
+        "c16",
+        "c17",
+        "p13",
+        "p14",
+        "p18",
+        "l19",
+        "w15"
+      ]
+    },
+    "folders": {
+      "mainFolder": {
+        "description": "Satellite orbit: rotating planet, sub-satellite analemma on surface"
+      }
+    },
+    "mathSymbols": {
+      "v01": {
+        "type": "VARIABLE",
+        "name": "aa",
+        "value": "3",
+        "description": "Semi-major axis a"
+      },
+      "s02": {
+        "type": "VARIABLE_SLIDER",
+        "name": "ecc",
+        "min": "0",
+        "max": "0.9",
+        "description": "Eccentricity e"
+      },
+      "s03": {
+        "type": "VARIABLE_SLIDER",
+        "name": "inc",
+        "min": "0",
+        "max": "3.14",
+        "description": "Orbit inclination i (rad)"
+      },
+      "s11": {
+        "type": "VARIABLE_SLIDER",
+        "name": "wrot",
+        "min": "0",
+        "max": "3",
+        "description": "Planet rotation rate (revolutions per orbit; 1 = synchronous rotation, closed analemma)"
+      },
+      "v04": {
+        "type": "VARIABLE",
+        "name": "bb",
+        "value": "aa\\cdot \\sqrt{1-ecc^{2}}",
+        "description": "Semi-minor axis b = a sqrt(1 - e^2)"
+      },
+      "v05": {
+        "type": "VARIABLE",
+        "name": "cc",
+        "value": "aa\\cdot ecc",
+        "description": "Focal distance c = a e (the ellipse is shifted by -c so that the planet sits in a focus)"
+      },
+      "v06": {
+        "type": "VARIABLE",
+        "name": "rp",
+        "value": "0.6",
+        "description": "Planet radius"
+      },
+      "v07": {
+        "type": "VARIABLE",
+        "name": "mu",
+        "value": "1",
+        "description": "mu = GM (gravitational parameter)"
+      },
+      "v08": {
+        "type": "VARIABLE",
+        "name": "Rot",
+        "value": "\\matrix{1}{0}{0}{0}{\\cos\\left(inc\\right)}{-\\sin\\left(inc\\right)}{0}{\\sin\\left(inc\\right)}{\\cos\\left(inc\\right)}",
+        "description": "Rotation matrix R about the x axis (orbit inclination); applied by multiplication"
+      },
+      "v09": {
+        "type": "VARIABLE",
+        "name": "Sft",
+        "value": "\\matrixcol{-cc}{0}{0}",
+        "description": "Shift vector (column 3x1): moves the ellipse centre so that the planet is in the focus; applied by addition"
+      },
+      "v0a": {
+        "type": "VARIABLE",
+        "name": "Pt\\left(t\\right)",
+        "value": "\\matrixcol{aa\\cdot \\cos\\left(t\\right)}{bb\\cdot \\sin\\left(t\\right)}{0}",
+        "description": "Point of the ellipse in its own plane, parameter t"
+      },
+      "v0b": {
+        "type": "VARIABLE",
+        "name": "Nw\\left(E,M\\right)",
+        "value": "E-\\frac{\\left(E-ecc\\cdot \\sin\\left(E\\right)-M\\right)}{\\left(1-ecc\\cdot \\cos\\left(E\\right)\\right)}",
+        "description": "One Newton step for the Kepler equation E - e sin E = M"
+      },
+      "v0c": {
+        "type": "VARIABLE",
+        "name": "Ean\\left(M\\right)",
+        "value": "Nw\\left(Nw\\left(Nw\\left(M+ecc\\cdot \\sin\\left(M\\right),\\ M\\right),\\ M\\right),\\ M\\right)",
+        "description": "Eccentric anomaly E: solution of the Kepler equation (3 Newton steps)"
+      },
+      "v0d": {
+        "type": "VARIABLE",
+        "name": "rf\\left(E\\right)",
+        "value": "aa\\cdot \\left(1-ecc\\cdot \\cos\\left(E\\right)\\right)",
+        "description": "Distance to the planet r(E) = a (1 - e cos E)"
+      },
+      "v0e": {
+        "type": "VARIABLE",
+        "name": "vf\\left(E\\right)",
+        "value": "\\sqrt{mu\\cdot \\left(\\frac{2}{rf\\left(E\\right)}-\\frac{1}{aa}\\right)}",
+        "description": "Speed v(E) from the energy conservation law (vis-viva)"
+      },
+      "v0f": {
+        "type": "VARIABLE",
+        "name": "Tgf\\left(E\\right)",
+        "value": "\\matrixcol{-aa\\cdot \\sin\\left(E\\right)}{bb\\cdot \\cos\\left(E\\right)}{0}",
+        "description": "Tangent vector T(E) of the orbit"
+      },
+      "v12": {
+        "type": "VARIABLE",
+        "name": "thp",
+        "value": "wrot\\cdot M",
+        "description": "Current planet rotation angle around the z axis (rad)"
+      },
+      "v13": {
+        "type": "VARIABLE",
+        "name": "Rz\\left(ang\\right)",
+        "value": "\\matrix{\\cos\\left(ang\\right)}{-\\sin\\left(ang\\right)}{0}{\\sin\\left(ang\\right)}{\\cos\\left(ang\\right)}{0}{0}{0}{1}",
+        "description": "Rotation matrix about the planet spin axis z"
+      },
+      "v14": {
+        "type": "VARIABLE",
+        "name": "Rs\\left(t\\right)",
+        "value": "Rot\\cdot \\left(Pt\\left(Ean\\left(t\\right)\\right)+Sft\\right)",
+        "description": "Inertial satellite position vector at mean anomaly t"
+      },
+      "v15": {
+        "type": "VARIABLE",
+        "name": "Ana\\left(t\\right)",
+        "value": "\\frac{1.02\\cdot rp}{\\operatorname{norm}\\left(Rs\\left(t\\right)\\right)}\\cdot \\left(Rz\\left(wrot\\cdot \\left(M-t\\right)\\right)\\cdot Rs\\left(t\\right)\\right)",
+        "description": "Sub-satellite analemma point on the rotating planet surface"
+      },
+      "s10": {
+        "type": "VARIABLE_SLIDER",
+        "name": "M",
+        "min": "0",
+        "max": "6\\cdot\\pi",
+        "description": "Mean anomaly M (animated, uniform in time)",
+        "isAnimating": true
+      }
+    },
+    "mathGraphics": {
+      "camera": {
+        "type": "CAMERA",
+        "relativePosition": [
+          0.3721863880504704,
+          -1.268706797872611,
+          0.1983047821901256
+        ],
+        "relativeLookAt": [
+          0,
+          0,
+          0
+        ],
+        "computedPosition": "\\left[4.5,\\ -4.5,\\ 3.5\\right]",
+        "computedLookAt": "\\left[0,\\ 0,\\ 0\\right]"
+      },
+      "axis-x": {
+        "type": "AXIS",
+        "visible": false,
+        "max": "5"
+      },
+      "axis-y": {
+        "type": "AXIS",
+        "visible": false,
+        "max": "5"
+      },
+      "axis-z": {
+        "type": "AXIS",
+        "visible": false,
+        "max": "5"
+      },
+      "grid-xy": {
+        "type": "GRID",
+        "visible": false
+      },
+      "c11": {
+        "type": "PARAMETRIC_CURVE",
+        "description": "Orbit: ellipse shifted by addition and tilted by multiplication",
+        "color": "#e67e22",
+        "width": "3",
+        "expr": "_f(t)=Rot\\cdot \\left(Pt\\left(t\\right)+Sft\\right)",
+        "range": "\\left[0,\\ 2\\cdot \\pi\\right]",
+        "samples": "400"
+      },
+      "u12": {
+        "type": "PARAMETRIC_SURFACE",
+        "description": "Rotating planet (sphere with meridians and parallels)",
+        "color": "#2563eb",
+        "opacity": "1",
+        "expr": "_f(u,v)=\\left[rp\\cdot \\cos\\left(u+thp\\right)\\cdot \\sin\\left(v\\right),\\ rp\\cdot \\sin\\left(u+thp\\right)\\cdot \\sin\\left(v\\right),\\ rp\\cdot \\cos\\left(v\\right)\\right]",
+        "rangeU": "\\left[0,\\ 2\\cdot\\pi\\right]",
+        "rangeV": "\\left[0,\\ \\pi\\right]",
+        "gridWidth": "1",
+        "uSamples": "36",
+        "vSamples": "24",
+        "gridU": "12",
+        "gridV": "6"
+      },
+      "c16": {
+        "type": "PARAMETRIC_CURVE",
+        "description": "Planet prime meridian (visualises rotation)",
+        "color": "#93c5fd",
+        "width": "3",
+        "expr": "_f(t)=\\left[1.01\\cdot rp\\cdot \\cos\\left(thp\\right)\\cdot \\sin\\left(t\\right),\\ 1.01\\cdot rp\\cdot \\sin\\left(thp\\right)\\cdot \\sin\\left(t\\right),\\ 1.01\\cdot rp\\cdot \\cos\\left(t\\right)\\right]",
+        "range": "\\left[0,\\ \\pi\\right]",
+        "samples": "64"
+      },
+      "c17": {
+        "type": "PARAMETRIC_CURVE",
+        "description": "Analemma (sub-satellite ground track on planet surface)",
+        "color": "#facc15",
+        "expr": "_f(t)=Ana\\left(t\\right)",
+        "range": "\\left[M-4\\cdot\\pi,\\ M\\right]",
+        "samples": "240"
+      },
+      "p13": {
+        "type": "POINT",
+        "description": "Planet centre (focus of the orbit)",
+        "color": "#000000",
+        "labelVisible": true,
+        "coords": "\\left[0,\\ 0,\\ 0\\right]",
+        "size": "10"
+      },
+      "p14": {
+        "type": "POINT",
+        "description": "Satellite",
+        "color": "#dc2626",
+        "labelVisible": true,
+        "coords": "Rs\\left(M\\right)",
+        "size": "22"
+      },
+      "p18": {
+        "type": "POINT",
+        "description": "Sub-satellite point on planet surface",
+        "color": "#facc15",
+        "coords": "Ana\\left(M\\right)",
+        "size": "12"
+      },
+      "l19": {
+        "type": "LINE",
+        "description": "Nadir line from surface to satellite",
+        "color": "#94a3b8",
+        "width": "1.5",
+        "coords": "\\left[Ana\\left(M\\right),\\ Rs\\left(M\\right)\\right]"
+      },
+      "w15": {
+        "type": "VECTOR",
+        "description": "Velocity vector v (length = speed from energy conservation)",
+        "color": "#16a34a",
+        "label": "v",
+        "labelVisible": true,
+        "size": "3",
+        "components": "Rot\\cdot \\left(\\frac{vf\\left(Ean\\left(M\\right)\\right)\\cdot Tgf\\left(Ean\\left(M\\right)\\right)}{\\operatorname{norm}\\left(Tgf\\left(Ean\\left(M\\right)\\right)\\right)}\\right)",
+        "tail": "Rs\\left(M\\right)"
+      }
+    },
+    "sliderValues": {
+      "s02": 0.513,
+      "s03": 0.6280000000000001,
+      "s11": 0.69,
+      "s10": 13.823007675795145
+    }
+  }
+}

@@ -1,0 +1,456 @@
+{
+  "format": "math3d-scene",
+  "version": 1,
+  "dehydrated": {
+    "metadata": {
+      "title": "Three Point Charges Electric Field (vertical cross-section & equipotentials)"
+    },
+    "sortableTree": {
+      "setup": [
+        "cameraFolder",
+        "axes"
+      ],
+      "cameraFolder": [
+        "camera"
+      ],
+      "axes": [
+        "axis-x",
+        "axis-y",
+        "axis-z",
+        "grid-xy",
+        "grid-yz",
+        "grid-zx"
+      ],
+      "root": [
+        "mainFolder"
+      ],
+      "mainFolder": [
+        "s01",
+        "s02",
+        "s03",
+        "s04",
+        "b05",
+        "s06",
+        "v07",
+        "v08",
+        "v09",
+        "v0a",
+        "v0b",
+        "v0c",
+        "v0d",
+        "v15",
+        "v16",
+        "v17",
+        "v18",
+        "v19",
+        "v1a",
+        "v1b",
+        "v1c",
+        "v1d",
+        "v1e",
+        "v1f",
+        "v20",
+        "m0f",
+        "m10",
+        "m11",
+        "i12",
+        "i13",
+        "f14"
+      ]
+    },
+    "folders": {
+      "cameraFolder": {
+        "isCollapsed": true,
+        "isDropDisabled": true,
+        "isDragDisabled": true,
+        "description": "Camera Controls"
+      },
+      "axes": {
+        "isCollapsed": false,
+        "isDropDisabled": true,
+        "isDragDisabled": true,
+        "description": "Axes and Grids"
+      },
+      "mainFolder": {
+        "description": "Three Charges: triangle configuration, E(r), adaptive Gauss-flux seeding, slice y = 0"
+      }
+    },
+    "mathSymbols": {
+      "s01": {
+        "type": "VARIABLE_SLIDER",
+        "name": "q_{1}",
+        "value": null,
+        "min": "-5",
+        "max": "5",
+        "description": "Top charge q1 (microC)",
+        "isAnimating": false,
+        "speedMultiplier": 1
+      },
+      "s02": {
+        "type": "VARIABLE_SLIDER",
+        "name": "q_{2}",
+        "value": null,
+        "min": "-5",
+        "max": "5",
+        "description": "Bottom-left charge q2 (microC)",
+        "isAnimating": false,
+        "speedMultiplier": 1
+      },
+      "s03": {
+        "type": "VARIABLE_SLIDER",
+        "name": "q_{3}",
+        "value": null,
+        "min": "-5",
+        "max": "5",
+        "description": "Bottom-right charge q3 (microC)",
+        "isAnimating": false,
+        "speedMultiplier": 1
+      },
+      "s04": {
+        "type": "VARIABLE_SLIDER",
+        "name": "d_{tri}",
+        "value": null,
+        "min": "2",
+        "max": "5.8",
+        "description": "Triangle side length d",
+        "isAnimating": false,
+        "speedMultiplier": 1
+      },
+      "b05": {
+        "type": "BOOLEAN_VARIABLE",
+        "name": "sliceOn",
+        "value": false,
+        "description": "Show vertical cross-section (plane y = 0)"
+      },
+      "s06": {
+        "type": "VARIABLE_SLIDER",
+        "name": "V_{iso}",
+        "value": null,
+        "min": "0.2",
+        "max": "3",
+        "description": "Equipotential magnitude |V| (toggle implicit surfaces below)",
+        "isAnimating": false,
+        "speedMultiplier": 1
+      },
+      "v07": {
+        "type": "VARIABLE",
+        "name": "htri",
+        "value": "\\frac{d_{tri}\\cdot \\sqrt{3}}{2}",
+        "description": "Equilateral triangle height"
+      },
+      "v08": {
+        "type": "VARIABLE",
+        "name": "z_{1}",
+        "value": "0.55\\cdot htri",
+        "description": "z coordinate of top charge q1"
+      },
+      "v09": {
+        "type": "VARIABLE",
+        "name": "z_{2}",
+        "value": "-0.45\\cdot htri",
+        "description": "z coordinate of bottom charges q2, q3"
+      },
+      "v0a": {
+        "type": "VARIABLE",
+        "name": "rc",
+        "value": "0.24",
+        "description": "Charge sphere & stop radius"
+      },
+      "v0b": {
+        "type": "VARIABLE",
+        "name": "Ept\\left(dx,dy,dz,q\\right)",
+        "value": "\\frac{q\\cdot \\left[dx,\\ dy,\\ dz\\right]}{\\left(dx^{2}+dy^{2}+dz^{2}+0.015\\right)^{\\frac{3}{2}}}",
+        "description": "Coulomb field of a regularised point charge"
+      },
+      "v0c": {
+        "type": "VARIABLE",
+        "name": "E3\\left(x,y,z\\right)",
+        "value": "Ept\\left(x,\\ y,\\ z-z_{1},\\ q_{1}\\right)+Ept\\left(x+\\frac{d_{tri}}{2},\\ y,\\ z-z_{2},\\ q_{2}\\right)+Ept\\left(x-\\frac{d_{tri}}{2},\\ y,\\ z-z_{2},\\ q_{3}\\right)",
+        "description": "Total electrostatic field E(x, y, z) = E1 + E2 + E3"
+      },
+      "v0d": {
+        "type": "VARIABLE",
+        "name": "V3\\left(x,y,z\\right)",
+        "value": "\\frac{q_{1}}{\\sqrt{x^{2}+y^{2}+\\left(z-z_{1}\\right)^{2}+0.015}}+\\frac{q_{2}}{\\sqrt{\\left(x+\\frac{d_{tri}}{2}\\right)^{2}+y^{2}+\\left(z-z_{2}\\right)^{2}+0.015}}+\\frac{q_{3}}{\\sqrt{\\left(x-\\frac{d_{tri}}{2}\\right)^{2}+y^{2}+\\left(z-z_{2}\\right)^{2}+0.015}}",
+        "description": "Electrostatic potential V(x, y, z)"
+      },
+      "v15": {
+        "type": "VARIABLE",
+        "name": "ring4\\left(cx,cy,cz,r\\right)",
+        "value": "\\left[\\left[cx+0.7071\\cdot r,\\ cy,\\ cz+0.7071\\cdot r\\right],\\ \\left[cx-0.7071\\cdot r,\\ cy,\\ cz+0.7071\\cdot r\\right],\\ \\left[cx-0.7071\\cdot r,\\ cy,\\ cz-0.7071\\cdot r\\right],\\ \\left[cx+0.7071\\cdot r,\\ cy,\\ cz-0.7071\\cdot r\\right]\\right]",
+        "description": "4 offset ring seeds avoiding x = 0 symmetry plane"
+      },
+      "v16": {
+        "type": "VARIABLE",
+        "name": "ring8\\left(cx,cy,cz,r\\right)",
+        "value": "\\left[\\left[cx+0.9239\\cdot r,\\ cy,\\ cz+0.3827\\cdot r\\right],\\ \\left[cx+0.3827\\cdot r,\\ cy,\\ cz+0.9239\\cdot r\\right],\\ \\left[cx-0.3827\\cdot r,\\ cy,\\ cz+0.9239\\cdot r\\right],\\ \\left[cx-0.9239\\cdot r,\\ cy,\\ cz+0.3827\\cdot r\\right],\\ \\left[cx-0.9239\\cdot r,\\ cy,\\ cz-0.3827\\cdot r\\right],\\ \\left[cx-0.3827\\cdot r,\\ cy,\\ cz-0.9239\\cdot r\\right],\\ \\left[cx+0.3827\\cdot r,\\ cy,\\ cz-0.9239\\cdot r\\right],\\ \\left[cx+0.9239\\cdot r,\\ cy,\\ cz-0.3827\\cdot r\\right]\\right]",
+        "description": "8 offset ring seeds avoiding x = 0 symmetry plane"
+      },
+      "v17": {
+        "type": "VARIABLE",
+        "name": "ring12\\left(cx,cy,cz,r\\right)",
+        "value": "\\left[\\left[cx+0.9659\\cdot r,\\ cy,\\ cz+0.2588\\cdot r\\right],\\ \\left[cx+0.7071\\cdot r,\\ cy,\\ cz+0.7071\\cdot r\\right],\\ \\left[cx+0.2588\\cdot r,\\ cy,\\ cz+0.9659\\cdot r\\right],\\ \\left[cx-0.2588\\cdot r,\\ cy,\\ cz+0.9659\\cdot r\\right],\\ \\left[cx-0.7071\\cdot r,\\ cy,\\ cz+0.7071\\cdot r\\right],\\ \\left[cx-0.9659\\cdot r,\\ cy,\\ cz+0.2588\\cdot r\\right],\\ \\left[cx-0.9659\\cdot r,\\ cy,\\ cz-0.2588\\cdot r\\right],\\ \\left[cx-0.7071\\cdot r,\\ cy,\\ cz-0.7071\\cdot r\\right],\\ \\left[cx-0.2588\\cdot r,\\ cy,\\ cz-0.9659\\cdot r\\right],\\ \\left[cx+0.2588\\cdot r,\\ cy,\\ cz-0.9659\\cdot r\\right],\\ \\left[cx+0.7071\\cdot r,\\ cy,\\ cz-0.7071\\cdot r\\right],\\ \\left[cx+0.9659\\cdot r,\\ cy,\\ cz-0.2588\\cdot r\\right]\\right]",
+        "description": "12 offset ring seeds avoiding x = 0 and z = 0 planes"
+      },
+      "v18": {
+        "type": "VARIABLE",
+        "name": "ring24\\left(cx,cz,r\\right)",
+        "value": "\\left[\\left[cx+0.9914\\cdot r,\\ 0,\\ cz+0.1305\\cdot r\\right],\\ \\left[cx+0.9239\\cdot r,\\ 0,\\ cz+0.3827\\cdot r\\right],\\ \\left[cx+0.7934\\cdot r,\\ 0,\\ cz+0.6088\\cdot r\\right],\\ \\left[cx+0.6088\\cdot r,\\ 0,\\ cz+0.7934\\cdot r\\right],\\ \\left[cx+0.3827\\cdot r,\\ 0,\\ cz+0.9239\\cdot r\\right],\\ \\left[cx+0.1305\\cdot r,\\ 0,\\ cz+0.9914\\cdot r\\right],\\ \\left[cx-0.1305\\cdot r,\\ 0,\\ cz+0.9914\\cdot r\\right],\\ \\left[cx-0.3827\\cdot r,\\ 0,\\ cz+0.9239\\cdot r\\right],\\ \\left[cx-0.6088\\cdot r,\\ 0,\\ cz+0.7934\\cdot r\\right],\\ \\left[cx-0.7934\\cdot r,\\ 0,\\ cz+0.6088\\cdot r\\right],\\ \\left[cx-0.9239\\cdot r,\\ 0,\\ cz+0.3827\\cdot r\\right],\\ \\left[cx-0.9914\\cdot r,\\ 0,\\ cz+0.1305\\cdot r\\right],\\ \\left[cx-0.9914\\cdot r,\\ 0,\\ cz-0.1305\\cdot r\\right],\\ \\left[cx-0.9239\\cdot r,\\ 0,\\ cz-0.3827\\cdot r\\right],\\ \\left[cx-0.7934\\cdot r,\\ 0,\\ cz-0.6088\\cdot r\\right],\\ \\left[cx-0.6088\\cdot r,\\ 0,\\ cz-0.7934\\cdot r\\right],\\ \\left[cx-0.3827\\cdot r,\\ 0,\\ cz-0.9239\\cdot r\\right],\\ \\left[cx-0.1305\\cdot r,\\ 0,\\ cz-0.9914\\cdot r\\right],\\ \\left[cx+0.1305\\cdot r,\\ 0,\\ cz-0.9914\\cdot r\\right],\\ \\left[cx+0.3827\\cdot r,\\ 0,\\ cz-0.9239\\cdot r\\right],\\ \\left[cx+0.6088\\cdot r,\\ 0,\\ cz-0.7934\\cdot r\\right],\\ \\left[cx+0.7934\\cdot r,\\ 0,\\ cz-0.6088\\cdot r\\right],\\ \\left[cx+0.9239\\cdot r,\\ 0,\\ cz-0.3827\\cdot r\\right],\\ \\left[cx+0.9914\\cdot r,\\ 0,\\ cz-0.1305\\cdot r\\right]\\right]",
+        "description": "24 uniform offset circle seeds in y = 0 plane (15deg step)"
+      },
+      "v19": {
+        "type": "VARIABLE",
+        "name": "sph36\\left(cx,cy,cz,r\\right)",
+        "value": "concat\\left(ring12\\left(cx,\\ cy,\\ cz,\\ r\\right),\\ ring8\\left(cx,\\ cy+0.5736\\cdot r,\\ cz,\\ 0.8192\\cdot r\\right),\\ ring8\\left(cx,\\ cy-0.5736\\cdot r,\\ cz,\\ 0.8192\\cdot r\\right),\\ ring4\\left(cx,\\ cy+0.9272\\cdot r,\\ cz,\\ 0.3746\\cdot r\\right),\\ ring4\\left(cx,\\ cy-0.9272\\cdot r,\\ cz,\\ 0.3746\\cdot r\\right),\\ 1\\right)",
+        "description": "36 clean 3D spherical seeds avoiding poles and x = 0 symmetry plane"
+      },
+      "v1a": {
+        "type": "VARIABLE",
+        "name": "arc5\\left(R,a0,sp\\right)",
+        "value": "\\left[\\left[R\\cdot \\cos\\left(a0-0.5\\cdot sp\\right),\\ 0,\\ R\\cdot \\sin\\left(a0-0.5\\cdot sp\\right)\\right],\\ \\left[R\\cdot \\cos\\left(a0-0.25\\cdot sp\\right),\\ 0,\\ R\\cdot \\sin\\left(a0-0.25\\cdot sp\\right)\\right],\\ \\left[R\\cdot \\cos\\left(a0\\right),\\ 0,\\ R\\cdot \\sin\\left(a0\\right)\\right],\\ \\left[R\\cdot \\cos\\left(a0+0.25\\cdot sp\\right),\\ 0,\\ R\\cdot \\sin\\left(a0+0.25\\cdot sp\\right)\\right],\\ \\left[R\\cdot \\cos\\left(a0+0.5\\cdot sp\\right),\\ 0,\\ R\\cdot \\sin\\left(a0+0.5\\cdot sp\\right)\\right]\\right]",
+        "description": "5 outer-boundary arc seeds in y = 0"
+      },
+      "v1b": {
+        "type": "VARIABLE",
+        "name": "arc8\\left(R,a0,sp\\right)",
+        "value": "\\left[\\left[R\\cdot \\cos\\left(a0-0.5\\cdot sp\\right),\\ 0,\\ R\\cdot \\sin\\left(a0-0.5\\cdot sp\\right)\\right],\\ \\left[R\\cdot \\cos\\left(a0-\\frac{2.5}{7}\\cdot sp\\right),\\ 0,\\ R\\cdot \\sin\\left(a0-\\frac{2.5}{7}\\cdot sp\\right)\\right],\\ \\left[R\\cdot \\cos\\left(a0-\\frac{1.5}{7}\\cdot sp\\right),\\ 0,\\ R\\cdot \\sin\\left(a0-\\frac{1.5}{7}\\cdot sp\\right)\\right],\\ \\left[R\\cdot \\cos\\left(a0-\\frac{0.5}{7}\\cdot sp\\right),\\ 0,\\ R\\cdot \\sin\\left(a0-\\frac{0.5}{7}\\cdot sp\\right)\\right],\\ \\left[R\\cdot \\cos\\left(a0+\\frac{0.5}{7}\\cdot sp\\right),\\ 0,\\ R\\cdot \\sin\\left(a0+\\frac{0.5}{7}\\cdot sp\\right)\\right],\\ \\left[R\\cdot \\cos\\left(a0+\\frac{1.5}{7}\\cdot sp\\right),\\ 0,\\ R\\cdot \\sin\\left(a0+\\frac{1.5}{7}\\cdot sp\\right)\\right],\\ \\left[R\\cdot \\cos\\left(a0+\\frac{2.5}{7}\\cdot sp\\right),\\ 0,\\ R\\cdot \\sin\\left(a0+\\frac{2.5}{7}\\cdot sp\\right)\\right],\\ \\left[R\\cdot \\cos\\left(a0+0.5\\cdot sp\\right),\\ 0,\\ R\\cdot \\sin\\left(a0+0.5\\cdot sp\\right)\\right]\\right]",
+        "description": "8 outer-boundary arc seeds in y = 0"
+      },
+      "v1c": {
+        "type": "VARIABLE",
+        "name": "arc14\\left(R,a0,sp\\right)",
+        "value": "\\left[\\left[R\\cdot \\cos\\left(a0-0.5\\cdot sp\\right),\\ 0,\\ R\\cdot \\sin\\left(a0-0.5\\cdot sp\\right)\\right],\\ \\left[R\\cdot \\cos\\left(a0-0.3\\cdot sp\\right),\\ 0,\\ R\\cdot \\sin\\left(a0-0.3\\cdot sp\\right)\\right],\\ \\left[R\\cdot \\cos\\left(a0-0.1\\cdot sp\\right),\\ 0,\\ R\\cdot \\sin\\left(a0-0.1\\cdot sp\\right)\\right],\\ \\left[R\\cdot \\cos\\left(a0+0.1\\cdot sp\\right),\\ 0,\\ R\\cdot \\sin\\left(a0+0.1\\cdot sp\\right)\\right],\\ \\left[R\\cdot \\cos\\left(a0+0.3\\cdot sp\\right),\\ 0,\\ R\\cdot \\sin\\left(a0+0.3\\cdot sp\\right)\\right],\\ \\left[R\\cdot \\cos\\left(a0+0.5\\cdot sp\\right),\\ 0,\\ R\\cdot \\sin\\left(a0+0.5\\cdot sp\\right)\\right],\\ \\left[0.7880\\cdot R\\cdot \\cos\\left(a0-0.5\\cdot sp\\right),\\ 0.6157\\cdot R,\\ 0.7880\\cdot R\\cdot \\sin\\left(a0-0.5\\cdot sp\\right)\\right],\\ \\left[0.7880\\cdot R\\cdot \\cos\\left(a0-\\frac{1}{6}\\cdot sp\\right),\\ 0.6157\\cdot R,\\ 0.7880\\cdot R\\cdot \\sin\\left(a0-\\frac{1}{6}\\cdot sp\\right)\\right],\\ \\left[0.7880\\cdot R\\cdot \\cos\\left(a0+\\frac{1}{6}\\cdot sp\\right),\\ 0.6157\\cdot R,\\ 0.7880\\cdot R\\cdot \\sin\\left(a0+\\frac{1}{6}\\cdot sp\\right)\\right],\\ \\left[0.7880\\cdot R\\cdot \\cos\\left(a0+0.5\\cdot sp\\right),\\ 0.6157\\cdot R,\\ 0.7880\\cdot R\\cdot \\sin\\left(a0+0.5\\cdot sp\\right)\\right],\\ \\left[0.7880\\cdot R\\cdot \\cos\\left(a0-0.5\\cdot sp\\right),\\ -0.6157\\cdot R,\\ 0.7880\\cdot R\\cdot \\sin\\left(a0-0.5\\cdot sp\\right)\\right],\\ \\left[0.7880\\cdot R\\cdot \\cos\\left(a0-\\frac{1}{6}\\cdot sp\\right),\\ -0.6157\\cdot R,\\ 0.7880\\cdot R\\cdot \\sin\\left(a0-\\frac{1}{6}\\cdot sp\\right)\\right],\\ \\left[0.7880\\cdot R\\cdot \\cos\\left(a0+\\frac{1}{6}\\cdot sp\\right),\\ -0.6157\\cdot R,\\ 0.7880\\cdot R\\cdot \\sin\\left(a0+\\frac{1}{6}\\cdot sp\\right)\\right],\\ \\left[0.7880\\cdot R\\cdot \\cos\\left(a0+0.5\\cdot sp\\right),\\ -0.6157\\cdot R,\\ 0.7880\\cdot R\\cdot \\sin\\left(a0+0.5\\cdot sp\\right)\\right]\\right]",
+        "description": "14 outer-hemisphere seeds for 3D mixed-sign excess flux"
+      },
+      "v1d": {
+        "type": "VARIABLE",
+        "name": "s3Meta",
+        "value": "\\left[\\max\\left(\\max\\left(0,\\ sign\\left(1-\\left(\\max\\left(0,\\ sign\\left(abs\\left(q_{1}\\right)-0.05\\right)\\right)+\\max\\left(0,\\ sign\\left(abs\\left(q_{2}\\right)-0.05\\right)\\right)+\\max\\left(0,\\ sign\\left(abs\\left(q_{3}\\right)-0.05\\right)\\right)-\\left(\\max\\left(0,\\ sign\\left(q_{1}-0.05\\right)\\right)+\\max\\left(0,\\ sign\\left(q_{2}-0.05\\right)\\right)+\\max\\left(0,\\ sign\\left(q_{3}-0.05\\right)\\right)\\right)\\right)\\right)\\right),\\ \\max\\left(0,\\ sign\\left(1-\\left(\\max\\left(0,\\ sign\\left(q_{1}-0.05\\right)\\right)+\\max\\left(0,\\ sign\\left(q_{2}-0.05\\right)\\right)+\\max\\left(0,\\ sign\\left(q_{3}-0.05\\right)\\right)\\right)\\right)\\right)\\right),\\ \\max\\left(0,\\ sign\\left(abs\\left(q_{1}\\right)-0.05\\right)\\right)+\\max\\left(0,\\ sign\\left(abs\\left(q_{2}\\right)-0.05\\right)\\right)+\\max\\left(0,\\ sign\\left(abs\\left(q_{3}\\right)-0.05\\right)\\right),\\ \\max\\left(0,\\ sign\\left(q_{1}-0.05\\right)\\right)+\\max\\left(0,\\ sign\\left(q_{2}-0.05\\right)\\right)+\\max\\left(0,\\ sign\\left(q_{3}-0.05\\right)\\right),\\ \\max\\left(abs\\left(q_{1}\\right),\\ \\max\\left(abs\\left(q_{2}\\right),\\ abs\\left(q_{3}\\right)\\right)\\right)\\right]",
+        "description": "[sameSign, nActive, nPos, maxAbsQ]"
+      },
+      "v1e": {
+        "type": "VARIABLE",
+        "name": "solo3",
+        "value": "\\left[\\max\\left(0,\\ sign\\left(s3Meta\\left[2\\right]-2.5\\right)\\right)\\ ?\\ \\left(\\max\\left(0,\\ sign\\left(1.5-s3Meta\\left[3\\right]\\right)\\right)\\ ?\\ \\max\\left(0,\\ sign\\left(q_{1}-0.05\\right)\\right)\\ :\\ 1-\\max\\left(0,\\ sign\\left(q_{1}-0.05\\right)\\right)\\right)\\ :\\ \\max\\left(0,\\ sign\\left(abs\\left(q_{1}\\right)-s3Meta\\left[4\\right]+10^{\\left(-5\\right)}\\right)\\right),\\ \\max\\left(0,\\ sign\\left(s3Meta\\left[2\\right]-2.5\\right)\\right)\\ ?\\ \\left(\\max\\left(0,\\ sign\\left(1.5-s3Meta\\left[3\\right]\\right)\\right)\\ ?\\ \\max\\left(0,\\ sign\\left(q_{2}-0.05\\right)\\right)\\ :\\ 1-\\max\\left(0,\\ sign\\left(q_{2}-0.05\\right)\\right)\\right)\\ :\\ \\left(1-\\max\\left(0,\\ sign\\left(abs\\left(q_{1}\\right)-s3Meta\\left[4\\right]+10^{\\left(-5\\right)}\\right)\\right)\\right)\\cdot \\max\\left(0,\\ sign\\left(abs\\left(q_{2}\\right)-s3Meta\\left[4\\right]+10^{\\left(-5\\right)}\\right)\\right),\\ 1-\\left(\\max\\left(0,\\ sign\\left(s3Meta\\left[2\\right]-2.5\\right)\\right)\\ ?\\ \\left(\\max\\left(0,\\ sign\\left(1.5-s3Meta\\left[3\\right]\\right)\\right)\\ ?\\ \\max\\left(0,\\ sign\\left(q_{1}-0.05\\right)\\right)\\ :\\ 1-\\max\\left(0,\\ sign\\left(q_{1}-0.05\\right)\\right)\\right)\\ :\\ \\max\\left(0,\\ sign\\left(abs\\left(q_{1}\\right)-s3Meta\\left[4\\right]+10^{\\left(-5\\right)}\\right)\\right)\\right)-\\left(\\max\\left(0,\\ sign\\left(s3Meta\\left[2\\right]-2.5\\right)\\right)\\ ?\\ \\left(\\max\\left(0,\\ sign\\left(1.5-s3Meta\\left[3\\right]\\right)\\right)\\ ?\\ \\max\\left(0,\\ sign\\left(q_{2}-0.05\\right)\\right)\\ :\\ 1-\\max\\left(0,\\ sign\\left(q_{2}-0.05\\right)\\right)\\right)\\ :\\ \\left(1-\\max\\left(0,\\ sign\\left(abs\\left(q_{1}\\right)-s3Meta\\left[4\\right]+10^{\\left(-5\\right)}\\right)\\right)\\right)\\cdot \\max\\left(0,\\ sign\\left(abs\\left(q_{2}\\right)-s3Meta\\left[4\\right]+10^{\\left(-5\\right)}\\right)\\right)\\right)\\right]",
+        "description": "Indicator [isSolo1, isSolo2, isSolo3] for mixed-sign seeding"
+      },
+      "v1f": {
+        "type": "VARIABLE",
+        "name": "s3Box",
+        "value": "\\left[solo3\\left[2\\right]\\cdot \\left(-\\frac{d_{tri}}{2}\\right)+solo3\\left[3\\right]\\cdot \\frac{d_{tri}}{2},\\ solo3\\left[1\\right]\\cdot z_{1}+\\left(solo3\\left[2\\right]+solo3\\left[3\\right]\\right)\\cdot z_{2},\\ solo3\\left[1\\right]\\cdot q_{1}+solo3\\left[2\\right]\\cdot q_{2}+solo3\\left[3\\right]\\cdot q_{3},\\ atan2\\left(\\left(1-solo3\\left[1\\right]\\right)\\cdot abs\\left(q_{1}\\right)\\cdot z_{1}+\\left(1-solo3\\left[2\\right]\\right)\\cdot abs\\left(q_{2}\\right)\\cdot z_{2}+\\left(1-solo3\\left[3\\right]\\right)\\cdot abs\\left(q_{3}\\right)\\cdot z_{2},\\ \\left(1-solo3\\left[2\\right]\\right)\\cdot abs\\left(q_{2}\\right)\\cdot \\left(-\\frac{d_{tri}}{2}\\right)+\\left(1-solo3\\left[3\\right]\\right)\\cdot abs\\left(q_{3}\\right)\\cdot \\frac{d_{tri}}{2}\\right)\\right]",
+        "description": "[sx, sz, qSolo, oppAngle]"
+      },
+      "v20": {
+        "type": "VARIABLE",
+        "name": "seeds3",
+        "value": "s3Meta\\left[1\\right]\\ ?\\ \\left(sliceOn\\ ?\\ ring24\\left(0,\\ 0,\\ 5.65\\right)\\ :\\ sph36\\left(0,\\ 0,\\ 0,\\ 5.65\\right)\\right)\\ :\\ \\left(\\max\\left(0,\\ sign\\left(s3Meta\\left[2\\right]-2.5\\right)\\right)\\cdot \\max\\left(0,\\ sign\\left(-\\left(q_{1}+q_{2}+q_{3}\\right)\\cdot s3Box\\left[3\\right]-0.1\\right)\\right)\\cdot \\max\\left(0,\\ sign\\left(\\frac{abs\\left(q_{1}+q_{2}+q_{3}\\right)}{\\max\\left(0.05,\\ abs\\left(s3Box\\left[3\\right]\\right)\\right)}-0.35\\right)\\right)\\ ?\\ concat\\left(sliceOn\\ ?\\ ring12\\left(s3Box\\left[1\\right],\\ 0,\\ s3Box\\left[2\\right],\\ rc\\cdot 1.15\\right)\\ :\\ sph36\\left(s3Box\\left[1\\right],\\ 0,\\ s3Box\\left[2\\right],\\ rc\\cdot 1.15\\right),\\ sliceOn\\ ?\\ \\left(\\max\\left(0,\\ sign\\left(\\frac{abs\\left(q_{1}+q_{2}+q_{3}\\right)}{\\max\\left(0.05,\\ abs\\left(s3Box\\left[3\\right]\\right)\\right)}-0.6\\right)\\right)\\ ?\\ arc8\\left(5.65,\\ s3Box\\left[4\\right],\\ 1.2\\cdot \\pi\\right)\\ :\\ arc5\\left(5.65,\\ s3Box\\left[4\\right],\\ 0.85\\cdot \\pi\\right)\\right)\\ :\\ arc14\\left(5.65,\\ s3Box\\left[4\\right],\\ \\max\\left(0,\\ sign\\left(\\frac{abs\\left(q_{1}+q_{2}+q_{3}\\right)}{\\max\\left(0.05,\\ abs\\left(s3Box\\left[3\\right]\\right)\\right)}-0.6\\right)\\right)\\ ?\\ \\pi\\ :\\ 0.85\\cdot \\pi\\right),\\ 1\\right)\\ :\\ \\left(sliceOn\\ ?\\ ring12\\left(s3Box\\left[1\\right],\\ 0,\\ s3Box\\left[2\\right],\\ rc\\cdot 1.15\\right)\\ :\\ sph36\\left(s3Box\\left[1\\right],\\ 0,\\ s3Box\\left[2\\right],\\ rc\\cdot 1.15\\right)\\right)\\right)",
+        "description": "Adaptive non-merging seed list for any charge signs"
+      }
+    },
+    "mathGraphics": {
+      "camera": {
+        "type": "CAMERA",
+        "isOrthographic": false,
+        "isPanEnabled": false,
+        "isZoomEnabled": true,
+        "isRotateEnabled": true,
+        "useComputed": false,
+        "computedPosition": "\\left[6.5,\\ -9.5,\\ 4\\right]",
+        "computedLookAt": "\\left[0,\\ 0,\\ 0\\right]"
+      },
+      "axis-x": {
+        "type": "AXIS",
+        "label": "x",
+        "axis": "x",
+        "min": "-6",
+        "max": "6",
+        "scale": "1",
+        "color": "#808080",
+        "labelVisible": true,
+        "ticksVisible": true,
+        "size": "2",
+        "width": "1"
+      },
+      "axis-y": {
+        "type": "AXIS",
+        "label": "y",
+        "axis": "y",
+        "min": "-6",
+        "max": "6",
+        "scale": "1",
+        "color": "#808080",
+        "labelVisible": true,
+        "ticksVisible": true,
+        "size": "2",
+        "width": "1"
+      },
+      "axis-z": {
+        "type": "AXIS",
+        "label": "z",
+        "axis": "z",
+        "min": "-6",
+        "max": "6",
+        "scale": "1",
+        "color": "#808080",
+        "labelVisible": true,
+        "ticksVisible": true,
+        "size": "2",
+        "width": "1"
+      },
+      "grid-xy": {
+        "type": "GRID",
+        "axes": "xy",
+        "color": "#808080",
+        "width": "1/2",
+        "divisions": "\\left[12,\\ 12\\right]",
+        "snap": false,
+        "visible": true
+      },
+      "grid-yz": {
+        "type": "GRID",
+        "axes": "yz",
+        "color": "#808080",
+        "width": "1/2",
+        "divisions": "\\left[12,\\ 12\\right]",
+        "snap": false,
+        "visible": false
+      },
+      "grid-zx": {
+        "type": "GRID",
+        "axes": "zx",
+        "color": "#808080",
+        "width": "1/2",
+        "divisions": "\\left[12,\\ 12\\right]",
+        "snap": false,
+        "visible": false
+      },
+      "m0f": {
+        "type": "PARAMETRIC_SURFACE",
+        "description": "Top charge q1 sphere (red: +, blue: -)",
+        "expr": "_f(u,v)=\\left[rc\\cdot \\cos\\left(u\\right)\\cdot \\sin\\left(v\\right),\\ rc\\cdot \\sin\\left(u\\right)\\cdot \\sin\\left(v\\right),\\ z_{1}+rc\\cdot \\cos\\left(v\\right)\\right]",
+        "rangeU": "\\left[0,\\ 2\\cdot \\pi\\right]",
+        "rangeV": "\\left[0,\\ \\pi\\right]",
+        "color": "bluered",
+        "colorExpr": "_f(X,Y,Z,u,v)=0.9\\cdot \\max\\left(0,\\ sign\\left(q_{1}+10^{\\left(-6\\right)}\\right)\\right)+0.05",
+        "shaded": true,
+        "opacity": "0.95",
+        "uSamples": "20",
+        "vSamples": "16",
+        "gridU": "0",
+        "gridV": "0",
+        "gridOpacity": "0",
+        "gridWidth": "1",
+        "visible": true
+      },
+      "m10": {
+        "type": "PARAMETRIC_SURFACE",
+        "description": "Bottom-left charge q2 sphere (red: +, blue: -)",
+        "expr": "_f(u,v)=\\left[-\\frac{d_{tri}}{2}+rc\\cdot \\cos\\left(u\\right)\\cdot \\sin\\left(v\\right),\\ rc\\cdot \\sin\\left(u\\right)\\cdot \\sin\\left(v\\right),\\ z_{2}+rc\\cdot \\cos\\left(v\\right)\\right]",
+        "rangeU": "\\left[0,\\ 2\\cdot \\pi\\right]",
+        "rangeV": "\\left[0,\\ \\pi\\right]",
+        "color": "bluered",
+        "colorExpr": "_f(X,Y,Z,u,v)=0.9\\cdot \\max\\left(0,\\ sign\\left(q_{2}+10^{\\left(-6\\right)}\\right)\\right)+0.05",
+        "shaded": true,
+        "opacity": "0.95",
+        "uSamples": "20",
+        "vSamples": "16",
+        "gridU": "0",
+        "gridV": "0",
+        "gridOpacity": "0",
+        "gridWidth": "1",
+        "visible": true
+      },
+      "m11": {
+        "type": "PARAMETRIC_SURFACE",
+        "description": "Bottom-right charge q3 sphere (red: +, blue: -)",
+        "expr": "_f(u,v)=\\left[\\frac{d_{tri}}{2}+rc\\cdot \\cos\\left(u\\right)\\cdot \\sin\\left(v\\right),\\ rc\\cdot \\sin\\left(u\\right)\\cdot \\sin\\left(v\\right),\\ z_{2}+rc\\cdot \\cos\\left(v\\right)\\right]",
+        "rangeU": "\\left[0,\\ 2\\cdot \\pi\\right]",
+        "rangeV": "\\left[0,\\ \\pi\\right]",
+        "color": "bluered",
+        "colorExpr": "_f(X,Y,Z,u,v)=0.9\\cdot \\max\\left(0,\\ sign\\left(q_{3}+10^{\\left(-6\\right)}\\right)\\right)+0.05",
+        "shaded": true,
+        "opacity": "0.95",
+        "uSamples": "20",
+        "vSamples": "16",
+        "gridU": "0",
+        "gridV": "0",
+        "gridOpacity": "0",
+        "gridWidth": "1",
+        "visible": true
+      },
+      "i12": {
+        "type": "IMPLICIT_SURFACE",
+        "description": "Positive equipotential surface V = +Viso",
+        "lhs": "_f(x,y,z)=V3\\left(x,\\ y,\\ z\\right)",
+        "rhs": "_f(x,y,z)=V_{iso}",
+        "rangeX": "\\left[-5,\\ 5\\right]",
+        "rangeY": "\\left[-5,\\ 5\\right]",
+        "rangeZ": "\\left[-5,\\ 5\\right]",
+        "color": "#ef4444",
+        "shaded": true,
+        "opacity": "0.25",
+        "samples": "24",
+        "smooth": "1",
+        "gridX": "6",
+        "gridY": "6",
+        "gridZ": "6",
+        "gridOpacity": "0.3",
+        "gridWidth": "1",
+        "visible": false
+      },
+      "i13": {
+        "type": "IMPLICIT_SURFACE",
+        "description": "Negative equipotential surface V = -Viso",
+        "lhs": "_f(x,y,z)=V3\\left(x,\\ y,\\ z\\right)",
+        "rhs": "_f(x,y,z)=-V_{iso}",
+        "rangeX": "\\left[-5,\\ 5\\right]",
+        "rangeY": "\\left[-5,\\ 5\\right]",
+        "rangeZ": "\\left[-5,\\ 5\\right]",
+        "color": "#3b82f6",
+        "shaded": true,
+        "opacity": "0.25",
+        "samples": "24",
+        "smooth": "1",
+        "gridX": "6",
+        "gridY": "6",
+        "gridZ": "6",
+        "gridOpacity": "0.3",
+        "gridWidth": "1",
+        "visible": false
+      },
+      "f14": {
+        "type": "VECTOR_FIELD",
+        "description": "Electric field lines E (color = strength)",
+        "expr": "_f(x,y,z)=E3\\left(x,\\ y,\\ z\\right)",
+        "rangeX": "\\left[-6,\\ 6\\right]",
+        "rangeY": "\\left[-6,\\ 6\\right]",
+        "rangeZ": "\\left[-6,\\ 6\\right]",
+        "color": "rainbow",
+        "colorExpr": "_f(m)=m^{0.35}",
+        "fieldLines": true,
+        "seedPlane": "",
+        "lines": "36",
+        "seeds": "seeds3",
+        "slice": "\\left[sliceOn\\cdot 2,\\ 0\\right]",
+        "sliceFrame": true,
+        "sliceHeatmap": true,
+        "stopSpheres": "\\left[\\left[0,\\ 0,\\ z_{1},\\ rc\\right],\\ \\left[-\\frac{d_{tri}}{2},\\ 0,\\ z_{2},\\ rc\\right],\\ \\left[\\frac{d_{tri}}{2},\\ 0,\\ z_{2},\\ rc\\right]\\right]",
+        "seedPattern": "grid",
+        "samples": "\\left[4,\\ 4,\\ 3\\right]",
+        "scale": "1",
+        "width": "2",
+        "end": true,
+        "arrowCount": "2",
+        "size": "6",
+        "visible": true
+      }
+    },
+    "sliderValues": {
+      "s01": 3,
+      "s02": -2.5,
+      "s03": -2.5,
+      "s04": 3.6,
+      "s06": 0.9
+    }
+  }
+}

@@ -1,0 +1,360 @@
+{
+  "format": "math3d-scene",
+  "version": 1,
+  "dehydrated": {
+    "metadata": {
+      "title": "Rectangular Current Loop Magnetic Field (Biot-Savart, vertical cross-section toggle)"
+    },
+    "sortableTree": {
+      "setup": [
+        "cameraFolder",
+        "axes"
+      ],
+      "cameraFolder": [
+        "camera"
+      ],
+      "axes": [
+        "axis-x",
+        "axis-y",
+        "axis-z",
+        "grid-xy",
+        "grid-yz",
+        "grid-zx"
+      ],
+      "root": [
+        "mainFolder"
+      ],
+      "mainFolder": [
+        "s01",
+        "s02",
+        "s03",
+        "b04",
+        "s05",
+        "v06",
+        "v07",
+        "v08",
+        "v09",
+        "v0a",
+        "v0b",
+        "v0c",
+        "c0d",
+        "p0e",
+        "p0f",
+        "p10",
+        "p11",
+        "p12",
+        "p13",
+        "p14",
+        "p15",
+        "f16"
+      ]
+    },
+    "folders": {
+      "cameraFolder": {
+        "isCollapsed": true,
+        "isDropDisabled": true,
+        "isDragDisabled": true,
+        "description": "Camera Controls"
+      },
+      "axes": {
+        "isCollapsed": false,
+        "isDropDisabled": true,
+        "isDragDisabled": true,
+        "description": "Axes and Grids"
+      },
+      "mainFolder": {
+        "description": "Current Loop: exact Biot-Savart, flux-seeded lines, slice y = 0"
+      }
+    },
+    "mathSymbols": {
+      "s01": {
+        "type": "VARIABLE_SLIDER",
+        "name": "Icur",
+        "value": null,
+        "min": "-20",
+        "max": "20",
+        "description": "Current I (A; sign reverses direction, magnitude controls field and line density)",
+        "isAnimating": false,
+        "speedMultiplier": 1
+      },
+      "s02": {
+        "type": "VARIABLE_SLIDER",
+        "name": "Lw",
+        "value": null,
+        "min": "1.6",
+        "max": "6",
+        "description": "Loop width along x",
+        "isAnimating": false,
+        "speedMultiplier": 1
+      },
+      "s03": {
+        "type": "VARIABLE_SLIDER",
+        "name": "Ld",
+        "value": null,
+        "min": "1.4",
+        "max": "5",
+        "description": "Loop depth along y",
+        "isAnimating": false,
+        "speedMultiplier": 1
+      },
+      "b04": {
+        "type": "BOOLEAN_VARIABLE",
+        "name": "sliceOn",
+        "value": false,
+        "description": "Show vertical cross-section (plane y = 0)"
+      },
+      "s05": {
+        "type": "VARIABLE_SLIDER",
+        "name": "ph",
+        "value": null,
+        "min": "0",
+        "max": "1",
+        "description": "Charge animation phase (loops over one period)",
+        "isAnimating": true,
+        "speedMultiplier": 1
+      },
+      "v06": {
+        "type": "VARIABLE",
+        "name": "La",
+        "value": "\\frac{Lw}{2}",
+        "description": "Half-width along x"
+      },
+      "v07": {
+        "type": "VARIABLE",
+        "name": "Lb",
+        "value": "\\frac{Ld}{2}",
+        "description": "Half-depth along y"
+      },
+      "v08": {
+        "type": "VARIABLE",
+        "name": "sgnI",
+        "value": "sign\\left(Icur+10^{\\left(-6\\right)}\\right)",
+        "description": "Current orientation (+1 CCW, -1 CW)"
+      },
+      "v09": {
+        "type": "VARIABLE",
+        "name": "BsegV\\left(ax,ay,bx,by,z,dx,dy\\right)",
+        "value": "\\frac{\\frac{dx\\cdot ax+dy\\cdot ay}{\\sqrt{ax^{2}+ay^{2}+z^{2}+0.003}}-\\frac{dx\\cdot bx+dy\\cdot by}{\\sqrt{bx^{2}+by^{2}+z^{2}+0.003}}}{\\left(dy\\cdot z\\right)^{2}+\\left(-dx\\cdot z\\right)^{2}+\\left(dx\\cdot ay-dy\\cdot ax\\right)^{2}+\\left(dx^{2}+dy^{2}\\right)\\cdot 0.003}\\cdot \\left[dy\\cdot z,\\ -dx\\cdot z,\\ dx\\cdot ay-dy\\cdot ax\\right]",
+        "description": "Biot-Savart contribution of one straight horizontal wire segment (core r0^2 = 0.003)"
+      },
+      "v0a": {
+        "type": "VARIABLE",
+        "name": "Bseg\\left(x,y,z,x1,y1,x2,y2\\right)",
+        "value": "BsegV\\left(x-x1,\\ y-y1,\\ x-x2,\\ y-y2,\\ z,\\ x2-x1,\\ y2-y1\\right)",
+        "description": "Biot-Savart field of segment (x1, y1, 0) -> (x2, y2, 0)"
+      },
+      "v0b": {
+        "type": "VARIABLE",
+        "name": "Bloop\\left(x,y,z\\right)",
+        "value": "0.08\\cdot Icur\\cdot \\left(Bseg\\left(x,\\ y,\\ z,\\ La,\\ -Lb,\\ La,\\ Lb\\right)+Bseg\\left(x,\\ y,\\ z,\\ La,\\ Lb,\\ -La,\\ Lb\\right)+Bseg\\left(x,\\ y,\\ z,\\ -La,\\ Lb,\\ -La,\\ -Lb\\right)+Bseg\\left(x,\\ y,\\ z,\\ -La,\\ -Lb,\\ La,\\ -Lb\\right)\\right)",
+        "description": "Total magnetic field B(x,y,z) of the rectangular current loop"
+      },
+      "v0c": {
+        "type": "VARIABLE",
+        "name": "loopPt\\left(s\\right)",
+        "value": "\\left[La\\cdot \\left(1-2\\cdot \\min\\left(1,\\ \\max\\left(0,\\ \\operatorname{mod}\\left(s,\\ 4\\right)-1\\right)\\right)+2\\cdot \\min\\left(1,\\ \\max\\left(0,\\ \\operatorname{mod}\\left(s,\\ 4\\right)-3\\right)\\right)\\right),\\ Lb\\cdot \\left(-1+2\\cdot \\min\\left(1,\\ \\max\\left(0,\\ \\operatorname{mod}\\left(s,\\ 4\\right)\\right)\\right)-2\\cdot \\min\\left(1,\\ \\max\\left(0,\\ \\operatorname{mod}\\left(s,\\ 4\\right)-2\\right)\\right)\\right),\\ 0\\right]",
+        "description": "Piecewise linear parameterization of the rectangular conductor, s in [0, 4]"
+      }
+    },
+    "mathGraphics": {
+      "camera": {
+        "type": "CAMERA",
+        "isOrthographic": false,
+        "isPanEnabled": false,
+        "isZoomEnabled": true,
+        "isRotateEnabled": true,
+        "useComputed": false,
+        "computedPosition": "\\left[7,\\ -7,\\ 5\\right]",
+        "computedLookAt": "\\left[0,\\ 0,\\ 0\\right]"
+      },
+      "axis-x": {
+        "type": "AXIS",
+        "label": "x",
+        "axis": "x",
+        "min": "-5",
+        "max": "5",
+        "scale": "1",
+        "color": "#808080",
+        "labelVisible": true,
+        "ticksVisible": true,
+        "size": "2",
+        "width": "1"
+      },
+      "axis-y": {
+        "type": "AXIS",
+        "label": "y",
+        "axis": "y",
+        "min": "-5",
+        "max": "5",
+        "scale": "1",
+        "color": "#808080",
+        "labelVisible": true,
+        "ticksVisible": true,
+        "size": "2",
+        "width": "1"
+      },
+      "axis-z": {
+        "type": "AXIS",
+        "label": "z",
+        "axis": "z",
+        "min": "-5",
+        "max": "5",
+        "scale": "1",
+        "color": "#808080",
+        "labelVisible": true,
+        "ticksVisible": true,
+        "size": "2",
+        "width": "1"
+      },
+      "grid-xy": {
+        "type": "GRID",
+        "axes": "xy",
+        "color": "#808080",
+        "width": "1/2",
+        "divisions": "\\left[10,\\ 10\\right]",
+        "snap": false,
+        "visible": true
+      },
+      "grid-yz": {
+        "type": "GRID",
+        "axes": "yz",
+        "color": "#808080",
+        "width": "1/2",
+        "divisions": "\\left[10,\\ 10\\right]",
+        "snap": false,
+        "visible": false
+      },
+      "grid-zx": {
+        "type": "GRID",
+        "axes": "zx",
+        "color": "#808080",
+        "width": "1/2",
+        "divisions": "\\left[10,\\ 10\\right]",
+        "snap": false,
+        "visible": false
+      },
+      "c0d": {
+        "type": "PARAMETRIC_CURVE",
+        "description": "Rectangular copper conductor loop",
+        "expr": "_f(t)=loopPt\\left(t\\right)",
+        "range": "\\left[0,\\ 4\\right]",
+        "color": "#b87333",
+        "samples": "400",
+        "width": "5",
+        "size": "6",
+        "visible": true
+      },
+      "p0e": {
+        "type": "POINT",
+        "description": "Moving charge 1",
+        "coords": "loopPt\\left(\\operatorname{mod}\\left(4\\cdot \\left(ph\\cdot sgnI+\\frac{0}{8}\\right),\\ 4\\right)\\right)",
+        "color": "#ff1e42",
+        "size": "9",
+        "visible": true,
+        "labelVisible": false,
+        "label": ""
+      },
+      "p0f": {
+        "type": "POINT",
+        "description": "Moving charge 2",
+        "coords": "loopPt\\left(\\operatorname{mod}\\left(4\\cdot \\left(ph\\cdot sgnI+\\frac{1}{8}\\right),\\ 4\\right)\\right)",
+        "color": "#ff1e42",
+        "size": "9",
+        "visible": true,
+        "labelVisible": false,
+        "label": ""
+      },
+      "p10": {
+        "type": "POINT",
+        "description": "Moving charge 3",
+        "coords": "loopPt\\left(\\operatorname{mod}\\left(4\\cdot \\left(ph\\cdot sgnI+\\frac{2}{8}\\right),\\ 4\\right)\\right)",
+        "color": "#ff1e42",
+        "size": "9",
+        "visible": true,
+        "labelVisible": false,
+        "label": ""
+      },
+      "p11": {
+        "type": "POINT",
+        "description": "Moving charge 4",
+        "coords": "loopPt\\left(\\operatorname{mod}\\left(4\\cdot \\left(ph\\cdot sgnI+\\frac{3}{8}\\right),\\ 4\\right)\\right)",
+        "color": "#ff1e42",
+        "size": "9",
+        "visible": true,
+        "labelVisible": false,
+        "label": ""
+      },
+      "p12": {
+        "type": "POINT",
+        "description": "Moving charge 5",
+        "coords": "loopPt\\left(\\operatorname{mod}\\left(4\\cdot \\left(ph\\cdot sgnI+\\frac{4}{8}\\right),\\ 4\\right)\\right)",
+        "color": "#ff1e42",
+        "size": "9",
+        "visible": true,
+        "labelVisible": false,
+        "label": ""
+      },
+      "p13": {
+        "type": "POINT",
+        "description": "Moving charge 6",
+        "coords": "loopPt\\left(\\operatorname{mod}\\left(4\\cdot \\left(ph\\cdot sgnI+\\frac{5}{8}\\right),\\ 4\\right)\\right)",
+        "color": "#ff1e42",
+        "size": "9",
+        "visible": true,
+        "labelVisible": false,
+        "label": ""
+      },
+      "p14": {
+        "type": "POINT",
+        "description": "Moving charge 7",
+        "coords": "loopPt\\left(\\operatorname{mod}\\left(4\\cdot \\left(ph\\cdot sgnI+\\frac{6}{8}\\right),\\ 4\\right)\\right)",
+        "color": "#ff1e42",
+        "size": "9",
+        "visible": true,
+        "labelVisible": false,
+        "label": ""
+      },
+      "p15": {
+        "type": "POINT",
+        "description": "Moving charge 8",
+        "coords": "loopPt\\left(\\operatorname{mod}\\left(4\\cdot \\left(ph\\cdot sgnI+\\frac{7}{8}\\right),\\ 4\\right)\\right)",
+        "color": "#ff1e42",
+        "size": "9",
+        "visible": true,
+        "labelVisible": false,
+        "label": ""
+      },
+      "f16": {
+        "type": "VECTOR_FIELD",
+        "description": "Magnetic field lines B (flux-weighted inside loop)",
+        "expr": "_f(x,y,z)=Bloop\\left(x,\\ y,\\ z\\right)",
+        "rangeX": "\\left[-5,\\ 5\\right]",
+        "rangeY": "\\left[-5,\\ 5\\right]",
+        "rangeZ": "\\left[-5,\\ 5\\right]",
+        "color": "rainbow",
+        "colorExpr": "_f(m)=\\frac{\\sqrt{m}\\cdot \\operatorname{abs}\\left(Icur\\right)}{14}",
+        "fieldLines": true,
+        "seedPlane": "\\left[3\\cdot sgnI,\\ 0\\right]",
+        "lines": "\\left[round\\left(3+0.28\\cdot \\operatorname{abs}\\left(Icur\\right)\\right),\\ round\\left(3+0.22\\cdot \\operatorname{abs}\\left(Icur\\right)\\right)\\right]",
+        "seeds": "",
+        "slice": "\\left[sliceOn\\cdot 2,\\ 0\\right]",
+        "sliceFrame": true,
+        "sliceHeatmap": true,
+        "seedPattern": "grid",
+        "samples": "\\left[4,\\ 4,\\ 3\\right]",
+        "scale": "1",
+        "width": "2",
+        "end": true,
+        "arrowCount": "2",
+        "size": "6",
+        "visible": true
+      }
+    },
+    "sliderValues": {
+      "s01": 12,
+      "s02": 3.6,
+      "s03": 2.6,
+      "s05": 0
+    }
+  }
+}
