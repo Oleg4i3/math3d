@@ -3,41 +3,47 @@ import React, { useState } from 'react'
 import { Modal, Checkbox, Button } from 'antd'
 import { setPref } from 'fork/prefs'
 import { loadDehydratedState } from 'store/actions'
-import initialState from 'store/initialState'
 import { setLastSavedState } from 'services/lastSavedState/actions'
 
-import { START_EXAMPLE_ACTIVE } from 'fork/startScene'
+import startScene, { START_EXAMPLE_ACTIVE } from 'fork/startScene'
 
 export default function StartExampleModal() {
   const [open, setOpen] = useState(START_EXAMPLE_ACTIVE)
   const [never, setNever] = useState(false)
+  const [busy, setBusy] = useState(false)
 
   const close = () => {
     if (never) setPref('hideStartExample', true)
     setOpen(false)
   }
-  const startEmpty = () => {
-    const store = window.__m3dStore
-    if (store) {
-      store.dispatch(loadDehydratedState(initialState))
-      store.dispatch(setLastSavedState())
-    }
-    close()
+  // building the demo blocks the page for a moment, so let the button repaint first
+  const showDemo = () => {
+    setBusy(true)
+    setTimeout(() => {
+      const store = window.__m3dStore
+      if (store) {
+        store.dispatch(loadDehydratedState(startScene))
+        store.dispatch(setLastSavedState())
+      }
+      close()
+    }, 60)
   }
 
   return (
     <Modal
       visible={open}
-      title='Example: a piece of cheese'
+      title='Show the demo model?'
       onCancel={close}
       maskClosable={false}
       footer={[
-        <Button key='empty' onClick={startEmpty}>Start with an empty scene</Button>,
-        <Button key='ok' type='primary' onClick={close}>Explore the example</Button>
+        <Button key='empty' onClick={close}>No, empty project</Button>,
+        <Button key='ok' type='primary' loading={busy} onClick={showDemo}>
+          {busy ? 'Loading the demo…' : 'Yes, show the demo'}
+        </Button>
       ]}
     >
       <p>
-        This is a sample scene: a mouse inside a wedge of cheese, built from surfaces, a
+        The demo is a mouse inside a wedge of cheese, built from surfaces, a
         parametric curve and line segments. It all rotates because each folder is multiplied by
         the matrix <i>R</i>, which depends on the animated slider <i>a</i>. Drag to rotate, scroll to zoom, and change any formula
         or range on the left to see what happens.
@@ -47,7 +53,7 @@ export default function StartExampleModal() {
         opened as JSON files.
       </p>
       <Checkbox checked={never} onChange={(e) => setNever(e.target.checked)}>
-        Do not show this example again
+        Don’t ask again
       </Checkbox>
     </Modal>
   )

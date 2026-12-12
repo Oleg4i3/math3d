@@ -6,7 +6,6 @@ import { enableBatching } from 'redux-batched-actions'
 import initialState from './initialState'
 import { rehydrate } from './hydration'
 import { installUndo } from 'fork/undo'
-import startScene, { START_EXAMPLE_ACTIVE } from 'fork/startScene'
 
 const enhancers = []
 const middleware = [thunk]
@@ -30,7 +29,7 @@ const composedEnhancers = compose(
 
 const store = createStore(
   enableBatching(rootReducer),
-  rehydrate(START_EXAMPLE_ACTIVE ? startScene : initialState),
+  rehydrate(initialState), // fork: the demo is loaded only on request
   composedEnhancers
 )
 

@@ -5,7 +5,7 @@ const KEY = 'm3d-prefs'
 const defaults = {
   showComputed: false, // show "=value" under variables
   fillExamples: true, // new objects get example expressions
-  hideStartExample: false // true = start with the empty scene instead of the cheese example
+  hideStartExample: false // true = do not offer the cheese demo on start
 }
 let prefs = { ...defaults }
 try {

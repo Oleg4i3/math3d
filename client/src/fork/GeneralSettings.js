@@ -40,7 +40,7 @@ export default function GeneralSettings() {
         checked={!prefs.hideStartExample}
         onChange={(e) => setPref('hideStartExample', !e.target.checked)}
       >
-        Show the example scene (cheese) when the page opens
+        Offer the demo model (cheese) when the page opens
       </Checkbox>
       <IndexBase />
     </div>
