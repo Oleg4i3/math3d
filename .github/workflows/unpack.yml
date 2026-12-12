@@ -1,0 +1,40 @@
+name: Unpack source archive
+
+on:
+  push:
+    paths: ['m3d-source-v*.zip']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Replace old files with the newest archive
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          zips=(m3d-source-v*.zip)
+          if [ ${#zips[@]} -eq 0 ]; then echo "No archive, nothing to do"; exit 0; fi
+          zip=$(printf '%s\n' "${zips[@]}" | sort -V | tail -n 1)
+
+          # refuse to delete anything if the archive is broken or is not this project
+          unzip -tq "$zip"
+          unzip -l "$zip" client/package.json README.md > /dev/null
+
+          find . -mindepth 1 -maxdepth 1 \
+            ! -name .git ! -name .github ! -name .gitignore ! -name 'LICENSE*' ! -name "$zip" \
+            -exec rm -rf {} +
+          unzip -qo "$zip" -x '.github/*'
+          rm -f m3d-source-v*.zip
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -f .
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Unpack $zip"
+          git push
