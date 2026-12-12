@@ -206,13 +206,13 @@
       "v14": {
         "type": "VARIABLE",
         "name": "Ecyl\\left(x,y,z\\right)",
-        "value": "outCyl\\left(x,\\ y,\\ z\\right)\\cdot \\left[\\frac{x}{rh\\left(x,\\ y\\right)}\\cdot Ssum\\left(x,\\ y,\\ z\\right)\\left[1\\right],\\ \\frac{y}{rh\\left(x,\\ y\\right)}\\cdot Ssum\\left(x,\\ y,\\ z\\right)\\left[1\\right],\\ Ssum\\left(x,\\ y,\\ z\\right)\\left[2\\right]\\right]",
+        "value": "outCyl\\left(x,\\ y,\\ z\\right)\\cdot \\left[\\frac{x}{rh\\left(x,\\ y\\right)}\\cdot Ssum\\left(x,\\ y,\\ z\\right)\\left[0\\right],\\ \\frac{y}{rh\\left(x,\\ y\\right)}\\cdot Ssum\\left(x,\\ y,\\ z\\right)\\left[0\\right],\\ Ssum\\left(x,\\ y,\\ z\\right)\\left[1\\right]\\right]",
         "description": "Electrostatic field E(x, y, z) of the charged cylinder"
       },
       "v15": {
         "type": "VARIABLE",
         "name": "Vcyl\\left(x,y,z\\right)",
-        "value": "Ssum\\left(x,\\ y,\\ z\\right)\\left[3\\right]",
+        "value": "Ssum\\left(x,\\ y,\\ z\\right)\\left[2\\right]",
         "description": "Electrostatic potential V(x, y, z)"
       },
       "v16": {
