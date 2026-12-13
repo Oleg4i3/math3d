@@ -2736,6 +2736,17 @@ export const VectorField = (function () {
   }
 
   /* Slice mode: seeds on the line (slice plane) x (seed plane); density ~ max(0, sgn*F.n) along the line -> equal flux between neighbouring lines. */
+  /* fork: seedPlane [axis, offset, radius] starts lines only within that distance of the axis */
+  function flSeedRegion(raw, plane) {
+    var r = plane[2],
+      k = Math.abs(plane[0]) - 1;
+    if (!r) return raw;
+    return function (x, y, z) {
+      var p = [x, y, z];
+      p[k] = 0;
+      return p[0] * p[0] + p[1] * p[1] + p[2] * p[2] < r * r ? raw(x, y, z) : null;
+    };
+  }
   function flLineSeeds(raw, ranges, sl, plane, N) {
     var a = plane[0],
       d = plane[1],
@@ -3296,8 +3307,7 @@ export const VectorField = (function () {
       mode = "line";
       if (spec.pattern !== "rings") {
         var rawF = flMakeField(spec.fn, deadline, null),
-          allS = flPlaneSeeds(
-            rawF,
+          allS = flPlaneSeeds(flSeedRegion(rawF, spec.plane),
             ranges,
             spec.plane,
             spec.N,
@@ -3319,10 +3329,9 @@ export const VectorField = (function () {
         }
       }
       if (!seeds)
-        seeds = flLineSeeds(raw, ranges, spec.slice, spec.plane, spec.N);
+        seeds = flLineSeeds(flSeedRegion(raw, spec.plane), ranges, spec.slice, spec.plane, spec.N);
     } else if (spec.plane) {
-      seeds = flPlaneSeeds(
-        raw,
+      seeds = flPlaneSeeds(flSeedRegion(raw, spec.plane),
         ranges,
         spec.plane,
         spec.N,
@@ -3553,7 +3562,7 @@ export const VectorField = (function () {
       )
         throw flErr(
           "slice",
-          "Expected [axis, offset]: axis = 1 (x), 2 (y) or 3 (z) is the normal of the slice plane, the offset is the plane position; axis 0 (or empty) switches the slice off.",
+          "Expected [axis, offset] or [axis, offset, radius]: axis = 1 (x), 2 (y) or 3 (z) is the normal of the slice plane, the offset is the plane position; axis 0 (or empty) switches the slice off.",
         );
       if (sl0[0] !== 0) {
         var ks = Math.abs(sl0[0]) - 1;
@@ -3644,13 +3653,13 @@ export const VectorField = (function () {
         var pl = p.seedPlane;
         if (Array.isArray(pl)) {
           if (
-            !isVector(pl, 2) ||
+            !(isVector(pl, 2) || (isVector(pl, 3) && pl[2] > 0)) ||
             [1, 2, 3].indexOf(Math.abs(pl[0])) < 0 ||
             pl[0] !== Math.round(pl[0])
           ) {
             throw flErr(
               "seedPlane",
-              "Expected [axis, offset]: axis = \u00b11 (x), \u00b12 (y) or \u00b13 (z); the sign sets the direction of the normal, the offset is the plane position.",
+              "Expected [axis, offset] or [axis, offset, radius]: axis = \u00b11 (x), \u00b12 (y) or \u00b13 (z); the sign sets the direction of the normal, the offset is the plane position.",
             );
           }
           var k = Math.abs(pl[0]) - 1;
