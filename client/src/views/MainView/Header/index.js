@@ -35,11 +35,11 @@ const HeaderGroup = styled.div`
 const Header = () => {
   return (
     <HeaderContainer>
-      <HeaderGroup>
+      <HeaderGroup className='m3d-title'>
         <HeaderButton type='brand'>Math3D</HeaderButton>
         <TitleInput />
       </HeaderGroup>
-      <HeaderGroup>
+      <HeaderGroup className='m3d-menu'>
         <HeaderMenu>
           <Item><UndoButton /></Item>
           <Item><MathMatrixButton /></Item>

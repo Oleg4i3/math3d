@@ -3748,6 +3748,14 @@ export const VectorField = (function () {
     out[o + 2] = c[2];
     out[o + 3] = c[3] === undefined ? 1 : c[3];
   }
+  /* fork: on field lines only the cones are wanted. A cone's size is size*width, so a
+     hair-thin shaft with a proportionally larger size leaves the cone alone. */
+  function flHeads(g) {
+    var w = g.flWidth === undefined ? 2 : g.flWidth,
+      s = g.flSize === undefined ? 6 : g.flSize,
+      thin = g.flCones ? 0.001 : w;
+    g.select("vector").set({ width: thin, size: thin > 0 ? (s * w) / thin : s });
+  }
   function flPaint(nodes, p, c) {
     var g = nodes.groupNode,
       lineN = g.select("line.fl"),
@@ -3770,6 +3778,8 @@ export const VectorField = (function () {
       solidL = c.heat ? "#1c1c1c" : solid;
     lineN.set("color", solidL);
     vecN.set("color", solidL);
+    g.flCones = !c.arrowMode;
+    flHeads(g);
     if (!c.arrowMode) {
       var lines = res.lines,
         H = lines.length,
@@ -4157,11 +4167,14 @@ export const VectorField = (function () {
         }),
         width: function (nodes, p) {
           validateReal(p.width);
-          nodes.groupNode.select("line.fl, vector").set("width", p.width);
+          nodes.groupNode.select("line.fl").set("width", p.width);
+          nodes.groupNode.flWidth = p.width;
+          flHeads(nodes.groupNode);
         },
         size: function (nodes, p) {
           validateReal(p.size);
-          nodes.groupNode.select("vector").set("size", p.size);
+          nodes.groupNode.flSize = p.size;
+          flHeads(nodes.groupNode);
         },
       };
       r.mathboxRender = function (parent) {

@@ -6,6 +6,7 @@ import { enableBatching } from 'redux-batched-actions'
 import initialState from './initialState'
 import { rehydrate } from './hydration'
 import { installUndo } from 'fork/undo'
+import 'fork/touchKeys'
 
 const enhancers = []
 const middleware = [thunk]

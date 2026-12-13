@@ -2,7 +2,6 @@
 
 A fork of [math3d-react](https://github.com/ChristopherChudzicki/math3d-react), a 3D math sandbox.
 It builds into **one self-contained `math3d.html`** that opens straight from disk, no server needed.
-Almost all of the additional code was written by Claude AI
 
 [Українська версія](#math3d-форк)
 
@@ -36,6 +35,7 @@ Almost all of the additional code was written by Claude AI
 - **Undo** (button and `Ctrl+Z`), collapsible objects, computed values of variables (optional).
 - Perspective depth slider; panning is on by default.
 - Scenes are files: **Open JSON** / **Save JSON**; built-in **Examples**.
+- On touch screens a key bar (cursor, select, delete, copy, paste) helps to edit formulas.
 - Works offline, no analytics.
 
 ## Files
@@ -101,10 +101,10 @@ License: that of the upstream project.
 - **Undo** (кнопка та `Ctrl+Z`), згортання об’єктів, обчислені значення змінних (за бажанням).
 - Слайдер глибини перспективи; панорамування ввімкнене за замовчуванням.
 - Сцени зберігаються у файлах: **Open JSON** / **Save JSON**; є вбудовані **Examples**.
+- На сенсорних екранах є панель клавіш для редагування формул (курсор, виділення, видалення, копіювання, вставка).
 - Працює без мережі, без аналітики.
 
-## Файли, збірка
+## Файли, збірка, відомі проблеми
 
 `math3d.html` — готова збірка, `client/` — вихідний код, `tools/` — шаблон і збирач, `demos/` — сцени,
-----
-Майже весь додатковий код був написаний Claude AI
+`BUILD.md` — список змін (російською). Команди збірки та відомі проблеми — в англійській частині вище.

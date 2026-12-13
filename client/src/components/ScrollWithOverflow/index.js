@@ -135,7 +135,7 @@ export default class ScrollWithOverflow extends React.PureComponent<Props, State
         <ScrollingDivInner>
           {this.props.children}
         </ScrollingDivInner>
-        <PaddingCover ref={this.coverRef} />
+        <PaddingCover className='m3d-cover' ref={this.coverRef} />
       </ScrollingDiv>
     )
   }
