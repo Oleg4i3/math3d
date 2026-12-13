@@ -18,6 +18,9 @@ import { indexPre } from 'utils/mathjs/indexing'
  */
 export default function mathquillToMathJS(fromMQ: string) {
   fromMQ = indexPre(mathMatrixPre(fromMQ))
+    // fork: |x| is a modulus, |a| the length of a vector
+    .replace(/\\left\|/g, ' mag(')
+    .replace(/\\right\|/g, ')')
     .replace(/\\geq?(?![a-zA-Z])/g, '>=')
     .replace(/\\leq?(?![a-zA-Z])/g, '<=')
     .replace(/\\neq?(?![a-zA-Z])/g, '!=')

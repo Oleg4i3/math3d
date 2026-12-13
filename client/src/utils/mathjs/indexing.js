@@ -64,7 +64,18 @@ export function installIndexing(math) {
     })
   }
   list.rawArgs = true
-  math.import({ if: iff, sub_, at_, list }, { override: true })
+  // fork: |x|. A number gives its modulus, a vector its length
+  const mag = (x) => {
+    const a = x && x.toArray ? x.toArray() : x
+    if (!Array.isArray(a)) return math.abs(a)
+    const rows = a.map((r) => (r && r.toArray ? r.toArray() : r))
+    if (rows.length > 1 && rows.some((r) => Array.isArray(r) && r.length > 1)) {
+      throw new Error('|M| of a matrix is not defined here; use det(M)')
+    }
+    const flat = [].concat(...rows)
+    return math.sqrt(flat.reduce((s, v) => math.add(s, math.multiply(math.abs(v), math.abs(v))), 0))
+  }
+  math.import({ if: iff, sub_, at_, list, mag }, { override: true })
 }
 
 const split = s => {

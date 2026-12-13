@@ -117,7 +117,22 @@ export default class MathInput extends React.PureComponent<Props, State> {
 
   onEdit(mq: MQMathField) {
     const { prefix } = this.props
-    const latex = mq.latex()
+    // fork: typing "abs" turns into | |, the way "sqrt" turns into a root sign
+    if (this._converting) return
+    let latex = mq.latex()
+    const before = this._last === undefined ? this.props.latex : this._last
+    const op = '\\operatorname{abs}'
+    for (let i = latex.indexOf(op); i >= 0; i = latex.indexOf(op, i + 1)) {
+      if (before === latex.slice(0, i) + 'ab' + latex.slice(i + op.length)) {
+        this._converting = true
+        for (let k = 0; k < 3; k++) mq.keystroke('Backspace')
+        mq.typedText('|')
+        this._converting = false
+        latex = mq.latex()
+        break
+      }
+    }
+    this._last = latex
     const errorData = this.validateSelf(latex)
     this.props.onValidatedTextChange(prefix + latex, errorData)
   }
