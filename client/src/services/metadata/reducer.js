@@ -1,4 +1,5 @@
 // @flow
+import { t } from 'fork/i18n'
 import {
   SET_CREATION_DATE, typeof setCreationDate,
   SET_TITLE, typeof setTitle
@@ -14,7 +15,7 @@ type State = {
 type Action = ExtractReturn<setTitle> | ExtractReturn<setCreationDate>
 
 export const initialState: State = {
-  title: 'Untitled',
+  title: t('Untitled'),
   indexBase: 0,
   versionAtCreation: process.env.REACT_APP_VERSION,
   creationDate: JSON.stringify(new Date())

@@ -1,4 +1,5 @@
 // @flow
+import { t } from 'fork/i18n'
 export const FOLDER = 'FOLDER'
 export const defaultSettings = {
   isCollapsed: false,
@@ -7,5 +8,5 @@ export const defaultSettings = {
   transformMatrix: '', // fork: see fork/folderTransform.js
   transformShift: '',
   hidden: false, // fork: eye icon; true hides all graphics of the folder
-  description: 'Folder'
+  description: t('Folder')
 }

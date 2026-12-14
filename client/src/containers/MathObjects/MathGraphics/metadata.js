@@ -1,4 +1,6 @@
 // @flow
+import { t } from 'fork/i18n'
+import 'fork/words'
 import type { MetaData } from './types'
 
 function genDescription(defaultDescription: string) {
@@ -27,18 +29,18 @@ const universal: MetaData = {
   zIndex: {
     inputType: 'math',
     defaultValue: '0',
-    label: 'z-index'
+    label: t('z-index')
   },
   zBias: {
     inputType: 'math',
     defaultValue: '0',
-    label: 'z-bias'
+    label: t('z-bias')
   },
   calculatedVisibility: {
     inputType: 'math',
     defaultValue: '',
     allowEmpty: true,
-    label: 'calculated visibility'
+    label: t('calculated visibility')
   }
 }
 
@@ -50,13 +52,13 @@ const labeled: MetaData = {
   labelVisible: {
     inputType: 'boolean',
     defaultValue: false,
-    label: 'label visible'
+    label: t('label visible')
   },
   // fork: label font size in px (was fixed at 16)
   labelSize: {
     inputType: 'math',
     defaultValue: '16',
-    label: 'label size'
+    label: t('label size')
   }
 }
 
@@ -90,12 +92,12 @@ const axisSpecific: MetaData = {
   labelVisible: {
     inputType: 'boolean',
     defaultValue: true,
-    label: 'label visible'
+    label: t('label visible')
   },
   ticksVisible: {
     inputType: 'boolean',
     defaultValue: true,
-    label: 'ticks visible'
+    label: t('ticks visible')
   },
   size: {
     inputType: 'math',
@@ -141,7 +143,7 @@ export const gridMeta: MetaData = {
 
 // ---------- Point ---------- //
 const pointSpecific: MetaData = {
-  description: genDescription('Point'),
+  description: genDescription(t('Point')),
   coords: {
     inputType: 'math',
     defaultValue: '\\left[0,0,0\\right]',
@@ -180,7 +182,7 @@ const lineLike: MetaData = {
 }
 
 const lineSpecific: MetaData = {
-  description: genDescription('Line'),
+  description: genDescription(t('Line')),
   coords: {
     inputType: 'math',
     defaultValue: '\\left[\\left[1,1,1\\right], \\left[-1,1,-1\\right]\\right]',
@@ -397,11 +399,11 @@ const implicitSurfaceSpecific: MetaData = {
   smooth: {
     inputType: 'math',
     defaultValue: '1',
-    label: 'smoothing (0-3)'
+    label: t('smoothing (0-3)')
   },
-  gridX: { inputType: 'math', defaultValue: '8', label: 'x gridlines' },
-  gridY: { inputType: 'math', defaultValue: '8', label: 'y gridlines' },
-  gridZ: { inputType: 'math', defaultValue: '8', label: 'z gridlines' },
+  gridX: { inputType: 'math', defaultValue: '8', label: t('x gridlines') },
+  gridY: { inputType: 'math', defaultValue: '8', label: t('y gridlines') },
+  gridZ: { inputType: 'math', defaultValue: '8', label: t('z gridlines') },
   gridOpacity: { inputType: 'math', defaultValue: '0.7' },
   gridWidth: { inputType: 'math', defaultValue: '2' },
   opacity: {
@@ -450,67 +452,67 @@ const vectorFieldSpecific: MetaData = {
   fieldLines: {
     inputType: 'boolean',
     defaultValue: true,
-    label: 'field lines (off: arrows)'
+    label: t('field lines (off: arrows)')
   },
   seedPlane: {
     inputType: 'math',
     defaultValue: '[2, 0]',
     allowEmpty: true,
-    label: 'seed plane [\u00b1axis, offset]'
+    label: t('seed plane [±axis, offset]')
   },
   slice: {
     inputType: 'math',
     defaultValue: '',
     allowEmpty: true,
-    label: 'slice plane [axis, offset] (axis 0 or empty: off)'
+    label: t('slice plane [axis, offset] (axis 0 or empty: off)')
   },
   sliceFrame: {
     inputType: 'boolean',
     defaultValue: true,
-    label: 'slice plane frame'
+    label: t('slice plane frame')
   },
   stopSpheres: {
     inputType: 'math',
     defaultValue: '',
     allowEmpty: true,
-    label: 'stop spheres [[x, y, z, r], ...] (lines end inside)'
+    label: t('stop spheres [[x, y, z, r], ...] (lines end inside)')
   },
   sliceHeatmap: {
     inputType: 'boolean',
     defaultValue: false,
-    label: 'slice heat map (field magnitude)'
+    label: t('slice heat map (field magnitude)')
   },
   autoSeed: {
     inputType: 'boolean',
     defaultValue: false,
     label:
-      'auto seeds from stop spheres (equal flux; sinks fill the gaps; lines = count for the strongest charge)'
+      t('auto seed from stop spheres')
   },
   seedPattern: {
     inputType: 'text',
     defaultValue: 'grid',
-    label: 'seed pattern: grid | rings'
+    label: t('seed pattern: grid | rings')
   },
   lines: {
     inputType: 'math',
     defaultValue: '36',
-    label: 'lines (for seed plane)'
+    label: t('lines (for seed plane)')
   },
   seeds: {
     inputType: 'math',
     defaultValue: '',
     allowEmpty: true,
-    label: 'seed points (list)'
+    label: t('seed points (list)')
   },
   samples: {
     inputType: 'math',
     defaultValue: '[4, 4, 3]',
-    label: 'grid seeds [nx, ny, nz] (slice: normal axis ignored)'
+    label: t('grid seeds [nx, ny, nz] (slice: normal axis ignored)')
   },
   scale: {
     inputType: 'math',
     defaultValue: '1',
-    label: 'arrow scale (arrows mode)'
+    label: t('arrow scale (arrows mode)')
   },
   width: {
     inputType: 'math',
@@ -519,17 +521,17 @@ const vectorFieldSpecific: MetaData = {
   end: {
     inputType: 'boolean',
     defaultValue: true,
-    label: 'arrowheads'
+    label: t('arrowheads')
   },
   arrowCount: {
     inputType: 'math',
     defaultValue: '2',
-    label: 'arrows per line'
+    label: t('arrows per line')
   },
   size: {
     inputType: 'math',
     defaultValue: '6',
-    label: 'arrowhead size'
+    label: t('arrowhead size')
   }
 }
 

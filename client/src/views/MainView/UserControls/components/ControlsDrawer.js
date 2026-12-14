@@ -1,3 +1,4 @@
+import { t } from 'fork/i18n'
 import React from 'react'
 import Drawer from 'containers/Drawer'
 import SortableTree from 'containers/SortableTree'
@@ -57,12 +58,12 @@ const ControlsDrawer = () => {
         id='controls'
         tabBarExtraContent={<ControllerHeader menuItems={menuItems}/>}
       >
-        <TabPane tab='Main' key='1'>
+        <TabPane tab={t('Main')} key='1'>
           <ScrollWithOverflow>
             <SortableTree root='root' />
           </ScrollWithOverflow>
         </TabPane>
-        <TabPane tab={<span> Axes & <br/> Camera</span>} key='2'>
+        <TabPane tab={<span> {t('Axes &')} <br/> {t('Camera')}</span>} key='2'>
           <ScrollWithOverflow>
             <SortableTree root='setup' />
           </ScrollWithOverflow>

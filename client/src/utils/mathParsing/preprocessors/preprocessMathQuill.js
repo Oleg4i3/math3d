@@ -21,6 +21,8 @@ export default function mathquillToMathJS(fromMQ: string) {
     // fork: |x| is a modulus, |a| the length of a vector
     .replace(/\\left\|/g, ' mag(')
     .replace(/\\right\|/g, ')')
+    // and, or, not are operators for mathjs: used as functions they get other names
+    .replace(/(^|[^a-zA-Z\\])(and|or|not)(?=\\left\()/g, '$1$2f')
     .replace(/\\geq?(?![a-zA-Z])/g, '>=')
     .replace(/\\leq?(?![a-zA-Z])/g, '<=')
     .replace(/\\neq?(?![a-zA-Z])/g, '!=')
@@ -43,6 +45,14 @@ export default function mathquillToMathJS(fromMQ: string) {
     { tex: '\\operatorname{arccosh}', mathjs: 'arccosh' },
     { tex: '\\operatorname{arcsinh}', mathjs: 'arcsinh' },
     { tex: '\\operatorname{arctanh}', mathjs: 'arctanh' },
+    { tex: '\\operatorname{max}', mathjs: 'max' },
+    { tex: '\\operatorname{min}', mathjs: 'min' },
+    { tex: '\\operatorname{arccot}', mathjs: 'arccot' },
+    { tex: '\\operatorname{arcsec}', mathjs: 'arcsec' },
+    { tex: '\\operatorname{arccsc}', mathjs: 'arccsc' },
+    { tex: '\\operatorname{arccoth}', mathjs: 'arccoth' },
+    { tex: '\\operatorname{arcsech}', mathjs: 'arcsech' },
+    { tex: '\\operatorname{arccsch}', mathjs: 'arccsch' },
     { tex: '\\cdot', mathjs: ' * ' },
     // fork: cross product; % has multiplication precedence and is reassigned to cross()
     { tex: '\\times', mathjs: ' % ' },

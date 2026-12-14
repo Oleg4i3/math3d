@@ -1,3 +1,4 @@
+import { t } from 'fork/i18n'
 import React, { Fragment, PureComponent, createRef } from 'react'
 import PropTypes from 'prop-types'
 import styled, { css } from 'styled-components'
@@ -189,9 +190,9 @@ export default class MathObjectUI extends PureComponent {
         title: `Delete folder "${description}"?`,
         content: `${childCount} object${childCount === 1 ? '' : 's'} inside will be deleted with it. `
           + 'You can bring it back with Undo (Ctrl+Z).',
-        okText: 'Delete',
+        okText: t('Delete'),
         okType: 'danger',
-        cancelText: 'Cancel',
+        cancelText: t('Cancel'),
         onOk: () => this.props.deleteFolderWithContents(id)
       } )
       return

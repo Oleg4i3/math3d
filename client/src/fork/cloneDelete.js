@@ -1,3 +1,4 @@
+import { t } from 'fork/i18n'
 // fork: clone an object, clone a folder, delete a folder together with its contents.
 // Every operation is one batched action, so one Ctrl+Z (or the Undo button) reverts it completely.
 import React from 'react'
@@ -125,7 +126,7 @@ export const deleteFolderWithContents = (id) => (dispatch, getState) => {
   const hide = message.info(
     <span>
       Folder deleted.{' '}
-      <a onClick={() => { undo(); hide() }}>Undo</a> (Ctrl+Z)
+      <a onClick={() => { undo(); hide() }}>{t('Undo')}</a> (Ctrl+Z)
     </span>,
     7
   )

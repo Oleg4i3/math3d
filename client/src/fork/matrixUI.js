@@ -1,3 +1,4 @@
+import { t } from 'fork/i18n'
 import React from "react";
 import { Icon } from "antd";
 import store from "store/index";
@@ -90,7 +91,7 @@ export function mathSliderOffer(msg) {
           textDecoration: "underline"
         }
       },
-      "Add slider for " + nm
+      t("Add slider for") + " " + nm
     )
   );
 }
@@ -107,41 +108,6 @@ export function mathInsertCol3() {
   } catch (err) {}
   return false;
 }
-export function MathColButton() {
-  return React.createElement(
-    "span",
-    {
-      title: "Insert 3\u00d71 column vector (for affine maps: M\u00b7v + b)",
-      onMouseDown: function(ev) {
-        ev.preventDefault();
-        mathInsertCol3();
-      }
-    },
-    React.createElement(Icon, {
-      type: "column-height",
-      style: { paddingRight: "4px" }
-    }),
-    "Column 3\u00d71"
-  );
-}
-export function MathMatrixButton() {
-  return React.createElement(
-    "span",
-    {
-      title: "Insert 3×3 matrix (Ctrl+M)",
-      onMouseDown: function(ev) {
-        ev.preventDefault();
-        mathInsertMatrix3();
-      }
-    },
-    React.createElement(Icon, {
-      type: "table",
-      style: { paddingRight: "4px" }
-    }),
-    "Matrix 3×3"
-  );
-}
-
 export function mathInsertCross() {
   var el = document.querySelector(".mq-editable-field.mq-focused");
   if (!el) return false;
@@ -155,34 +121,11 @@ export function mathInsertCross() {
   } catch (err) {}
   return false;
 }
-export function MathCrossButton() {
-  return React.createElement(
-    "span",
-    {
-      title: "Insert cross product \u00d7 (for 3D vectors)",
-      onMouseDown: function(ev) {
-        ev.preventDefault();
-        mathInsertCross();
-      }
-    },
-    React.createElement(Icon, {
-      type: "close",
-      style: { paddingRight: "4px" }
-    }),
-    "Cross \u00d7"
-  );
-}
-
-export function MathIndexButton() {
-  return React.createElement("span", {
-    title: "Insert subscript index (x_i, M_{i,j})",
-    onMouseDown: function(ev) {
-      ev.preventDefault();
-      var el = document.querySelector(".mq-editable-field.mq-focused");
-      if (!el) return;
-      var f = window.MathQuill.getInterface(2)(el);
-      f.typedText("_");
-      f.focus();
-    }
-  }, "Index x\u1d62");
+export function mathInsertIndex() {
+  var el = document.querySelector(".mq-editable-field.mq-focused");
+  if (!el) return false;
+  var f = window.MathQuill.getInterface(2)(el);
+  f.typedText("_");
+  f.focus();
+  return true;
 }

@@ -1,4 +1,6 @@
 // @flow
+import { t } from 'fork/i18n'
+import 'fork/words'
 import type { MetaData } from './types'
 import { capitalize } from 'utils/helpers'
 import type { MathObjectWrapper, Settings, Support } from '../MathObject'
@@ -41,7 +43,7 @@ export default class MathGraphic implements MathObjectWrapper {
   static getDefaultSettings(type: string, metadata: MetaData, description: ?string) {
     const initial = {
       type,
-      description: description || capitalize(type),
+      description: t(description || capitalize(type)),
       useCalculatedVisibility: false
     }
     return Object.keys(metadata).reduce((acc, property) => {

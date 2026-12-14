@@ -1,4 +1,5 @@
 // @flow
+import { t } from 'fork/i18n'
 import React, { PureComponent } from 'react'
 import { Grid as GridGraphic } from 'components/MathBox'
 import MathGraphic from '../MathGraphic'
@@ -38,7 +39,7 @@ export class GridUI extends PureComponent<Props> {
       >
         <MainRow>
           <Cell>
-            <Label>Axes:</Label>
+            <Label>{t('Axes:')}</Label>
             <ConnectedStaticMath parentId={this.props.id} field='axes' />
           </Cell>
         </MainRow>

@@ -1,4 +1,6 @@
 // @flow
+import { t, lang } from 'fork/i18n'
+import 'fork/words'
 // Side panel ("Color Map" tab) for ImplicitSurface and VectorField (fork addition)
 import React from 'react'
 import { connect } from 'react-redux'
@@ -29,7 +31,7 @@ function _ColorMapStatus(props: Props) {
       colors={extendedColors}
       id={id}
       extraTabs={
-        <TabPane tab='Color Map' key='colorMap'>
+        <TabPane tab={t('Color Map')} key='colorMap'>
           <ColorScale color={color}/>
           <p>
             <StaticMathStyled latex={isField ? 'g(m)=' : 'f(X, Y, Z)='}/>
@@ -40,12 +42,13 @@ function _ColorMapStatus(props: Props) {
             prefix={isField ? '_f(m)=' : '_f(X, Y, Z)='}
           />
           {isField
-            ? <p>Here <strong>m</strong> = |F| / max|F| {'\u2208'} [0, 1] over the drawn lines; g(m) {'\u2208'} [0, 1] is passed to the palette.</p>
-            : <p>Note: The values <strong>capital</strong> X, Y, Z represent scaled axis coordinates, and range from 0 to 1.</p>
+            ? (lang === 'uk' ? <p>{t('field-note')}</p> : <p>Here <strong>m</strong> = |F| / max|F| {'\u2208'} [0, 1] over the drawn lines; g(m) {'\u2208'} [0, 1] is passed to the palette.</p>)
+            : (lang === 'uk' ? <p>{t('surface-note')}</p> : <p>Note: The values <strong>capital</strong> X, Y, Z represent scaled axis coordinates, and range from 0 to 1.</p>)
           }
           <p>
             <em>
-              {isField
+              {lang === 'uk' ? t(isField ? 'field-palette' : 'surface-palette')
+                : isField
                 ? 'Pick a palette (rainbow, bluered, temperature) in the Color tab to color the lines by field strength; a plain color draws uniform lines.'
                 : 'Pick a palette (rainbow, bluered, temperature) in the Color tab to enable the color map. Default: color by height (Z).'}
             </em>

@@ -1,4 +1,5 @@
 // @flow
+import { t } from 'fork/i18n'
 import { withNewColor } from 'fork/nextColor'
 import * as React from 'react'
 import styled from 'styled-components'
@@ -103,10 +104,9 @@ export default class ControllerHeader extends React.PureComponent<Props> {
   renderMenuItem = ( { type, description, support }: MenuItem) => {
     return (
       <Menu.Item key={type}>
-        {description}
+        {t(description)}
         {support === 'experimental' && (
           <WarningSpan>
-            {' '}( <Icon type="experiment" /> Unstable Feature)
           </WarningSpan>
         )}
       </Menu.Item>
@@ -130,7 +130,7 @@ export default class ControllerHeader extends React.PureComponent<Props> {
         <GradientDiv>
           <NewObjectButton>
             <Icon type="plus" />
-            Add Object
+            {t('Add Object')}
           </NewObjectButton>
         </GradientDiv>
       </Dropdown>

@@ -1,3 +1,4 @@
+import { t } from 'fork/i18n'
 // fork: helpers for editing formulas
 // 1) Android keyboards usually report Backspace as an "unidentified" key, which MathQuill ignores,
 //    and MathQuill selects only with a mouse. On touch screens a key bar is shown above the keyboard.
@@ -39,7 +40,7 @@ bar.id = 'm3d-keys'
 KEYS.forEach(([label, run]) => {
   const b = document.createElement('button')
   b.type = 'button'
-  b.textContent = label
+  b.textContent = t(label)
   // keep the focus (and the keyboard) in the formula
   b.addEventListener('pointerdown', (e) => e.preventDefault())
   b.addEventListener('mousedown', (e) => e.preventDefault())

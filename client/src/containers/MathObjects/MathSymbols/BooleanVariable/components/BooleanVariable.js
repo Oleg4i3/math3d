@@ -1,4 +1,5 @@
 // @flow
+import { t } from 'fork/i18n'
 import React, { PureComponent } from 'react'
 import { Switch } from 'antd'
 import MathObjectUI from 'containers/MathObjects/MathObjectUI'
@@ -30,7 +31,7 @@ export default class BooleanVariable extends PureComponent<Props> {
         <MainRow>
           <Cell>
             <Label>
-              Name:
+              {t('Name:')}
             </Label>
             <MathInputLHS
               parentId={this.props.id}
@@ -38,7 +39,7 @@ export default class BooleanVariable extends PureComponent<Props> {
           </Cell>
           <Cell>
             <Label>
-              Value:
+              {t('Value:')}
             </Label>
             <Switch
               checkedChildren='On'

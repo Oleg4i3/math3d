@@ -1,3 +1,4 @@
+import { t } from 'fork/i18n'
 // fork: undo (button + Ctrl+Z). Snapshots of the scene slices of the store; typing is coalesced.
 import React, { useState, useEffect } from 'react'
 import { Icon } from 'antd'
@@ -112,7 +113,7 @@ export function UndoButton() {
   const enabled = canUndo()
   return (
     <span
-      title="Undo (Ctrl+Z)"
+      title={t('Undo (Ctrl+Z)')}
       style={{ opacity: enabled ? 1 : 0.4 }}
       onMouseDown={(ev) => {
         ev.preventDefault()
@@ -120,7 +121,7 @@ export function UndoButton() {
       }}
     >
       <Icon type="undo" style={{ paddingRight: '4px' }} />
-      Undo
+      {t('Undo')}
     </span>
   )
 }

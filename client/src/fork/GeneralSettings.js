@@ -1,3 +1,4 @@
+import { t } from 'fork/i18n'
 // fork: Settings popover in the header (general checkboxes)
 import React from 'react'
 import { Icon, Popover, Checkbox, Radio } from 'antd'
@@ -26,14 +27,14 @@ export default function GeneralSettings() {
         checked={prefs.showComputed}
         onChange={(e) => setPref('showComputed', e.target.checked)}
       >
-        Show computed values of variables
+        {t('Show computed values of variables')}
       </Checkbox>
       <Checkbox
         style={{ marginLeft: 0, marginTop: 8 }}
         checked={prefs.fillExamples}
         onChange={(e) => setPref('fillExamples', e.target.checked)}
       >
-        Fill in an example when adding objects
+        {t('Fill in an example when adding objects')}
       </Checkbox>
       <Checkbox
         style={{ marginLeft: 0, marginTop: 8 }}
@@ -46,10 +47,10 @@ export default function GeneralSettings() {
     </div>
   )
   return (
-    <Popover content={content} title="Settings" trigger="click" placement="bottomRight">
+    <Popover content={content} title={t('Settings')} trigger="click" placement="bottomRight">
       <span>
         <Icon type="setting" style={{ paddingRight: '4px' }} />
-        Settings
+        {t('Settings')}
       </span>
     </Popover>
   )

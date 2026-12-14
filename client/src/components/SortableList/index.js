@@ -1,3 +1,4 @@
+import { t } from 'fork/i18n'
 import React, { Fragment } from 'react'
 import { Droppable } from 'react-beautiful-dnd'
 import PartlyDraggable from './PartlyDraggable'
@@ -11,7 +12,7 @@ const DraggableItemContainer = styled.div`
 const InnerDroppable = styled.div`
   &:empty {
     ::before {
-      content: "Drag an object here to add it to this folder...";
+      content: t('Drag an object here to add it to this folder...');
       // use line-height instead of padding to ensure Draggables stay aligned
       line-height: 333%;
     }

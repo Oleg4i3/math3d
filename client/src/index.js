@@ -1,3 +1,4 @@
+import 'fork/words' // the dictionary must be complete before modules use it
 import React from 'react'
 import store from './store'
 import { render } from 'react-dom'

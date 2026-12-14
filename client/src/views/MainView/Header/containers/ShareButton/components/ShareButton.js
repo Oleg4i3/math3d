@@ -1,4 +1,5 @@
 // @flow
+import { t } from 'fork/i18n'
 import React, { PureComponent } from "react";
 import { Button, Icon, Input } from "antd";
 import PopModal from "components/PopModal";
@@ -114,7 +115,7 @@ export default class ShareButton extends PureComponent<Props, State> {
         <CopyContainer>
           <CopyToClipboard text={url} onCopy={this.onCopy}>
             <Button type="primary" style={copyButtonStyle}>
-              Copy
+              {t('Copy')}
             </Button>
           </CopyToClipboard>
           <CopyStatus isVisible={this.state.isCopied}>Copied!</CopyStatus>

@@ -1,3 +1,4 @@
+import { t } from 'fork/i18n'
 import React from 'react'
 import styled from 'styled-components'
 import SubtleButton from 'components/SubtleButton'
@@ -63,7 +64,7 @@ export function CollapseButton(props) {
 
 export default function DeleteButton(props) {
   return (
-    <StyledDeleteButton {...props} title='Delete'>
+    <StyledDeleteButton {...props} title={t('Delete')}>
       <Icon
         type='delete'
       />

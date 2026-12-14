@@ -8,8 +8,8 @@ It builds into **one self-contained `math3d.html`** that opens straight from dis
 ## Differences from the original
 
 ### Math
-- **Matrices and column vectors** (3×3 and 3×1): `Ctrl+M` or the header buttons; products `M·v`, `A·B`.
-- **Cross product** `a × b` (button **Cross ×**). Use `·` for ordinary multiplication.
+- **Matrices and column vectors** (3×3 and 3×1): `Ctrl+M` or the **Matrices** menu; products `M·v`, `A·B`.
+- **Cross product** `a × b` (**Matrices** menu). Use `·` for ordinary multiplication.
 - **Indices**: `x[0]`, `x_k`, `M_{i,j}`, counted from 0 or 1 (Settings; saved with the scene).
   A subscript of two or more letters (`V_{iso}`) is part of the name.
 - **`list(expression, k, n)`**: an array of `n` values of the expression.
@@ -36,6 +36,7 @@ It builds into **one self-contained `math3d.html`** that opens straight from dis
 - Perspective depth slider; panning is on by default.
 - Scenes are files: **Open JSON** / **Save JSON**; built-in **Examples**.
 - On touch screens a key bar (cursor, select, delete, copy, paste) helps to edit formulas.
+- English or Ukrainian interface (**UA** / **EN** button).
 - Works offline, no analytics.
 
 ## Files
@@ -43,6 +44,7 @@ It builds into **one self-contained `math3d.html`** that opens straight from dis
 | Path | What |
 |---|---|
 | `math3d.html` | ready-to-use build |
+| `help.html` | help, English and Ukrainian (keep it next to `math3d.html`) |
 | `client/` | sources (React) |
 | `tools/` | page template, dependency patches, standalone builder |
 | `demos/` | scenes as JSON, open them with **Open JSON** |
@@ -74,17 +76,17 @@ License: that of the upstream project.
 ## Відмінності від оригіналу
 
 ### Математика
-- **Матриці та вектори-стовпці** (3×3 і 3×1): `Ctrl+M` або кнопки в шапці; добутки `M·v`, `A·B`.
-- **Векторний добуток** `a × b` (кнопка **Cross ×**). Звичайне множення — `·`.
+- **Матриці та вектори-стовпці** (3×3 і 3×1): `Ctrl+M` або меню **Матриці**; добутки `M·v`, `A·B`.
+- **Векторний добуток** `a × b` (меню **Матриці**). Звичайне множення — `·`.
 - **Індекси**: `x[0]`, `x_k`, `M_{i,j}`, з 0 або з 1 (Settings; зберігається в сцені).
   Індекс із двох і більше літер (`V_{iso}`) вважається частиною назви.
 - **`list(вираз, k, n)`**: масив із `n` значень виразу.
 - **`if(умова, a, b)`**. Де поверхня не визначена, сітка обрізається по межі.
 
 ### Об’єкти
-- **Неявні поверхні** (marching cubes, згладжування, колірні карти, лінії сітки).
+- **Неявно задані поверхні** (marching cubes, згладжування, колірні карти, лінії сітки).
 - **Векторні поля**: стрілки, лінії поля, переріз, теплова карта, автопосів.
-- **Лінії-відрізки**: крім однієї ламаної, Line приймає масив ламаних однакової довжини,
+- **Прямі та відрізки**: крім однієї ламаної, Line приймає масив ламаних однакової довжини,
   наприклад `[[p₁,q₁],[p₂,q₂]]` або `list([p, q_k], k, 3)`.
 - Наконечники стрілок ідуть уздовж кривої навіть на товстих лініях.
 - Нові об’єкти отримують різні кольори; підписи мають колір об’єкта, їхній розмір налаштовується.
@@ -102,6 +104,7 @@ License: that of the upstream project.
 - Слайдер глибини перспективи; панорамування ввімкнене за замовчуванням.
 - Сцени зберігаються у файлах: **Open JSON** / **Save JSON**; є вбудовані **Examples**.
 - На сенсорних екранах є панель клавіш для редагування формул (курсор, виділення, видалення, копіювання, вставка).
+- Інтерфейс англійською або українською (кнопка **UA** / **EN**).
 - Працює без мережі, без аналітики.
 
 ## Файли, збірка, відомі проблеми

@@ -1,4 +1,5 @@
 // @flow
+import { te } from 'fork/i18n'
 import * as React from 'react'
 import { parser } from 'constants/parsing'
 import type { Parser } from 'utils/mathParsing'
@@ -230,7 +231,7 @@ export default class MathInput extends React.PureComponent<Props, State> {
           visible={isPersistentError && isFocused}
           title={
             <ErrorContainer>
-              {this.props.errorMsg}
+              {te(this.props.errorMsg)}
               {mathSliderOffer(this.props.errorMsg)}
             </ErrorContainer>
           }
@@ -246,7 +247,7 @@ export default class MathInput extends React.PureComponent<Props, State> {
           onEdit={this.onEdit}
           size={this.props.size}
           autoCommands='sqrt pi theta phi'
-          autoOperatorNames='diff pdiff curl div unitT unitN unitB cosh sinh tanh arccosh arcsinh arctanh cos sin tan sec csc cot arcsin arccos arctan log ln exp mod abs norm max min re im arg conj'
+          autoOperatorNames='diff pdiff curl div unitT unitN unitB cosh sinh tanh arccosh arcsinh arctanh cos sin tan sec csc cot arcsin arccos arctan log ln exp mod abs norm max min re im arg conj arccot arcsec arccsc arccoth arcsech arccsch'
         />
       </MathInputContainer>
     )

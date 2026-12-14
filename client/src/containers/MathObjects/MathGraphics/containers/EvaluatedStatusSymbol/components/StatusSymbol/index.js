@@ -1,4 +1,5 @@
 // @flow
+import { t } from 'fork/i18n'
 import * as React from 'react'
 import styled from 'styled-components'
 import LongPressable from 'components/LongPressable'
@@ -73,7 +74,7 @@ export default class StatusSymbol extends React.PureComponent<Props, State> {
           onShortPress={this.props.onToggleVisibility}
         >
           <Circle
-            title='Click: show / hide. Hold: choose colour'
+            title={t('Click: show / hide. Hold: choose colour')}
             color={color}
             gradient={gradient}
           >

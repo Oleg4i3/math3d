@@ -1,3 +1,4 @@
+import { t } from 'fork/i18n'
 // fork: a folder may move all its graphics at once: p' = M p + S
 import { parser } from 'constants/parsing'
 
@@ -11,11 +12,11 @@ export function evalTransform(folder, scope) {
   const run = (latex) => plain(parser.parse(latex).eval(scope))
   const M = folder.transformMatrix ? run(folder.transformMatrix) : [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
   if (!(Array.isArray(M) && M.length === 3 && M.every((r) => numbers(plain(r), 3)))) {
-    throw new Error('M must be a 3×3 matrix of numbers')
+    throw new Error(t('M must be a 3×3 matrix of numbers'))
   }
   let t = folder.transformShift ? run(folder.transformShift) : [0, 0, 0]
   if (Array.isArray(t)) t = [].concat(...t.map(plain))
-  if (!numbers(t, 3)) throw new Error('S must be a vector with 3 numbers')
+  if (!numbers(t, 3)) throw new Error(t('S must be a vector with 3 numbers'))
   const m = M.map(plain)
   return [...m[0], t[0], ...m[1], t[1], ...m[2], t[2], 0, 0, 0, 1]
 }

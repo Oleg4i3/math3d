@@ -1098,9 +1098,13 @@ t&&t[w]===this&&(e===q&&o?o[w]?t.insRightOf(o[w]):t.insAtLeftEnd(o.parent):t.ins
 .mq-editable-field.mq-math-mode{max-width:max(160px,calc(100vw - 200px))!important}
 .mq-editable-field .mq-root-block{overflow-x:auto!important}
 .m3d-title{flex:0 1 auto;min-width:0}
-.m3d-title textarea{max-width:28vw!important;white-space:nowrap;overflow:hidden;height:30px!important}
+.m3d-menu .ant-menu-horizontal>.ant-menu-item{padding:0 12px}
+.m3d-title textarea{max-width:22vw!important;white-space:nowrap;overflow:hidden;height:30px!important}
 .m3d-menu{flex:1 1 0;min-width:0;overflow-x:auto;overflow-y:hidden}
 .m3d-menu>*{margin-left:auto;flex:none}
+.m3d-settings{max-height:calc(100vh - 170px);overflow-y:auto;overflow-x:hidden;padding-right:6px}
+.ant-popover:has(.m3d-settings){position:fixed!important;top:56px!important}
+.ant-popover:has(.m3d-settings) .ant-popover-arrow{display:none}
 #m3d-keys{position:fixed;left:0;right:0;z-index:2000;gap:2px;padding:3px;flex-wrap:wrap;background:#e8e8e8}
 #m3d-keys button{flex:1 0 14%;min-width:34px;height:38px;border:1px solid #bbb;border-radius:4px;background:#fff;font-size:15px}
 </style></head><body><style>#mathbox{position:fixed;width:100vw;height:100%}body,html{position:fixed;overflow:hidden}</style><noscript>You need to enable JavaScript to run this app.</noscript><div id="root"><div style="position:fixed;top:45%;width:100%;text-align:center;font-size:22px;color:#666">Loading Math3d…</div></div><div id="mathbox"></div><script>/*M3D:RUNTIME*/</script><script>/*M3D:VENDOR*/</script><script>/*M3D:APP*/</script></body></html>

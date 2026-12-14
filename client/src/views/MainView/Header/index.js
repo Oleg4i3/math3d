@@ -1,10 +1,12 @@
 // @flow
+import { t } from 'fork/i18n'
 import React from 'react'
 import styled from 'styled-components'
 import { HEADER_HEIGHT_PX } from '../../../constants'
 import OpenJsonButton from 'fork/OpenJsonButton'
 import SaveJsonButton from 'fork/SaveJsonButton'
-import { MathMatrixButton, MathColButton, MathCrossButton, MathIndexButton } from 'fork/matrixUI'
+import LangButton from 'fork/LangButton'
+import MatrixMenu from 'fork/MatrixMenu'
 import GeneralSettings from 'fork/GeneralSettings'
 import { UndoButton } from 'fork/undo'
 import HeaderButton from './components/HeaderButton'
@@ -42,13 +44,12 @@ const Header = () => {
       <HeaderGroup className='m3d-menu'>
         <HeaderMenu>
           <Item><UndoButton /></Item>
-          <Item><MathMatrixButton /></Item>
-          <Item><MathIndexButton /></Item>
-          <Item><MathCrossButton /></Item>
-          <Item><MathColButton /></Item>
+          <Item><MatrixMenu /></Item>
           <Item><ExamplesButton /></Item>
           <Item><OpenJsonButton /></Item>
           <Item><SaveJsonButton getState={store.getState}/></Item>
+          <Item><LangButton /></Item>
+          <Item><a href='help.html' target='_blank' rel='noopener noreferrer'>{t('Help')}</a></Item>
           <Item><GeneralSettings /></Item>
         </HeaderMenu>
       </HeaderGroup>

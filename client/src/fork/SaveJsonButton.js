@@ -1,3 +1,4 @@
+import { t } from 'fork/i18n'
 // fork: save the scene to a local .math3d.json file (no server)
 import React, { PureComponent } from 'react'
 import { Icon } from 'antd'
@@ -41,7 +42,7 @@ class SaveJsonButton extends PureComponent {
     return (
       <span onPointerDown={this.saveCameraData} onClick={this.saveFile}>
         <Icon type="download" style={{ paddingRight: '4px' }} />
-        Save JSON
+        {t('Save JSON')}
       </span>
     )
   }

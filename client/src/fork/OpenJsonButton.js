@@ -1,3 +1,4 @@
+import { t } from 'fork/i18n'
 // fork: open a scene from a local .json file (accepts both {format,dehydrated} and a bare dehydrated state)
 import React, { PureComponent } from 'react'
 import { Icon, message } from 'antd'
@@ -32,7 +33,7 @@ class OpenJsonButton extends PureComponent {
     return (
       <span onClick={() => this.input && this.input.click()}>
         <Icon type="upload" style={{ paddingRight: '4px' }} />
-        Open JSON
+        {t('Open JSON')}
         <input
           ref={(el) => {
             this.input = el

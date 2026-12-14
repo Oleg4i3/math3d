@@ -1,4 +1,5 @@
 // @flow
+import { t } from 'fork/i18n'
 import React, { PureComponent } from 'react'
 import { ParametricCurve as ParametricCurveGraphic } from 'components/MathBox'
 import MathGraphic from '../MathGraphic'
@@ -55,7 +56,7 @@ export class ParemetricCurveUI extends PureComponent<Props> {
 
 export default new MathGraphic( {
   type: PARAMETRIC_CURVE,
-  description: 'Parametric Curve',
+  description: t('Parametric Curve'),
   metadata: parametricCurveMeta,
   uiComponent: ParemetricCurveUI,
   mathboxComponent: ParametricCurveGraphic

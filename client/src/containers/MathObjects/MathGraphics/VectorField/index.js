@@ -1,4 +1,6 @@
 // @flow
+import { t } from 'fork/i18n'
+import 'fork/words'
 import React, { PureComponent } from 'react'
 import { VectorField as VectorFieldGraphic } from 'components/MathBox'
 import MathGraphic from '../MathGraphic'
@@ -75,7 +77,7 @@ export class VectorFieldUI extends PureComponent<Props> {
 
 export default new MathGraphic( {
   type: VECTOR_FIELD,
-  description: 'Vector Field',
+  description: t('Vector Field'),
   metadata: vectorFieldMeta,
   uiComponent: VectorFieldUI,
   mathboxComponent: VectorFieldGraphic

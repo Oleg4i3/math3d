@@ -1,3 +1,4 @@
+import { t, tScene } from 'fork/i18n'
 // fork: list of local example scenes (embedded in window.__M3D_EXAMPLES at build time, plus optional examples.json)
 import React, { useState, useEffect } from 'react'
 import { message } from 'antd'
@@ -38,7 +39,7 @@ function ExamplesFromFiles(props) {
 
   function go(sc) {
     try {
-      const state = sc && sc.dehydrated ? sc.dehydrated : sc
+      const state = tScene(sc && sc.dehydrated ? sc.dehydrated : sc)
       if (!state || typeof state !== 'object') throw new Error('not a scene object')
       props.loadDehydratedState(state)
       props.setLastSavedState()
@@ -75,7 +76,7 @@ function ExamplesFromFiles(props) {
               open(it)
             }}
           >
-            {it.title}
+            {t(it.title)}
           </a>
           {it.description ? <span> — {it.description}</span> : null}
         </li>

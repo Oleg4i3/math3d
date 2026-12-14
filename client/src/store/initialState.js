@@ -1,3 +1,4 @@
+import { t } from 'fork/i18n'
 // These are "fixed" in the sense that they cannot be sorted (dragged/dropped)
 const sortableTreeFixedPortion = {
   'setup': [
@@ -27,16 +28,16 @@ const initialState = {
       'isCollapsed': true,
       'isDropDisabled': true,
       'isDragDisabled': true,
-      'description': 'Camera Controls'
+      'description': t('Camera Controls')
     },
     'axes': {
       'isCollapsed': false,
       'isDropDisabled': true,
       'isDragDisabled': true,
-      'description': 'Axes and Grids'
+      'description': t('Axes and Grids')
     },
     'mainFolder': {
-      'description': 'A Folder'
+      'description': t('A Folder')
     }
   },
   mathSymbols: {},

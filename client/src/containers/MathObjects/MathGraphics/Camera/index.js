@@ -1,4 +1,6 @@
 // @flow
+import { t } from 'fork/i18n'
+import 'fork/words'
 import React, { PureComponent } from 'react'
 import { Camera as CameraGraphic } from 'components/MathBox'
 import MathGraphic from '../MathGraphic'
@@ -41,85 +43,85 @@ export class CameraUI extends PureComponent<Props> {
       >
         <MainRow>
           <Cell>
-            <Label>User-Controlled Camera:</Label>
+            <Label>{t('User-Controlled Camera:')}</Label>
           </Cell>
         </MainRow>
         <IndentedRow>
           <Cell>
-            <Label>Rotate:</Label>
+            <Label>{t('Rotate:')}</Label>
             <ToggleSwitch
               parentId={id}
               field='isRotateEnabled'
               disabledField='useComputed'
               size='small'
-              checkedChildren='on'
-              unCheckedChildren='off'
+              checkedChildren={t('on')}
+              unCheckedChildren={t('off')}
             />
           </Cell>
           <Cell>
-            <Label>Zoom:</Label>
+            <Label>{t('Zoom:')}</Label>
             <ToggleSwitch
               parentId={id}
               field='isZoomEnabled'
               disabledField='useComputed'
               size='small'
-              checkedChildren='on'
-              unCheckedChildren='off'
+              checkedChildren={t('on')}
+              unCheckedChildren={t('off')}
             />
           </Cell>
           <Cell>
-            <Label>Pan:</Label>
+            <Label>{t('Pan:')}</Label>
             <ToggleSwitch
               parentId={id}
               field='isPanEnabled'
               disabledField='useComputed'
               size='small'
-              checkedChildren='on'
-              unCheckedChildren='off'
+              checkedChildren={t('on')}
+              unCheckedChildren={t('off')}
             />
           </Cell>
         </IndentedRow>
         <MainRow>
           <Cell>
-            <Label>Computed Camera:</Label>
+            <Label>{t('Computed Camera:')}</Label>
             {/* $FlowFixMe trouble with connect */}
             <UseComputedToggle
               parentId={id}
               size='small'
-              checkedChildren='on'
-              unCheckedChildren='off'
+              checkedChildren={t('on')}
+              unCheckedChildren={t('off')}
             />
           </Cell>
         </MainRow>
         <IndentedRow>
           <Cell>
-            <Label>Position:</Label>
+            <Label>{t('Position:')}</Label>
             <MathInputRHS parentId={this.props.id} field='computedPosition'/>
           </Cell>
         </IndentedRow>
         <IndentedRow>
           <Cell>
-            <Label>Look At:</Label>
+            <Label>{t('Look At:')}</Label>
             <MathInputRHS parentId={this.props.id} field='computedLookAt'/>
           </Cell>
         </IndentedRow>
         <MainRow>
           <Cell>
             <Label>
-              Use Orthographic Projection:
+              {t('Use Orthographic Projection:')}
             </Label>
             <ToggleSwitch
               parentId={id}
               field='isOrthographic'
               size='small'
-              checkedChildren='on'
-              unCheckedChildren='off'
+              checkedChildren={t('on')}
+              unCheckedChildren={t('off')}
             />
           </Cell>
         </MainRow>
         <MainRow>
           <Cell>
-            <Label>Perspective depth:</Label>
+            <Label>{t('Perspective depth:')}</Label>
             <PerspectiveSlider parentId={id} />
           </Cell>
         </MainRow>

@@ -1,4 +1,5 @@
 // @flow
+import { t } from 'fork/i18n'
 import React, { PureComponent } from 'react'
 import {
   ParametricSurface as ParametricSurfaceGraphic,
@@ -115,7 +116,7 @@ export const EXPLICIT_SURFACE_POLAR = 'EXPLICIT_SURFACE_POLAR'
 
 export const ParametricSurface = new MathGraphic( {
   type: PARAMETRIC_SURFACE,
-  description: 'Parametric Surface',
+  description: t('Parametric Surface'),
   metadata: parametricSurfacaMeta,
   uiComponent: makeSurfaceComponent(PARAMETRIC_SURFACE, parametricSurfacaMeta, 'u', 'v'),
   mathboxComponent: ParametricSurfaceGraphic
@@ -123,7 +124,7 @@ export const ParametricSurface = new MathGraphic( {
 
 export const ExplicitSurface = new MathGraphic( {
   type: EXPLICIT_SURFACE,
-  description: 'Explicit Surface',
+  description: t('Explicit Surface'),
   metadata: explicitSurfaceMeta,
   uiComponent: makeSurfaceComponent(EXPLICIT_SURFACE, explicitSurfaceMeta, 'x', 'y'),
   mathboxComponent: ExplicitSurfaceGraphic
@@ -131,7 +132,7 @@ export const ExplicitSurface = new MathGraphic( {
 
 export const ExplicitSurfacePolar = new MathGraphic( {
   type: EXPLICIT_SURFACE_POLAR,
-  description: 'Explicit Surface (Polar)',
+  description: t('Explicit Surface (Polar)'),
   metadata: explicitSurfacePolarMeta,
   uiComponent: makeSurfaceComponent(EXPLICIT_SURFACE_POLAR, explicitSurfacePolarMeta, 'r', '\\theta'),
   mathboxComponent: ExplicitSurfacePolarGraphic

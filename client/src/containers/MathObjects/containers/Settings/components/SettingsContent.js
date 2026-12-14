@@ -2,7 +2,9 @@
 import * as React from 'react'
 import styled from 'styled-components'
 import { MathInputRHS } from 'containers/MathObjects/containers/MathInput'
-import { Input, Switch } from 'antd'
+import { Input, Switch, Tooltip } from 'antd'
+import { t } from 'fork/i18n'
+import { hint } from 'fork/hints'
 import type { InputType } from 'containers/MathObjects/MathGraphics/types'
 
 export type FormRow = {
@@ -29,8 +31,7 @@ const Grid = styled.div`
 const Label = styled.span`
   color: ${props => props.theme.gray[6]};
   justify-self: end;
-  text-align: justify;
-  direction: rtl;
+  text-align: right;
 `
 
 const switchStyle = { width: 40 }
@@ -50,7 +51,11 @@ export default class SettingsContent extends React.PureComponent<Props> {
 
     return (
       <React.Fragment key={property}>
-        <Label>{label}</Label>
+        {hint(property)
+          ? <Tooltip title={hint(property)} trigger={['hover', 'click']} placement='left'>
+              <Label style={{ cursor: 'help', borderBottom: '1px dotted' }}>{t(label)}</Label>
+            </Tooltip>
+          : <Label>{t(label)}</Label>}
         {this.renderInput(property, inputType, allowEmpty)}
       </React.Fragment>
     )
@@ -97,7 +102,7 @@ export default class SettingsContent extends React.PureComponent<Props> {
 
   render() {
     return (
-      <Grid>
+      <Grid className='m3d-settings'>
         {this.props.settingsList.map(this.renderRow)}
       </Grid>
     )

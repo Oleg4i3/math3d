@@ -1,4 +1,5 @@
 // @flow
+import { t } from 'fork/i18n'
 import React, { PureComponent } from 'react'
 import { Icon } from 'antd'
 import { connect } from 'react-redux'
@@ -29,7 +30,7 @@ class _ExamplesButton extends PureComponent<Props> {
     return (
       <span onClick={this.onClick}>
         <Icon type="bulb" style={ { paddingRight: '4px' } } />
-        Examples
+        {t('Examples')}
       </span>
     )
   }

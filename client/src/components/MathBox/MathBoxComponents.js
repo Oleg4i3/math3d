@@ -1,4 +1,5 @@
 // @flow
+import { t } from 'fork/i18n'
 import * as React from "react";
 import { Color } from "three/src/math/Color.js";
 import math from "utils/mathjs";
@@ -3378,7 +3379,7 @@ export const VectorField = (function () {
     });
     if (fm.length) Fref = fm[Math.floor(fm.length / 2)];
     if (!(Fref > 0))
-      throw flErr("expr", "The field is zero or undefined at all seed points.");
+      throw flErr("expr", t('The field is zero or undefined at all seed points.'));
     var ctx = {
       S: S,
       tol: 4e-6 * S,
@@ -3678,7 +3679,7 @@ export const VectorField = (function () {
               Lr[0] !== Math.round(Lr[0]) ||
               Lr[1] !== Math.round(Lr[1])
             )
-              throw flErr("lines", "Expected an integer N or [columns, rows].");
+              throw flErr("lines", t('Expected an integer N or [columns, rows].'));
             dims = Lr;
           }
           var N = dims ? dims[0] * dims[1] : isReal(p.lines) ? p.lines : 24;
@@ -3703,7 +3704,7 @@ export const VectorField = (function () {
     }
     if (needGrid) {
       var cs = p.samples;
-      if (!isVector(cs, 3)) throw flErr("samples", "Expected [nx, ny, nz].");
+      if (!isVector(cs, 3)) throw flErr("samples", t('Expected [nx, ny, nz].'));
       for (i = 0; i < 3; i++)
         if (!(cs[i] >= 1) || cs[i] !== Math.round(cs[i]))
           throw flErr(

@@ -1,4 +1,5 @@
 // @flow
+import { t } from 'fork/i18n'
 import * as React from 'react'
 import MathObjectUI from 'containers/MathObjects/MathObjectUI'
 import { MainRow } from 'containers/MathObjects/components'
@@ -40,7 +41,7 @@ export default class MathGraphicUI extends React.PureComponent<Props> {
 
   render() {
     const settingsTitle = this.props.settingsTitle === undefined
-      ? `${capitalize(this.props.type)} Settings`
+      ? `${t('Settings')}: ${t(this.props.type.toLowerCase().replace(/(^|_)(\w)/g, (_, a, c) => (a ? ' ' : '') + c.toUpperCase()))}`
       : this.props.settingsTitle
 
     const sidePanelContent = this.props.sidePanelContent || (

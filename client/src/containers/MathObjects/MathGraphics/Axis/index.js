@@ -1,4 +1,5 @@
 // @flow
+import { t } from 'fork/i18n'
 import React, { PureComponent } from 'react'
 import { Axis as AxisGraphic } from 'components/MathBox'
 import MathGraphic from '../MathGraphic'
@@ -32,19 +33,19 @@ export class AxisUI extends PureComponent<Props> {
       >
         <MainRow>
           <Cell>
-            <Label>Axis:</Label>
+            <Label>{t('Axis:')}</Label>
             <ConnectedStaticMath parentId={this.props.id} field='axis' />
           </Cell>
           <Cell>
-            <Label>Min:</Label>
+            <Label>{t('Min:')}</Label>
             <MathInputRHS field='min' parentId={this.props.id} style={noFlex}/>
           </Cell>
           <Cell>
-            <Label>Max:</Label>
+            <Label>{t('Max:')}</Label>
             <MathInputRHS field='max' parentId={this.props.id} style={noFlex} />
           </Cell>
           <Cell>
-            <Label>Scale:</Label>
+            <Label>{t('Scale:')}</Label>
             <MathInputRHS field='scale' parentId={this.props.id} style={noFlex} />
           </Cell>
         </MainRow>

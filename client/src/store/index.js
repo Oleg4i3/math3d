@@ -1,3 +1,4 @@
+import { loadDehydratedState } from 'store/actions'
 // import React from 'react' // used by why-did-you-update
 import { createStore, applyMiddleware, compose } from 'redux'
 import rootReducer from './reducer'
@@ -7,6 +8,7 @@ import initialState from './initialState'
 import { rehydrate } from './hydration'
 import { installUndo } from 'fork/undo'
 import 'fork/touchKeys'
+import { restored } from 'fork/i18n'
 
 const enhancers = []
 const middleware = [thunk]
@@ -36,5 +38,7 @@ const store = createStore(
 
 installUndo(store)
 window.__m3dStore = store
+// fork: the scene carried over a language switch
+if (restored) store.dispatch(loadDehydratedState(JSON.parse(restored)))
 
 export default store

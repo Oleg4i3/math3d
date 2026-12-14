@@ -1,3 +1,5 @@
+import { t } from 'fork/i18n'
+import { installExtra } from './extra'
 // fork: if() and indexed variables
 export function installIndexing(math) {
   // compiling is far more expensive than evaluating, and these nodes live as long as the parsed expression
@@ -55,7 +57,7 @@ export function installIndexing(math) {
   function list(args, _m, scope) {
     if (args.length !== 3 || !args[1].isSymbolNode) throw new Error('list(expression, k, count)')
     const n = run(args[2], scope), first = Number(scope._ib || 0)
-    if (!(n >= 1 && n <= 2000)) throw new Error('list: count must be from 1 to 2000')
+    if (!(n >= 1 && n <= 2000)) throw new Error(t('list: count must be from 1 to 2000'))
     const code = compileOnce(args[0])
     // the scope may be a prototype-chained child scope, so it is extended with Object.create, not copied
     return Array.from({ length: Math.floor(n) }, (_, i) => {
@@ -70,12 +72,13 @@ export function installIndexing(math) {
     if (!Array.isArray(a)) return math.abs(a)
     const rows = a.map((r) => (r && r.toArray ? r.toArray() : r))
     if (rows.length > 1 && rows.some((r) => Array.isArray(r) && r.length > 1)) {
-      throw new Error('|M| of a matrix is not defined here; use det(M)')
+      throw new Error(t('|M| of a matrix is not defined here; use det(M)'))
     }
     const flat = [].concat(...rows)
     return math.sqrt(flat.reduce((s, v) => math.add(s, math.multiply(math.abs(v), math.abs(v))), 0))
   }
   math.import({ if: iff, sub_, at_, list, mag }, { override: true })
+  installExtra()
 }
 
 const split = s => {

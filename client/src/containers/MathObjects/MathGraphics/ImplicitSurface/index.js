@@ -1,4 +1,6 @@
 // @flow
+import { t } from 'fork/i18n'
+import 'fork/words'
 import React, { PureComponent } from 'react'
 import { ImplicitSurface as ImplicitSurfaceGraphic } from 'components/MathBox'
 import MathGraphic from '../MathGraphic'
@@ -84,7 +86,7 @@ export class ImplicitSurfaceUI extends PureComponent<Props> {
 
 export default new MathGraphic( {
   type: IMPLICIT_SURFACE,
-  description: 'Implicit Surface',
+  description: t('Implicit Surface'),
   metadata: implicitSurfaceMeta,
   uiComponent: ImplicitSurfaceUI,
   mathboxComponent: ImplicitSurfaceGraphic,

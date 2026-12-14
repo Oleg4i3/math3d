@@ -1,4 +1,5 @@
 // @flow
+import { t } from 'fork/i18n'
 import type { Scope } from 'utils/mathParsing/MathExpression'
 import typeof { setError as SetError } from 'services/errors'
 import React, { PureComponent } from 'react'
@@ -152,11 +153,11 @@ export default class VariableSlider extends PureComponent<Props> {
             color: '#8c8c8c'
           }}
         >
-          step
+          {t('step')}
           <input
             value={this.props.step || ''}
-            placeholder='auto'
-            title='Slider step (empty = range/100)'
+            placeholder={t('auto')}
+            title={t('Slider step (empty = range/100)')}
             onChange={ev => this.setProperty('step', ev.target.value)}
             style={{
               width: '64px',

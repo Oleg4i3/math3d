@@ -1,3 +1,4 @@
+import { t } from 'fork/i18n'
 // fork: expand \\matrix... tokens (MathQuill 3x3 matrix, column vectors) into mathjs array syntax
 export function mathMatrixPre(t) {
   var re = /\\matrix(two|four|coltwo|col)?(?![a-zA-Z])/,
@@ -15,7 +16,7 @@ export function mathMatrixPre(t) {
       depth;
     for (i = 0; i < cnt; i++) {
       while (pos < t.length && /\s/.test(t[pos])) pos++;
-      if (t[pos] !== "{") throw new Error("Incomplete matrix");
+      if (t[pos] !== "{") throw new Error(t('Incomplete matrix'));
       depth = 0;
       for (j = pos; j < t.length; j++) {
         if (t[j] === "{") depth++;
