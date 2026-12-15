@@ -10,7 +10,7 @@ function IndexBase() {
   React.useEffect(() => store.subscribe(() => setBase(store.getState().metadata.indexBase || 0)), [])
   return (
     <div style={{ marginTop: 8 }}>
-      Index starts at (saved with the scene):{' '}
+      {t('Index starts at (saved with the scene):')}{' '}
       <Radio.Group size="small" value={base} onChange={e => store.dispatch({ type: 'SET_INDEX_BASE', payload: e.target.value })}>
         <Radio.Button value={0}>0</Radio.Button>
         <Radio.Button value={1}>1</Radio.Button>
@@ -41,7 +41,7 @@ export default function GeneralSettings() {
         checked={!prefs.hideStartExample}
         onChange={(e) => setPref('hideStartExample', !e.target.checked)}
       >
-        Offer the demo model (cheese) when the page opens
+        {t('Offer the demo model (cheese) when the page opens')}
       </Checkbox>
       <IndexBase />
     </div>

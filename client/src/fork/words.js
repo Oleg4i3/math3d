@@ -1,7 +1,11 @@
 // fork: more dictionary entries (settings, camera, colour tabs)
 import { addWords } from 'fork/i18n'
+import examplesUk from 'fork/examplesUk.json'
+
+addWords(examplesUk) // texts of the built-in scenes
 
 addWords({
+  'arrowhead': 'стрілка',
   'Axis': 'Вісь', 'Grid': 'Сітка',
   'User-Controlled Camera:': 'Камера під керуванням користувача:', 'auto seed from stop spheres': 'автозасів зі сфер зупинки',
   'seed pattern: grid | rings': 'розташування: grid | rings', 'seed points (list)': 'точки старту (список)',

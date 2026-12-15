@@ -23,6 +23,7 @@ const H = {
   shaded: ['Lighting of the surface; off gives a flat colour', 'Освітлення поверхні; вимкнено — рівний колір'],
   smooth: ['Smoothing passes, 0 to 3', 'Кроки згладжування, від 0 до 3'],
   label: ['Text of the label', 'Текст підпису'], labelVisible: ['Show the label', 'Показувати підпис'], labelSize: ['Font size of the label', 'Розмір шрифту підпису'],
+  arrow: ['Arrowhead at the positive end of the axis; its size is the “size” field', 'Стрілка на додатному кінці осі; її розмір — поле «розмір»'],
   ticksVisible: ['Show the numbers on the axis', 'Показувати числа на осі'],
   min: ['Start of the axis', 'Початок осі'], max: ['End of the axis', 'Кінець осі'], scale: ['Stretch of the axis', 'Розтяг осі'], axis: ['Direction: x, y or z', 'Напрямок: x, y або z'],
   divisions: ['Number of grid cells [along, across]', 'Кількість клітин сітки [вздовж, впоперек]'], snap: ['Align grid lines with round values', 'Вирівнювати лінії за круглими значеннями'],

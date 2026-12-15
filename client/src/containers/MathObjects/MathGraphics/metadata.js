@@ -94,6 +94,11 @@ const axisSpecific: MetaData = {
     defaultValue: true,
     label: t('label visible')
   },
+  arrow: {
+    inputType: 'boolean',
+    defaultValue: false,
+    label: t('arrowhead')
+  },
   ticksVisible: {
     inputType: 'boolean',
     defaultValue: true,

@@ -535,7 +535,8 @@ export class Axis extends AbstractMBC implements MathBoxComponent {
     // fork: colour and width also drive ticks and labels, not only the axis line
     color: Axis.handleColor,
     width: Axis.handleWidth,
-    size: makeSetProperty("size"),
+    // the arrowhead is size*width pixels: scaled up so that the default size 2 is clearly visible
+    size: (nodes, props) => nodes.renderNodes.set("size", 8 * props.size),
     // now the rest
     label: Axis.handleLabel,
     labelVisible: handleLabelVisible,
@@ -545,6 +546,8 @@ export class Axis extends AbstractMBC implements MathBoxComponent {
     axis: Axis.handleAxis,
     scale: Axis.handleScale,
     ticksVisible: Axis.handleTicksVisible,
+    // fork: arrowhead at the positive end (its size follows the "size" setting)
+    arrow: (nodes, props) => nodes.renderNodes.set("end", Boolean(props.arrow)),
   };
 
   static handleColor(nodes: HandlerNodes, handledProps: HandledProps) {
@@ -899,7 +902,14 @@ type ParametricSurfaceFunc = (number, number) => [number, number, number];
 // fork: surfaces with a partial domain are drawn as a mesh clipped at the domain boundary
 const CLIP_COLS = 256;
 function buildClipped(point, nu, nv, gu, gv) {
-  const ok = (a) => point(a[0], a[1]).every((c) => Number.isFinite(c));
+  // every point that was evaluated is remembered by the identity of its [u, v] array,
+  // so the vertices of the triangles are not evaluated a second time (and a third...)
+  const cache = new Map();
+  const ok = (a) => {
+    const xyz = point(a[0], a[1]);
+    cache.set(a, xyz);
+    return xyz.every((c) => Number.isFinite(c));
+  };
   const edge = (inside, outside) => {
     let a = inside, b = outside;
     for (let n = 0; n < 20; n++) {
@@ -949,32 +959,90 @@ function buildClipped(point, nu, nv, gu, gv) {
   };
   for (let k = 0; k < gv; k++) polyline((u) => [u, k / Math.max(1, gv - 1)], nu - 1);
   for (let k = 0; k < gu; k++) polyline((v) => [k / Math.max(1, gu - 1), v], nv - 1);
-  return { tris, segs };
+  return { tris, segs, cache };
 }
+
+// fork: syncClipped is called after every property handler, i.e. ~15 times in a row when an
+// object is created, and each call used to re-sample the whole surface. What it computes depends
+// only on the properties listed in clipKey, so the heavy part runs only when one of them changes.
+const clipState = new WeakMap();
+const sameValue = (a, b) =>
+  a === b ||
+  (Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((v, i) => sameValue(v, b[i])));
 
 function syncClipped(Cls, groupNode, root, props) {
   const { expr, rangeU, rangeV, color, colorExpr, uSamples, vSamples } = props;
-  const clipGroup = groupNode.select(".clip");
   if (!Cls.isExprValid(expr) || !ParametricSurface.isRangeValid(rangeU, rangeV)) return;
+  const colorRanges = colorMaps[color]
+    ? JSON.stringify(Axis.copyCartesianRange(root.select("cartesian")[0]))
+    : null;
+  const clipKey = [expr, rangeU, rangeV, color, colorExpr, uSamples, vSamples,
+    props.gridU, props.gridV, props.opacity, props.zOrder, colorRanges];
+  let state = clipState.get(groupNode);
+  if (!state || !state.key.every((v, i) => sameValue(v, clipKey[i]))) {
+    state = { key: clipKey, ...computeClipped(Cls, groupNode, root, props) };
+    clipState.set(groupNode, state);
+  }
+  // cheap part: other handlers may have changed visibility in the meantime
+  const { full, hasSegs } = state;
+  const shown = props.visible !== false;
+  groupNode.select("surface").set("visible", full && shown);
+  setIfAny(groupNode.select(".gridU line, .gridV line"), "visible", full && shown);
+  const clipGroup = groupNode.select(".clip");
+  if (clipGroup.length) {
+    clipGroup.select("strip").set("visible", !full && shown);
+    clipGroup.select("line").set("visible", !full && shown && hasSegs);
+  }
+}
+
+// fork: grid lines and the clipped mesh are separate MathBox objects, and every object costs a
+// compiled shader program at start-up (hidden ones too). They are created only when they are needed.
+const setIfAny = (selection, ...args) => { if (selection.length) selection.set(...args); };
+
+function styleGridLines(lines, p) {
+  if (!lines.length) return;
+  if (isReal(p.gridOpacity)) lines.set("opacity", p.gridOpacity);
+  if (isReal(p.gridWidth)) lines.set("width", p.gridWidth);
+  if (isReal(p.zOrder)) lines.set("zOrder", p.zOrder + 0.001);
+  if (typeof p.color === "string") {
+    try {
+      lines.set("color", colorMaps.hasOwnProperty(p.color) ? "gray" : lighten(p.color, -0.75));
+    } catch (err) { /* an invalid colour is reported by the colour handler */ }
+  }
+}
+
+function ensureClipGroup(groupNode, props) {
+  let clip = groupNode.select(".clip");
+  if (clip.length) return clip;
+  clip = groupNode.group({ classes: ["clip"] });
+  const tris = clip.matrix({ classes: ["tris"], channels: 3, items: 3, width: CLIP_COLS, height: 1, live: false });
+  const cols = clip.matrix({ classes: ["cols"], channels: 4, items: 3, width: CLIP_COLS, height: 1, live: false });
+  clip.strip({ points: tris, colors: cols, color: "#FFFFFF", visible: false });
+  clip.matrix({ classes: ["segs"], channels: 3, width: 2, height: 1, live: false })
+    .line({ zBias: 5, visible: false });
+  clip = groupNode.select(".clip");
+  styleGridLines(clip.select("line"), props);
+  return clip;
+}
+
+function computeClipped(Cls, groupNode, root, props) {
+  const { expr, rangeU, rangeV, color, colorExpr, uSamples, vSamples } = props;
   const params = ParametricSurface.getTrueParamsFunc(rangeU, rangeV);
   const surf = Cls.transformExpr(expr);
   const point = (u, v) => surf(...params(u, v));
   const mesh = buildClipped(point, uSamples, vSamples, props.gridU, props.gridV);
   const full = !mesh;
-  const shown = props.visible !== false;
-  groupNode.select("surface").set("visible", full && shown);
-  groupNode.select(".gridU line, .gridV line").set("visible", full && shown);
-  clipGroup.select("strip").set("visible", !full && shown);
-  clipGroup.select("line").set("visible", !full && shown && mesh.segs.length > 0);
-  if (full) return;
+  if (full) return { full, hasSegs: false };
+  const clipGroup = ensureClipGroup(groupNode, props);
 
+  const xyzOf = (uv) => mesh.cache.get(uv) || point(...uv);
   let rgba;
   if (colorMaps[color] && hasFunctionSignature(colorExpr, 5, 1)) {
     const ranges = Axis.copyCartesianRange(root.select("cartesian")[0]);
-    rgba = (u, v) => {
-      const xyz = point(u, v);
+    rgba = (uv) => {
+      const xyz = xyzOf(uv);
       const unit = xyz.map((c, i) => scaleToUnit(c, ranges[i][0], ranges[i][1]));
-      return colorMaps[color].func(colorExpr(...unit, ...params(u, v)));
+      return colorMaps[color].func(colorExpr(...unit, ...params(uv[0], uv[1])));
     };
   } else {
     const c = new Color(colorMaps[color] ? "#3498db" : color);
@@ -984,8 +1052,8 @@ function syncClipped(Cls, groupNode, root, props) {
   const P = new Float32Array(CLIP_COLS * height * 9);
   const C = new Float32Array(CLIP_COLS * height * 12);
   mesh.tris.forEach((uv, n) => {
-    P.set(point(...uv), 3 * n);
-    C.set(rgba(...uv), 4 * n);
+    P.set(xyzOf(uv), 3 * n);
+    C.set(rgba(uv), 4 * n);
   });
   clipGroup.select("matrix.tris").set({ data: P, width: CLIP_COLS, height });
   clipGroup.select("matrix.cols").set({ data: C, width: CLIP_COLS, height });
@@ -993,9 +1061,10 @@ function syncClipped(Cls, groupNode, root, props) {
   if (mesh.segs.length) {
     const n = mesh.segs.length / 2;
     const L = new Float32Array(n * 6);
-    mesh.segs.forEach((uv, k) => L.set(point(...uv), 3 * k));
+    mesh.segs.forEach((uv, k) => L.set(xyzOf(uv), 3 * k));
     clipGroup.select("matrix.segs").set({ data: L, width: 2, height: n });
   }
+  return { full, hasSegs: mesh.segs.length > 0 };
 }
 
 export class ParametricSurface extends AbstractMBC implements MathBoxComponent {
@@ -1038,32 +1107,53 @@ export class ParametricSurface extends AbstractMBC implements MathBoxComponent {
     const { groupNode } = nodes;
     groupNode.select("surface").set({ zOrder });
     // Make sure to draw gridlines after the surface
-    groupNode.select("line").set({ zOrder: zOrder + 0.001 });
+    setIfAny(groupNode.select("line"), { zOrder: zOrder + 0.001 });
   }
 
   static handleGridOpacity(nodes: HandlerNodes, handledProps: HandledProps) {
     const { gridOpacity } = handledProps;
     const { groupNode } = nodes;
     validateReal(gridOpacity);
-    groupNode.select("line").set("opacity", gridOpacity);
+    setIfAny(groupNode.select("line"), "opacity", gridOpacity);
   }
 
   static handleGridWidth(nodes: HandlerNodes, handledProps: HandledProps) {
     const { gridWidth } = handledProps;
     const { groupNode } = nodes;
     validateReal(gridWidth);
-    groupNode.select("line").set("width", gridWidth);
+    setIfAny(groupNode.select("line"), "width", gridWidth);
   }
 
   static handleGridU(nodes: HandlerNodes, handledProps: HandledProps) {
     const { gridU } = handledProps;
     validateReal(gridU);
-    nodes.groupNode.select(".gridU resample").set("width", gridU);
+    ParametricSurface.syncGrid(nodes.groupNode, "gridU", "width", gridU, handledProps);
   }
   static handleGridV(nodes: HandlerNodes, handledProps: HandledProps) {
     const { gridV } = handledProps;
     validateReal(gridV);
-    nodes.groupNode.select(".gridV resample").set("height", gridV);
+    ParametricSurface.syncGrid(nodes.groupNode, "gridV", "height", gridV, handledProps);
+  }
+
+  // fork: the grid lines of one direction exist only while their number is > 0
+  static syncGrid(groupNode, cls, prop, count, handledProps) {
+    let grid = groupNode.select("." + cls);
+    if (!(count > 0)) {
+      if (grid.length) grid.remove();
+      return;
+    }
+    if (!grid.length) {
+      const data = groupNode.select("area.data");
+      const g = groupNode.group({ classes: [cls] });
+      if (cls === "gridV") {
+        g.resample({ source: data }).line({ zBias: 5 });
+      } else {
+        g.resample({ source: data }).transpose({ order: "yx" }).line({ zBias: 5 });
+      }
+      grid = groupNode.select("." + cls);
+      styleGridLines(grid.select("line"), handledProps);
+    }
+    grid.select("resample").set(prop, count);
   }
 
   static handleUSamples(
@@ -1110,7 +1200,7 @@ export class ParametricSurface extends AbstractMBC implements MathBoxComponent {
     // delegate to colorMap
     if (colorMaps.hasOwnProperty(color)) {
       this.handleColorExpr(nodes, handledProps);
-      lines.set("color", "gray");
+      setIfAny(lines, "color", "gray");
       return;
     }
 
@@ -1122,7 +1212,7 @@ export class ParametricSurface extends AbstractMBC implements MathBoxComponent {
     colorsNode.set("expr", colorExpr);
 
     const lineColor = lighten(color, -0.75);
-    lines.set("color", lineColor);
+    setIfAny(lines, "color", lineColor);
   };
 
   static updateColorExpr(
@@ -1381,29 +1471,12 @@ export class ParametricSurface extends AbstractMBC implements MathBoxComponent {
       height: 2,
     });
 
-    group
-      .surface({
-        points: data,
-        colors: colors,
-        color: "#FFFFFF",
-      })
-      .group({ classes: ["gridV"] })
-      .resample({ source: data })
-      .line({ zBias: 5 })
-      .end()
-      .group({ classes: "gridU" })
-      .resample({ source: data })
-      .transpose({ order: "yx" })
-      .line({ zBias: 5 })
-      .end();
-
-    const clip = group.group({ classes: ["clip"] });
-    const tris = clip.matrix({ classes: ["tris"], channels: 3, items: 3, width: CLIP_COLS, height: 1, live: false });
-    const cols = clip.matrix({ classes: ["cols"], channels: 4, items: 3, width: CLIP_COLS, height: 1, live: false });
-    clip.strip({ points: tris, colors: cols, color: "#FFFFFF", visible: false });
-    clip
-      .matrix({ classes: ["segs"], channels: 3, width: 2, height: 1, live: false })
-      .line({ zBias: 5, visible: false });
+    group.surface({
+      points: data,
+      colors: colors,
+      color: "#FFFFFF",
+    });
+    // gridU / gridV / clip are added on demand (see handleGridU, ensureClipGroup)
 
     return group;
   }
@@ -1415,6 +1488,7 @@ export class ParametricSurface extends AbstractMBC implements MathBoxComponent {
   ) {
     const { groupNode, root } = nodes;
     groupNode.select("area, surface, .gridU, .gridV, .clip").remove();
+    clipState.delete(groupNode);
     ParametricSurface.renderParametricSurface(groupNode);
     const newNodes = {
       groupNode,
