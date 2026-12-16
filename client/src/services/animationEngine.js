@@ -12,7 +12,7 @@ const BASE_DURATION = 4 // seconds for min -> max at speed 1
 const UI_PERIOD = 500 // ms between slider thumb/value updates
 const MAX_DT = 0.1 // s; avoids jumps after the tab was hidden
 
-const running = new Map() // id -> { value, storeValue }
+const running = new Map() // id -> { value, storeValue, dir (+1/-1), hold (s left), restart }
 const listeners = new Map() // id -> callback(value | null)
 let store = null
 let graphicTypes = null
@@ -166,18 +166,47 @@ function advance(dt) {
     const max = safeEval(symbol.max, scope)
     if (!(max > min)) { return }
     const duration = BASE_DURATION/(symbol.speedMultiplier || 1)
+    // fork: pause at the ends of the run (s) and back-and-forth mode
+    const delay = Math.max(0, Number(symbol.endDelay) || 0)
+    const pingPong = !!symbol.pingPong
     // fork: with a step, a continuous phase runs underneath and the value snaps to the step grid
     const step = symbol.step ? safeEval(symbol.step, scope) : 0
+    if (item.hold > 0) { // standing at the end of the run
+      item.hold -= dt
+      if (item.hold <= 0) {
+        item.hold = 0
+        if (item.restart) {
+          item.restart = false
+          item.value = item.phase = min
+          if (step > 0) { item.snapped = item.value }
+        }
+      }
+      return
+    }
+    const dir = item.dir || 1
     const from = item.value === item.snapped ? item.phase : item.value
-    const next = from + (max - min)*dt/duration
+    const next = from + dir*(max - min)*dt/duration
     if (step > 0) {
       const end = min + (Math.floor((max - min)/step + 1e-9) + 1)*step // max gets its own time slot
-      item.phase = next < end && next >= min ? next : min
+      const last = end - step/2 // inside the slot of the last value
+      if (pingPong) {
+        if (next >= end) { item.phase = last; item.dir = -1; item.hold = delay }
+        else if (next <= min) { item.phase = min; item.dir = 1; item.hold = delay }
+        else { item.phase = next }
+      }
+      else if (next < end && next >= min) { item.phase = next }
+      else if (delay > 0) { item.phase = last; item.restart = true; item.hold = delay }
+      else { item.phase = min }
       item.value = item.snapped = +(min + Math.floor((item.phase - min)/step + 1e-9)*step).toFixed(10)
     }
-    else {
-      item.value = next < max && next >= min ? next : min
+    else if (pingPong) {
+      if (next >= max) { item.value = max; item.dir = -1; item.hold = delay }
+      else if (next <= min) { item.value = min; item.dir = 1; item.hold = delay }
+      else { item.value = next }
     }
+    else if (next < max && next >= min) { item.value = next }
+    else if (delay > 0) { item.value = max; item.restart = true; item.hold = delay }
+    else { item.value = min }
   } )
 }
 
@@ -219,6 +248,8 @@ function onStoreChange() {
   const { sliderValues, mathSymbols } = store.getState()
   running.forEach((item, id) => {
     if (mathSymbols[id] && sliderValues[id] !== item.storeValue) {
+      item.hold = 0 // moved by hand: no pause, no jump back
+      item.restart = false
       item.value = item.storeValue = sliderValues[id]
       notify(id, item.value)
     }
@@ -249,7 +280,7 @@ const animationEngine = {
       return
     }
     const value = store.getState().sliderValues[id]
-    running.set(id, { value, storeValue: value } )
+    running.set(id, { value, storeValue: value, dir: 1, hold: 0, restart: false } )
     plan = null
     live.animating = true
     if (live.loopManager) { live.loopManager.exitSlowMode() }

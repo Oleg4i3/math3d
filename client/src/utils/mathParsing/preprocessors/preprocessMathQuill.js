@@ -28,6 +28,12 @@ export default function mathquillToMathJS(fromMQ: string) {
     .replace(/\\neq?(?![a-zA-Z])/g, '!=')
     .replace(/\\ /g, ' ')
   const replacements = [
+    { tex: '\\operatorname{eigvals}', mathjs: 'eigvals' },
+    { tex: '\\operatorname{eigvalsim}', mathjs: 'eigvalsim' },
+    { tex: '\\operatorname{eigvecs}', mathjs: 'eigvecs' },
+    { tex: '\\operatorname{svdvals}', mathjs: 'svdvals' },
+    { tex: '\\operatorname{svdU}', mathjs: 'svdU' },
+    { tex: '\\operatorname{svdV}', mathjs: 'svdV' },
     { tex: '\\operatorname{re}', mathjs: 're' },
     { tex: '\\operatorname{im}', mathjs: 'im' },
     { tex: '\\operatorname{arg}', mathjs: 'arg' },

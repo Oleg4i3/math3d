@@ -1,0 +1,335 @@
+{
+ "format": "math3d-scene",
+ "version": 1,
+ "dehydrated": {
+  "metadata": {
+   "title": "Linear map 3x3: eigenvectors (warm) and singular vectors (cool) of the sphere -> ellipsoid map",
+   "versionAtCreation": "1.3.0",
+   "indexBase": 0
+  },
+  "sortableTree": {
+   "root": [
+    "mainFolder"
+   ],
+   "mainFolder": [
+    "s_t",
+    "v_M",
+    "v_Mt",
+    "v_Ms",
+    "f_cl",
+    "v_lr",
+    "v_li",
+    "v_ev",
+    "v_sg",
+    "v_su",
+    "v_sv",
+    "f_sp",
+    "ghost",
+    "ell",
+    "el0",
+    "ep0",
+    "em0",
+    "el1",
+    "ep1",
+    "em1",
+    "el2",
+    "ep2",
+    "em2",
+    "sl0",
+    "sp0",
+    "sl1",
+    "sp1",
+    "sl2",
+    "sp2"
+   ]
+  },
+  "mathGraphics": {
+   "ghost": {
+    "type": "PARAMETRIC_SURFACE",
+    "description": "The unit sphere (before the map)",
+    "color": "#94a3b8",
+    "opacity": "0.12",
+    "expr": "_f(u,v)=Sph\\left(u,v\\right)",
+    "rangeU": "\\left[-\\pi,\\ \\pi\\right]",
+    "rangeV": "\\left[-\\frac{\\pi}{2},\\ \\frac{\\pi}{2}\\right]",
+    "uSamples": "36",
+    "vSamples": "18",
+    "gridU": "0",
+    "gridV": "0"
+   },
+   "ell": {
+    "type": "PARAMETRIC_SURFACE",
+    "description": "The image of the sphere: the ellipsoid Mt applied to the sphere",
+    "color": "#60a5fa",
+    "opacity": "0.5",
+    "expr": "_f(u,v)=Mt\\cdot Sph\\left(u,v\\right)",
+    "rangeU": "\\left[-\\pi,\\ \\pi\\right]",
+    "rangeV": "\\left[-\\frac{\\pi}{2},\\ \\frac{\\pi}{2}\\right]",
+    "uSamples": "48",
+    "vSamples": "24",
+    "gridU": "16",
+    "gridV": "8",
+    "gridWidth": "1"
+   },
+   "el0": {
+    "type": "LINE",
+    "description": "Eigen line 0: the direction that M only stretches by the eigenvalue lamR[0]",
+    "color": "#e11d48",
+    "width": "3",
+    "coords": "\\left[-2.6\\cdot cl\\left(EV,0\\right),\\ 2.6\\cdot cl\\left(EV,0\\right)\\right]",
+    "useCalculatedVisibility": true,
+    "calculatedVisibility": "andf\\left(\\operatorname{abs}\\left(lamI_{0}\\right)<0.000001,\\ \\operatorname{abs}\\left(EV_{0,0}\\right)\\geq 0\\right)"
+   },
+   "ep0": {
+    "type": "POINT",
+    "description": "Eigenvector +-v on the sphere (before the map)",
+    "color": "#e11d48",
+    "size": "5",
+    "coords": "list\\left(\\left(2\\cdot q-1\\right)\\cdot cl\\left(EV,0\\right),\\ q,\\ 2\\right)",
+    "useCalculatedVisibility": true,
+    "calculatedVisibility": "andf\\left(\\operatorname{abs}\\left(lamI_{0}\\right)<0.000001,\\ \\operatorname{abs}\\left(EV_{0,0}\\right)\\geq 0\\right)"
+   },
+   "em0": {
+    "type": "POINT",
+    "description": "The same points after the map: they stay on the eigen line, stretched by the eigenvalue",
+    "color": "#e11d48",
+    "size": "11",
+    "coords": "list\\left(\\left(2\\cdot q-1\\right)\\cdot Mt\\cdot cl\\left(EV,0\\right),\\ q,\\ 2\\right)",
+    "useCalculatedVisibility": true,
+    "calculatedVisibility": "andf\\left(\\operatorname{abs}\\left(lamI_{0}\\right)<0.000001,\\ \\operatorname{abs}\\left(EV_{0,0}\\right)\\geq 0\\right)"
+   },
+   "el1": {
+    "type": "LINE",
+    "description": "Eigen line 1: the direction that M only stretches by the eigenvalue lamR[1]",
+    "color": "#f59e0b",
+    "width": "3",
+    "coords": "\\left[-2.6\\cdot cl\\left(EV,1\\right),\\ 2.6\\cdot cl\\left(EV,1\\right)\\right]",
+    "useCalculatedVisibility": true,
+    "calculatedVisibility": "andf\\left(\\operatorname{abs}\\left(lamI_{1}\\right)<0.000001,\\ \\operatorname{abs}\\left(EV_{0,1}\\right)\\geq 0\\right)"
+   },
+   "ep1": {
+    "type": "POINT",
+    "description": "Eigenvector +-v on the sphere (before the map)",
+    "color": "#f59e0b",
+    "size": "5",
+    "coords": "list\\left(\\left(2\\cdot q-1\\right)\\cdot cl\\left(EV,1\\right),\\ q,\\ 2\\right)",
+    "useCalculatedVisibility": true,
+    "calculatedVisibility": "andf\\left(\\operatorname{abs}\\left(lamI_{1}\\right)<0.000001,\\ \\operatorname{abs}\\left(EV_{0,1}\\right)\\geq 0\\right)"
+   },
+   "em1": {
+    "type": "POINT",
+    "description": "The same points after the map: they stay on the eigen line, stretched by the eigenvalue",
+    "color": "#f59e0b",
+    "size": "11",
+    "coords": "list\\left(\\left(2\\cdot q-1\\right)\\cdot Mt\\cdot cl\\left(EV,1\\right),\\ q,\\ 2\\right)",
+    "useCalculatedVisibility": true,
+    "calculatedVisibility": "andf\\left(\\operatorname{abs}\\left(lamI_{1}\\right)<0.000001,\\ \\operatorname{abs}\\left(EV_{0,1}\\right)\\geq 0\\right)"
+   },
+   "el2": {
+    "type": "LINE",
+    "description": "Eigen line 2: the direction that M only stretches by the eigenvalue lamR[2]",
+    "color": "#a21caf",
+    "width": "3",
+    "coords": "\\left[-2.6\\cdot cl\\left(EV,2\\right),\\ 2.6\\cdot cl\\left(EV,2\\right)\\right]",
+    "useCalculatedVisibility": true,
+    "calculatedVisibility": "andf\\left(\\operatorname{abs}\\left(lamI_{2}\\right)<0.000001,\\ \\operatorname{abs}\\left(EV_{0,2}\\right)\\geq 0\\right)"
+   },
+   "ep2": {
+    "type": "POINT",
+    "description": "Eigenvector +-v on the sphere (before the map)",
+    "color": "#a21caf",
+    "size": "5",
+    "coords": "list\\left(\\left(2\\cdot q-1\\right)\\cdot cl\\left(EV,2\\right),\\ q,\\ 2\\right)",
+    "useCalculatedVisibility": true,
+    "calculatedVisibility": "andf\\left(\\operatorname{abs}\\left(lamI_{2}\\right)<0.000001,\\ \\operatorname{abs}\\left(EV_{0,2}\\right)\\geq 0\\right)"
+   },
+   "em2": {
+    "type": "POINT",
+    "description": "The same points after the map: they stay on the eigen line, stretched by the eigenvalue",
+    "color": "#a21caf",
+    "size": "11",
+    "coords": "list\\left(\\left(2\\cdot q-1\\right)\\cdot Mt\\cdot cl\\left(EV,2\\right),\\ q,\\ 2\\right)",
+    "useCalculatedVisibility": true,
+    "calculatedVisibility": "andf\\left(\\operatorname{abs}\\left(lamI_{2}\\right)<0.000001,\\ \\operatorname{abs}\\left(EV_{0,2}\\right)\\geq 0\\right)"
+   },
+   "sl0": {
+    "type": "LINE",
+    "description": "Axis 0 of the ellipsoid: the direction of the left singular vector, half-length = the singular value",
+    "color": "#2563eb",
+    "width": "6",
+    "coords": "\\left[-sgm_{0}\\cdot cl\\left(SU,0\\right),\\ sgm_{0}\\cdot cl\\left(SU,0\\right)\\right]"
+   },
+   "sp0": {
+    "type": "POINT",
+    "description": "Right singular vector +-v on the sphere: it goes to the end of the ellipsoid axis",
+    "color": "#2563eb",
+    "size": "11",
+    "coords": "list\\left(\\left(2\\cdot q-1\\right)\\cdot Mt\\cdot cl\\left(SV,0\\right),\\ q,\\ 2\\right)"
+   },
+   "sl1": {
+    "type": "LINE",
+    "description": "Axis 1 of the ellipsoid: the direction of the left singular vector, half-length = the singular value",
+    "color": "#0d9488",
+    "width": "6",
+    "coords": "\\left[-sgm_{1}\\cdot cl\\left(SU,1\\right),\\ sgm_{1}\\cdot cl\\left(SU,1\\right)\\right]"
+   },
+   "sp1": {
+    "type": "POINT",
+    "description": "Right singular vector +-v on the sphere: it goes to the end of the ellipsoid axis",
+    "color": "#0d9488",
+    "size": "11",
+    "coords": "list\\left(\\left(2\\cdot q-1\\right)\\cdot Mt\\cdot cl\\left(SV,1\\right),\\ q,\\ 2\\right)"
+   },
+   "sl2": {
+    "type": "LINE",
+    "description": "Axis 2 of the ellipsoid: the direction of the left singular vector, half-length = the singular value",
+    "color": "#1e3a8a",
+    "width": "6",
+    "coords": "\\left[-sgm_{2}\\cdot cl\\left(SU,2\\right),\\ sgm_{2}\\cdot cl\\left(SU,2\\right)\\right]"
+   },
+   "sp2": {
+    "type": "POINT",
+    "description": "Right singular vector +-v on the sphere: it goes to the end of the ellipsoid axis",
+    "color": "#1e3a8a",
+    "size": "11",
+    "coords": "list\\left(\\left(2\\cdot q-1\\right)\\cdot Mt\\cdot cl\\left(SV,2\\right),\\ q,\\ 2\\right)"
+   },
+   "axis-x": {
+    "type": "AXIS",
+    "label": "x",
+    "axis": "x",
+    "min": "-3",
+    "max": "3",
+    "scale": "1",
+    "color": "#808080",
+    "labelVisible": true,
+    "ticksVisible": false,
+    "size": "2",
+    "width": "1"
+   },
+   "axis-y": {
+    "type": "AXIS",
+    "label": "y",
+    "axis": "y",
+    "min": "-3",
+    "max": "3",
+    "scale": "1",
+    "color": "#808080",
+    "labelVisible": true,
+    "ticksVisible": false,
+    "size": "2",
+    "width": "1"
+   },
+   "axis-z": {
+    "type": "AXIS",
+    "label": "z",
+    "axis": "z",
+    "min": "-3",
+    "max": "3",
+    "scale": "1",
+    "color": "#808080",
+    "labelVisible": true,
+    "ticksVisible": false,
+    "size": "2",
+    "width": "1"
+   },
+   "camera": {
+    "type": "CAMERA",
+    "computedPosition": "\\left[5.5,\\ -6.5,\\ 4.2\\right]",
+    "computedLookAt": "\\left[0,\\ 0,\\ 0.3\\right]",
+    "useComputed": true
+   },
+   "grid-xy": {
+    "type": "GRID",
+    "visible": false
+   }
+  },
+  "folders": {
+   "mainFolder": {
+    "description": "The unit sphere goes to an ellipsoid. Warm lines: eigenvectors (they keep their direction). Cool thick lines: the ellipsoid axes (left singular vectors, lengths = singular values). Edit the matrix Mm."
+   }
+  },
+  "mathSymbols": {
+   "s_t": {
+    "type": "VARIABLE_SLIDER",
+    "name": "t",
+    "min": "0",
+    "max": "1",
+    "description": "Blend: t = 0 is the identity (a sphere), t = 1 is the matrix M",
+    "isAnimating": true,
+    "speedMultiplier": 0.4,
+    "endDelay": 1.5,
+    "pingPong": true
+   },
+   "v_M": {
+    "type": "VARIABLE",
+    "name": "Mm",
+    "value": "\\matrix{1.5}{0.9}{0.3}{0}{1}{0.8}{0}{0}{0.5}",
+    "description": "The matrix M (edit the numbers). With complex eigenvalues the eigen lines are hidden"
+   },
+   "v_Mt": {
+    "type": "VARIABLE",
+    "name": "Mt",
+    "value": "\\left(1-t\\right)\\cdot identity\\left(3\\right)+t\\cdot Mm",
+    "description": "Current matrix: from the identity to M"
+   },
+   "v_Ms": {
+    "type": "VARIABLE",
+    "name": "Ms",
+    "value": "\\left(1-\\max\\left(t,\\ 0.003\\right)\\right)\\cdot identity\\left(3\\right)+\\max\\left(t,\\ 0.003\\right)\\cdot Mm",
+    "description": "Same as Mt but never exactly the identity: for the identity every direction is singular, and the axes would jump when t leaves 0"
+   },
+   "f_cl": {
+    "type": "VARIABLE",
+    "name": "cl\\left(P,k\\right)",
+    "value": "\\matrixcol{P_{0,k}}{P_{1,k}}{P_{2,k}}",
+    "description": "Column k (0, 1, 2) of the matrix P as a vector"
+   },
+   "v_lr": {
+    "type": "VARIABLE",
+    "name": "lamR",
+    "value": "eigvals\\left(Mm\\right)",
+    "description": "Real parts of the eigenvalues of M, by decreasing modulus"
+   },
+   "v_li": {
+    "type": "VARIABLE",
+    "name": "lamI",
+    "value": "eigvalsim\\left(Mm\\right)",
+    "description": "Imaginary parts of the eigenvalues (0: a real eigenvalue)"
+   },
+   "v_ev": {
+    "type": "VARIABLE",
+    "name": "EV",
+    "value": "eigvecs\\left(Mm\\right)",
+    "description": "Eigenvectors of M: unit columns in the order of lamR; NaN for complex ones"
+   },
+   "v_sg": {
+    "type": "VARIABLE",
+    "name": "sgm",
+    "value": "svdvals\\left(Ms\\right)",
+    "description": "Singular values of the current matrix = semi-axes of the ellipsoid"
+   },
+   "v_su": {
+    "type": "VARIABLE",
+    "name": "SU",
+    "value": "svdU\\left(Ms\\right)",
+    "description": "Left singular vectors (columns): directions of the ellipsoid axes"
+   },
+   "v_sv": {
+    "type": "VARIABLE",
+    "name": "SV",
+    "value": "svdV\\left(Ms\\right)",
+    "description": "Right singular vectors (columns): the points of the sphere that go to the axes"
+   },
+   "f_sp": {
+    "type": "VARIABLE",
+    "name": "Sph\\left(u,v\\right)",
+    "value": "\\matrixcol{\\cos\\left(v\\right)\\cdot \\cos\\left(u\\right)}{\\cos\\left(v\\right)\\cdot \\sin\\left(u\\right)}{\\sin\\left(v\\right)}",
+    "description": "Point of the unit sphere"
+   }
+  },
+  "sliderValues": {
+   "s_t": 0
+  }
+ }
+}

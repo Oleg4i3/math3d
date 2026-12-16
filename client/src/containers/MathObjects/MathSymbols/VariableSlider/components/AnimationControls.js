@@ -1,6 +1,7 @@
 // @flow
 import React, { PureComponent } from 'react'
-import { Button, Icon } from 'antd'
+import { Button, Icon, InputNumber, Popover, Switch } from 'antd'
+import { t } from 'fork/i18n'
 import styled from 'styled-components'
 import animationEngine from 'services/animationEngine'
 
@@ -36,6 +37,8 @@ type Props = {
   isAnimating: boolean,
   baseAnimationDuration: number,
   speedMultiplier: number,
+  pingPong?: boolean,
+  endDelay?: number,
   incrementByFraction: (fraction: number) => void,
   incrementByStep?: (dir: number) => void,
   setProperty: (property: string, value: any) => void
@@ -159,6 +162,31 @@ export default class AnimationControls extends PureComponent<Props> {
     animationEngine.stop(this.props.id)
   }
 
+  // fork: ping-pong mode and the pause at the ends of the run
+  renderSettings() {
+    const { pingPong, endDelay, setProperty } = this.props
+    return (
+      <div style={ { width: 230 } }>
+        <div style={ { display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 } }>
+          <span>{t('Back and forth')}</span>
+          <Switch size='small' checked={!!pingPong} onChange={checked => setProperty('pingPong', checked)} />
+        </div>
+        <div style={ { display: 'flex', alignItems: 'center', justifyContent: 'space-between' } }>
+          <span>{t('Pause at the ends, s')}</span>
+          <InputNumber
+            size='small'
+            min={0}
+            max={60}
+            step={0.5}
+            style={ { width: 70 } }
+            value={endDelay || 0}
+            onChange={value => setProperty('endDelay', Number(value) > 0 ? Number(value) : 0)}
+          />
+        </div>
+      </div>
+    )
+  }
+
   render() {
     const { speedMultiplier } = this.props
     return (
@@ -201,6 +229,20 @@ export default class AnimationControls extends PureComponent<Props> {
             <Icon type="forward" />
           </AnimationButton>
         </Button.Group>
+        <Popover
+          trigger='click'
+          placement='bottom'
+          title={t('Animation')}
+          content={this.renderSettings()}
+        >
+          <AnimationButton
+            shape='circle'
+            size='small'
+            title={t('Animation settings: back and forth, pause at the ends')}
+          >
+            <Icon type={this.props.pingPong ? 'swap' : 'setting'} />
+          </AnimationButton>
+        </Popover>
         <Button.Group size='small' style={groupStyle}>
           <AnimationButton
             onClick={() => this.step(-1)}

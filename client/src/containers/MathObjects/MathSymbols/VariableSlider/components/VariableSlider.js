@@ -26,6 +26,8 @@ type Props = {
   id: string,
   isAnimating: bool,
   speedMultiplier: number,
+  pingPong: bool,
+  endDelay: number,
   value: number,
   manualValue?: string, // entered in MathQuill by user
   min: string,
@@ -42,7 +44,9 @@ export default class VariableSlider extends PureComponent<Props> {
 
   static defaultProps = {
     isAnimating: false,
-    speedMultiplier: 1
+    speedMultiplier: 1,
+    pingPong: false,
+    endDelay: 0
   }
 
   constructor(props: Props) {
@@ -124,6 +128,8 @@ export default class VariableSlider extends PureComponent<Props> {
               setProperty={this.setProperty}
               isAnimating={this.props.isAnimating}
               speedMultiplier={this.props.speedMultiplier}
+              pingPong={this.props.pingPong}
+              endDelay={this.props.endDelay}
               incrementByFraction={this._evaluatedSlider.incrementByFraction}
               incrementByStep={this._evaluatedSlider.incrementByStep}
             />

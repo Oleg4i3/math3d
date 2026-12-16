@@ -20,7 +20,9 @@ const mapStateToProps = ( { mathSymbols, sliderValues, evalErrors }, ownProps) =
     step: mathSymbol.step,
     ownEvalErrors: evalErrors[id],
     isAnimating: mathSymbol.isAnimating,
-    speedMultiplier: mathSymbol.speedMultiplier
+    speedMultiplier: mathSymbol.speedMultiplier,
+    pingPong: mathSymbol.pingPong,
+    endDelay: mathSymbol.endDelay
   }
 }
 

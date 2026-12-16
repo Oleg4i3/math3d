@@ -10,5 +10,7 @@ export const defaultSettings = {
   description: '',
   isAnimating: false,
   speedMultiplier: 1,
+  pingPong: false, // fork: run back and forth instead of jumping from max to min
+  endDelay: 0, // fork: pause at the end of the run, s
   step: ''
 }

@@ -136,3 +136,21 @@ MathBoxComponents.js: (1) syncClipped (обрезка поверхности с 
 
 ## v28
 Освещение (vendor patch 8, mesh.fragment.shaded): к единственному мировому свету добавлена слабая подсветка от камеры и фон поднят с 5% до 20% — раньше всё, что отвернулось от света (мышь при вращении, срезы сыра), становилось почти чёрным. Затрагивает все затенённые поверхности.
+
+## v29
+Новый пример «Torus and Klein bottle» (Examples): квадрат сворачивается в цилиндр (t 0..1), затем изгибается в тор (kl=0) или бутылку Клейна (kl=1; сечение трубки превращается в «восьмёрку» и поворачивается на пол-оборота). Две склеиваемые стороны отмечены рядами точек (большие — v=π, маленькие — v=−π): у тора внутри и снаружи цвета совпадают, у Клейна — нет. Генератор: tools/make_torus_klein.py. Сцены лежат в demos/; tools/embed_examples.py добавляет сцену в список Examples (tools/template.html).
+
+
+## v30 — slider pause / ping-pong, new torus & classic Klein bottle
+- Slider animation settings (popover next to play): "Back and forth" (`pingPong`) and "Pause at the ends, s" (`endDelay`, default 0). Engine: `services/animationEngine.js`; UI: `VariableSlider/components/AnimationControls.js`.
+- Examples live in `demos/`: `torus_fold.math3d.json` (tools/make_torus.py), `klein_bottle.math3d.json` (classic "neck through the wall", tools/make_klein.py, tuned staged schedule). Use plain `sm\left(..\right)` names in generated LaTeX, not `\mathrm{}`.
+- Re-embed: `python3 tools/embed_examples.py demos/<file>`; then build + `tools/build_standalone.py`.
+
+## v31 — eigen / singular functions, linear-map example
+- `client/src/utils/mathjs/linalg.js` (pure JS, no deps): `eigvals eigvalsim eigvecs svdvals svdU svdV` (3x3; SVD also for 2x2/4x4), registered in `extra.js`, operator names in `preprocessMathQuill.js` and `MathInput.js` (autoOperatorNames), documented in `help.html` (EN/UA).
+  Order: eigenvalues by decreasing modulus; complex pair -> NaN eigenvector columns (also missing vectors of defective matrices); singular values descending; sign: largest component of each eigenvector / right singular vector is positive.
+- Tests against numpy: `tools/linalg_test/` (`ltest.mjs` reads /tmp/claude-0/cases.json written by numpy, `cmp.py` compares; 360 matrices incl. singular, symmetric, repeated, defective, complex: 0 failures).
+- Example `demos/linear_transform.math3d.json` (tools/make_linear.py): sphere -> ellipsoid, slider t blends I into M (ping-pong), warm = eigen lines, cool = singular axes. Scene metadata sets `indexBase: 0` (matrix elements `P_{0,k}`).
+- Matrix UI fix (template.html CSS): `.mq-mtx-grid` uses `max-content` columns, so the closing bracket no longer lands in the middle of a long formula.
+- Ukrainian texts of the torus / Klein / linear scenes added to `fork/examplesUk.json`.
+- v31.1: at t=0 the matrix is the identity and every direction is singular, so the ellipsoid axes sat on x/y/z and jumped when t left 0. The singular functions now take `Ms` (t clamped to >= 0.003), which gives the limit axes (eigenvectors of the symmetric part of M-I).
