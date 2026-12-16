@@ -146,3 +146,12 @@ edit(os.path.join(MB, 'shaders', 'glsl', 'arrow.position.js'), [
      '  }\n'
      '  mat4 matrix = getArrowMatrix(left, right, middle, start);\n'),
 ], 'one cone length behind')
+
+# 8. shading: the single light is fixed in world space and ambient was 5%, so everything turned away from it
+#    went almost black. Add a weak fill light from the camera and a higher ambient term.
+edit(os.path.join(MB, 'shaders', 'glsl', 'mesh.fragment.shaded.js'), [
+    ('return vec4(color * (diffuse * .9 + .05) + .25 * color2 * specular, rgba.a);',
+     '// fork: key light + fill light from the camera + ambient\n'
+     '  float fill = max(0.0, side * dot(normal, position));\n'
+     '  return vec4(color * (diffuse * .62 + fill * .22 + .2) + .22 * color2 * specular, rgba.a);'),
+], 'fill light from the camera')
