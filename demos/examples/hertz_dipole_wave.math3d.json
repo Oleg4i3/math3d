@@ -1,0 +1,927 @@
+{
+ "format": "math3d-scene",
+ "version": 1,
+ "dehydrated": {
+  "metadata": {
+   "title": "Hertz dipole, far zone: E loops (plane y=0), B rings (plane z=0), probe along x",
+   "versionAtCreation": "1.3.0",
+   "creationDate": "\"2026-12-06T17:42:07.657Z\""
+  },
+  "sortableTree": {
+   "root": [
+    "mainFolder",
+    "eFolder",
+    "bFolder",
+    "pFolder"
+   ],
+   "mainFolder": [
+    "s01",
+    "b02",
+    "v03",
+    "v04",
+    "v05",
+    "v10",
+    "v11",
+    "v12",
+    "v13",
+    "v15",
+    "v16",
+    "v14",
+    "v14a",
+    "v14b",
+    "v14c",
+    "v14d",
+    "v21",
+    "v22",
+    "v23",
+    "v19",
+    "v20",
+    "l01",
+    "w02"
+   ],
+   "eFolder": [
+    "e20R",
+    "x20R",
+    "e20L",
+    "x20L",
+    "e21R",
+    "e21L",
+    "e22R",
+    "e22L",
+    "e30R",
+    "e30L",
+    "e31R",
+    "x31R",
+    "e31L",
+    "x31L",
+    "e32R",
+    "e32L",
+    "e40R",
+    "e40L",
+    "e41R",
+    "e41L",
+    "e42R",
+    "x42R",
+    "e42L",
+    "x42L"
+   ],
+   "bFolder": [
+    "r10",
+    "a10",
+    "r11",
+    "a11",
+    "r12",
+    "a12",
+    "r20",
+    "a20",
+    "r21",
+    "a21",
+    "r22",
+    "a22",
+    "r30",
+    "a30",
+    "r31",
+    "a31",
+    "r32",
+    "a32",
+    "r40",
+    "a40",
+    "r41",
+    "a41",
+    "r42",
+    "a42"
+   ],
+   "pFolder": [
+    "q01",
+    "q02",
+    "q03",
+    "q04"
+   ]
+  },
+  "folders": {
+   "axes": {
+    "isDropDisabled": false,
+    "isDragDisabled": false
+   },
+   "mainFolder": {
+    "description": "Parameters, phase slider, helper functions, source"
+   },
+   "eFolder": {
+    "description": "E: closed lines sin^2(theta)*sin(omega t - k r) = const, plane y = 0"
+   },
+   "bFolder": {
+    "isCollapsed": true,
+    "description": "B: rings in the plane z = 0 (3 per half-wave at equal flux: denser where |B| is large; cones show the direction)"
+   },
+   "pFolder": {
+    "description": "Probe along +x (Poynting direction): E (blue, z) and B (red, y) envelopes"
+   }
+  },
+  "mathSymbols": {
+   "s01": {
+    "type": "VARIABLE_SLIDER",
+    "name": "ph",
+    "min": "0",
+    "max": "3",
+    "description": "Wave phase in periods (0..3, animated; everything is 1-periodic, so the loop is seamless)",
+    "isAnimating": true,
+    "speedMultiplier": 0.5,
+    "step": "0.006"
+   },
+   "b02": {
+    "type": "BOOLEAN_VARIABLE",
+    "name": "comp",
+    "description": "Probe: compensate 1/r (show r*E and r*B, constant amplitude)"
+   },
+   "v03": {
+    "type": "VARIABLE",
+    "name": "lam",
+    "value": "2",
+    "description": "Wavelength (window is about 2.2 lambda; only r > lambda/2 is drawn)"
+   },
+   "v04": {
+    "type": "VARIABLE",
+    "name": "kk",
+    "value": "\\frac{2\\cdot\\pi}{lam}",
+    "description": "Wave number k"
+   },
+   "v05": {
+    "type": "VARIABLE",
+    "name": "mE",
+    "value": "\\operatorname{mod}\\left(2\\cdot \\pi\\cdot ph,\\ \\pi\\right)",
+    "description": "Phase of the E-loop lattice (period pi)"
+   },
+   "v10": {
+    "type": "VARIABLE",
+    "name": "uu\\left(t,A\\right)",
+    "value": "\\frac{\\pi}{2}-A\\cdot \\cos\\left(t\\right)",
+    "description": "Wave phase u = omega*t - k*r along a loop"
+   },
+   "v11": {
+    "type": "VARIABLE",
+    "name": "Ru\\left(t,A,j\\right)",
+    "value": "\\frac{\\pi\\cdot j+mE-uu\\left(t,\\ A\\right)}{kk}",
+    "description": "Radius from k*r = pi*j + m - u"
+   },
+   "v12": {
+    "type": "VARIABLE",
+    "name": "Qw\\left(t,A,c\\right)",
+    "value": "\\frac{c}{\\sin\\left(uu\\left(t,\\ A\\right)\\right)}",
+    "description": "sin^2(theta) = c/sin(u)  (far-field E line: sin^2(theta)*sin(u) = c)"
+   },
+   "v13": {
+    "type": "VARIABLE",
+    "name": "Eloop\\left(t,A,c,j,s\\right)",
+    "value": "\\left[s\\cdot Ru\\left(t,\\ A,\\ j\\right)\\cdot \\sqrt{\\min\\left(1,\\ Qw\\left(t,\\ A,\\ c\\right)\\right)},\\ 0,\\ Ru\\left(t,\\ A,\\ j\\right)\\cdot sign\\left(\\sin\\left(t\\right)\\right)\\cdot \\sqrt{\\max\\left(0,\\ 1-Qw\\left(t,\\ A,\\ c\\right)\\right)}\\right]",
+    "description": "One closed E line in the plane y = 0 (x = s*r*sin(theta), z = r*cos(theta))"
+   },
+   "v15": {
+    "type": "VARIABLE",
+    "name": "rB\\left(j,b\\right)",
+    "value": "\\frac{\\pi\\cdot j+mE-b}{kk}",
+    "description": "Ring radius from k*r = pi*j + m - b, b = phase offset inside the half-wave of B (b = -0.7297, 0, +0.7297: equal-flux positions sin(u) = -2/3, 0, 2/3)"
+   },
+   "v16": {
+    "type": "VARIABLE",
+    "name": "sB\\left(j,b\\right)",
+    "value": "sign\\left(-\\cos\\left(2\\cdot \\pi\\cdot ph-kk\\cdot rB\\left(j,\\ b\\right)\\right)\\right)",
+    "description": "B_phi ~ -sin(theta)*cos(u)/r: circulation sign (+1 counter-clockwise seen from +z)"
+   },
+   "v14": {
+    "type": "VARIABLE",
+    "name": "Lh",
+    "value": "0.22",
+    "description": "Length of the arrow heads (cones put on the field lines)"
+   },
+   "v14a": {
+    "type": "VARIABLE",
+    "name": "sE\\left(A,j\\right)",
+    "value": "sign\\left(\\cos\\left(2\\cdot \\pi\\cdot ph-kk\\cdot Ru\\left(0,\\ A,\\ j\\right)\\right)\\right)",
+    "description": "E direction on the outer equatorial crossing of a loop: E_z ~ +cos(u); +1 = along +z (the same circulation sign applies along the whole loop)"
+   },
+   "v14b": {
+    "type": "VARIABLE",
+    "name": "Te\\left(t,A,c,j,s\\right)",
+    "value": "\\frac{Eloop\\left(t+0.02,\\ A,\\ c,\\ j,\\ s\\right)-Eloop\\left(t-0.02,\\ A,\\ c,\\ j,\\ s\\right)}{\\operatorname{norm}\\left(Eloop\\left(t+0.02,\\ A,\\ c,\\ j,\\ s\\right)-Eloop\\left(t-0.02,\\ A,\\ c,\\ j,\\ s\\right)\\right)}",
+    "description": "Unit tangent of the loop in the direction of increasing t (outer crossing -> top -> inner crossing)"
+   },
+   "v14c": {
+    "type": "VARIABLE",
+    "name": "Ed\\left(t,A,c,j,s\\right)",
+    "value": "Lh\\cdot sE\\left(A,\\ j\\right)\\cdot Te\\left(t,\\ A,\\ c,\\ j,\\ s\\right)",
+    "description": "Arrow vector of E at loop parameter t (along the field)"
+   },
+   "v14d": {
+    "type": "VARIABLE",
+    "name": "Bd\\left(j,b,a\\right)",
+    "value": "Lh\\cdot sB\\left(j,\\ b\\right)\\cdot \\left[-\\sin\\left(a\\right),\\ \\cos\\left(a\\right),\\ 0\\right]",
+    "description": "Arrow vector of B on ring j at azimuth a (along the field)"
+   },
+   "v21": {
+    "type": "VARIABLE",
+    "name": "sm\\left(x\\right)",
+    "value": "\\min\\left(1,\\ \\max\\left(0,\\ x\\right)\\right)^{2}\\cdot \\left(3-2\\cdot \\min\\left(1,\\ \\max\\left(0,\\ x\\right)\\right)\\right)",
+    "description": "Smoothstep 0..1"
+   },
+   "v22": {
+    "type": "VARIABLE",
+    "name": "fE\\left(j\\right)",
+    "value": "sm\\left(\\frac{j+\\frac{mE}{\\pi}-2}{0.8}\\right)\\cdot sm\\left(\\frac{5-j-\\frac{mE}{\\pi}}{0.9}\\right)",
+    "description": "Opacity of an E loop from its mean radius r = j + mE/pi - 1/2: 0 at r=1.5 and r=4.5 (where loops appear/disappear), smooth in between"
+   },
+   "v23": {
+    "type": "VARIABLE",
+    "name": "fB\\left(j,b\\right)",
+    "value": "sm\\left(\\frac{rB\\left(j,\\ b\\right)-1.25}{0.8}\\right)\\cdot sm\\left(\\frac{4.75-rB\\left(j,\\ b\\right)}{1.1}\\right)",
+    "description": "Opacity of a B ring from its radius: 0 at r<=1.25 and r>=4.75"
+   },
+   "v19": {
+    "type": "VARIABLE",
+    "name": "aP\\left(x\\right)",
+    "value": "\\left(1-comp\\right)\\cdot \\frac{1.5}{x}+comp\\cdot 0.9",
+    "description": "Probe amplitude envelope: 1/x decay (or constant r*E when comp is on)"
+   },
+   "v20": {
+    "type": "VARIABLE",
+    "name": "wv\\left(x\\right)",
+    "value": "\\cos\\left(2\\cdot \\pi\\cdot ph-kk\\cdot x\\right)",
+    "description": "Probe wave cos(omega*t - k*x)"
+   }
+  },
+  "mathGraphics": {
+   "camera": {
+    "type": "CAMERA",
+    "useCalculatedVisibility": true,
+    "relativePosition": [
+     1.0553204399258318,
+     -1.5725660346674817,
+     1.3921761095023084
+    ],
+    "relativeLookAt": [
+     0,
+     0,
+     0
+    ],
+    "computedPosition": "\\left[8,\\ -9,\\ 5\\right]",
+    "computedLookAt": "\\left[0,\\ 0,\\ 0\\right]"
+   },
+   "axis-x": {
+    "type": "AXIS",
+    "useCalculatedVisibility": true,
+    "visible": false,
+    "opacity": "0",
+    "label": "",
+    "labelVisible": false,
+    "ticksVisible": false
+   },
+   "axis-y": {
+    "type": "AXIS",
+    "useCalculatedVisibility": true,
+    "visible": false,
+    "opacity": "0",
+    "label": "",
+    "labelVisible": false,
+    "ticksVisible": false
+   },
+   "axis-z": {
+    "type": "AXIS",
+    "useCalculatedVisibility": true,
+    "visible": false,
+    "opacity": "0",
+    "label": "",
+    "labelVisible": false,
+    "ticksVisible": false
+   },
+   "grid-xy": {
+    "type": "GRID",
+    "useCalculatedVisibility": true,
+    "visible": false,
+    "opacity": "0",
+    "width": "0"
+   },
+   "grid-yz": {
+    "type": "GRID",
+    "useCalculatedVisibility": true,
+    "divisions": "\\left[11,\\ 11\\right]"
+   },
+   "grid-zx": {
+    "type": "GRID",
+    "useCalculatedVisibility": true,
+    "divisions": "\\left[11,\\ 11\\right]"
+   },
+   "l01": {
+    "type": "LINE",
+    "description": "Dipole antenna (along z)",
+    "useCalculatedVisibility": true,
+    "color": "#475569",
+    "coords": "\\left[\\left[0,\\ 0,\\ -0.45\\right],\\ \\left[0,\\ 0,\\ 0.45\\right]\\right]"
+   },
+   "w02": {
+    "type": "VECTOR",
+    "description": "Dipole moment p(t) = p0 cos(omega t), tail at the origin",
+    "useCalculatedVisibility": true,
+    "color": "#16a34a",
+    "size": "4",
+    "components": "\\left[0,\\ 0,\\ 0.9\\cdot \\cos\\left(2\\cdot \\pi\\cdot ph\\right)\\right]",
+    "tail": "\\left[0,\\ 0,\\ 0\\right]"
+   },
+   "e20R": {
+    "type": "PARAMETRIC_CURVE",
+    "description": "E-line loop: half-wave 2, level 0, x>0",
+    "useCalculatedVisibility": true,
+    "color": "#2563eb",
+    "opacity": "fE\\left(2\\right)",
+    "size": "0",
+    "width": "3",
+    "expr": "_f(t)=Eloop\\left(t,\\ 1.369438,\\ 0.2,\\ 2,\\ 1\\right)",
+    "range": "\\left[0,\\ 2\\cdot \\pi\\right]",
+    "samples": "90"
+   },
+   "x20R": {
+    "type": "VECTOR",
+    "description": "E arrow on loop 2/0/R (outer vertical part, just above the equator)",
+    "useCalculatedVisibility": true,
+    "color": "#1d4ed8",
+    "opacity": "fE\\left(2\\right)",
+    "width": "2",
+    "components": "Ed\\left(0.22,\\ 1.369438,\\ 0.2,\\ 2,\\ 1\\right)",
+    "tail": "Eloop\\left(0.22,\\ 1.369438,\\ 0.2,\\ 2,\\ 1\\right)-0.5\\cdot Ed\\left(0.22,\\ 1.369438,\\ 0.2,\\ 2,\\ 1\\right)"
+   },
+   "e20L": {
+    "type": "PARAMETRIC_CURVE",
+    "description": "E-line loop: half-wave 2, level 0, x<0",
+    "useCalculatedVisibility": true,
+    "color": "#2563eb",
+    "opacity": "fE\\left(2\\right)",
+    "size": "0",
+    "width": "3",
+    "expr": "_f(t)=Eloop\\left(t,\\ 1.369438,\\ 0.2,\\ 2,\\ -1\\right)",
+    "range": "\\left[0,\\ 2\\cdot \\pi\\right]",
+    "samples": "90"
+   },
+   "x20L": {
+    "type": "VECTOR",
+    "description": "E arrow on loop 2/0/L (outer vertical part, just above the equator)",
+    "useCalculatedVisibility": true,
+    "color": "#1d4ed8",
+    "opacity": "fE\\left(2\\right)",
+    "width": "2",
+    "components": "Ed\\left(0.22,\\ 1.369438,\\ 0.2,\\ 2,\\ -1\\right)",
+    "tail": "Eloop\\left(0.22,\\ 1.369438,\\ 0.2,\\ 2,\\ -1\\right)-0.5\\cdot Ed\\left(0.22,\\ 1.369438,\\ 0.2,\\ 2,\\ -1\\right)"
+   },
+   "e21R": {
+    "type": "PARAMETRIC_CURVE",
+    "description": "E-line loop: half-wave 2, level 1, x>0",
+    "useCalculatedVisibility": true,
+    "color": "#2563eb",
+    "opacity": "fE\\left(2\\right)",
+    "size": "0",
+    "width": "3",
+    "expr": "_f(t)=Eloop\\left(t,\\ 1.047198,\\ 0.5,\\ 2,\\ 1\\right)",
+    "range": "\\left[0,\\ 2\\cdot \\pi\\right]",
+    "samples": "90"
+   },
+   "e21L": {
+    "type": "PARAMETRIC_CURVE",
+    "description": "E-line loop: half-wave 2, level 1, x<0",
+    "useCalculatedVisibility": true,
+    "color": "#2563eb",
+    "opacity": "fE\\left(2\\right)",
+    "size": "0",
+    "width": "3",
+    "expr": "_f(t)=Eloop\\left(t,\\ 1.047198,\\ 0.5,\\ 2,\\ -1\\right)",
+    "range": "\\left[0,\\ 2\\cdot \\pi\\right]",
+    "samples": "90"
+   },
+   "e22R": {
+    "type": "PARAMETRIC_CURVE",
+    "description": "E-line loop: half-wave 2, level 2, x>0",
+    "useCalculatedVisibility": true,
+    "color": "#2563eb",
+    "opacity": "fE\\left(2\\right)",
+    "size": "0",
+    "width": "3",
+    "expr": "_f(t)=Eloop\\left(t,\\ 0.643501,\\ 0.8,\\ 2,\\ 1\\right)",
+    "range": "\\left[0,\\ 2\\cdot \\pi\\right]",
+    "samples": "90"
+   },
+   "e22L": {
+    "type": "PARAMETRIC_CURVE",
+    "description": "E-line loop: half-wave 2, level 2, x<0",
+    "useCalculatedVisibility": true,
+    "color": "#2563eb",
+    "opacity": "fE\\left(2\\right)",
+    "size": "0",
+    "width": "3",
+    "expr": "_f(t)=Eloop\\left(t,\\ 0.643501,\\ 0.8,\\ 2,\\ -1\\right)",
+    "range": "\\left[0,\\ 2\\cdot \\pi\\right]",
+    "samples": "90"
+   },
+   "e30R": {
+    "type": "PARAMETRIC_CURVE",
+    "description": "E-line loop: half-wave 3, level 0, x>0",
+    "useCalculatedVisibility": true,
+    "color": "#2563eb",
+    "opacity": "fE\\left(3\\right)",
+    "size": "0",
+    "width": "3",
+    "expr": "_f(t)=Eloop\\left(t,\\ 1.369438,\\ 0.2,\\ 3,\\ 1\\right)",
+    "range": "\\left[0,\\ 2\\cdot \\pi\\right]",
+    "samples": "90"
+   },
+   "e30L": {
+    "type": "PARAMETRIC_CURVE",
+    "description": "E-line loop: half-wave 3, level 0, x<0",
+    "useCalculatedVisibility": true,
+    "color": "#2563eb",
+    "opacity": "fE\\left(3\\right)",
+    "size": "0",
+    "width": "3",
+    "expr": "_f(t)=Eloop\\left(t,\\ 1.369438,\\ 0.2,\\ 3,\\ -1\\right)",
+    "range": "\\left[0,\\ 2\\cdot \\pi\\right]",
+    "samples": "90"
+   },
+   "e31R": {
+    "type": "PARAMETRIC_CURVE",
+    "description": "E-line loop: half-wave 3, level 1, x>0",
+    "useCalculatedVisibility": true,
+    "color": "#2563eb",
+    "opacity": "fE\\left(3\\right)",
+    "size": "0",
+    "width": "3",
+    "expr": "_f(t)=Eloop\\left(t,\\ 1.047198,\\ 0.5,\\ 3,\\ 1\\right)",
+    "range": "\\left[0,\\ 2\\cdot \\pi\\right]",
+    "samples": "90"
+   },
+   "x31R": {
+    "type": "VECTOR",
+    "description": "E arrow on loop 3/1/R (inner vertical part, just above the equator)",
+    "useCalculatedVisibility": true,
+    "color": "#1d4ed8",
+    "opacity": "fE\\left(3\\right)",
+    "width": "2",
+    "components": "Ed\\left(\\pi-0.22,\\ 1.047198,\\ 0.5,\\ 3,\\ 1\\right)",
+    "tail": "Eloop\\left(\\pi-0.22,\\ 1.047198,\\ 0.5,\\ 3,\\ 1\\right)-0.5\\cdot Ed\\left(\\pi-0.22,\\ 1.047198,\\ 0.5,\\ 3,\\ 1\\right)"
+   },
+   "e31L": {
+    "type": "PARAMETRIC_CURVE",
+    "description": "E-line loop: half-wave 3, level 1, x<0",
+    "useCalculatedVisibility": true,
+    "color": "#2563eb",
+    "opacity": "fE\\left(3\\right)",
+    "size": "0",
+    "width": "3",
+    "expr": "_f(t)=Eloop\\left(t,\\ 1.047198,\\ 0.5,\\ 3,\\ -1\\right)",
+    "range": "\\left[0,\\ 2\\cdot \\pi\\right]",
+    "samples": "90"
+   },
+   "x31L": {
+    "type": "VECTOR",
+    "description": "E arrow on loop 3/1/L (inner vertical part, just above the equator)",
+    "useCalculatedVisibility": true,
+    "color": "#1d4ed8",
+    "opacity": "fE\\left(3\\right)",
+    "width": "2",
+    "components": "Ed\\left(\\pi-0.22,\\ 1.047198,\\ 0.5,\\ 3,\\ -1\\right)",
+    "tail": "Eloop\\left(\\pi-0.22,\\ 1.047198,\\ 0.5,\\ 3,\\ -1\\right)-0.5\\cdot Ed\\left(\\pi-0.22,\\ 1.047198,\\ 0.5,\\ 3,\\ -1\\right)"
+   },
+   "e32R": {
+    "type": "PARAMETRIC_CURVE",
+    "description": "E-line loop: half-wave 3, level 2, x>0",
+    "useCalculatedVisibility": true,
+    "color": "#2563eb",
+    "opacity": "fE\\left(3\\right)",
+    "size": "0",
+    "width": "3",
+    "expr": "_f(t)=Eloop\\left(t,\\ 0.643501,\\ 0.8,\\ 3,\\ 1\\right)",
+    "range": "\\left[0,\\ 2\\cdot \\pi\\right]",
+    "samples": "90"
+   },
+   "e32L": {
+    "type": "PARAMETRIC_CURVE",
+    "description": "E-line loop: half-wave 3, level 2, x<0",
+    "useCalculatedVisibility": true,
+    "color": "#2563eb",
+    "opacity": "fE\\left(3\\right)",
+    "size": "0",
+    "width": "3",
+    "expr": "_f(t)=Eloop\\left(t,\\ 0.643501,\\ 0.8,\\ 3,\\ -1\\right)",
+    "range": "\\left[0,\\ 2\\cdot \\pi\\right]",
+    "samples": "90"
+   },
+   "e40R": {
+    "type": "PARAMETRIC_CURVE",
+    "description": "E-line loop: half-wave 4, level 0, x>0",
+    "useCalculatedVisibility": true,
+    "color": "#2563eb",
+    "opacity": "fE\\left(4\\right)",
+    "size": "0",
+    "width": "3",
+    "expr": "_f(t)=Eloop\\left(t,\\ 1.369438,\\ 0.2,\\ 4,\\ 1\\right)",
+    "range": "\\left[0,\\ 2\\cdot \\pi\\right]",
+    "samples": "90"
+   },
+   "e40L": {
+    "type": "PARAMETRIC_CURVE",
+    "description": "E-line loop: half-wave 4, level 0, x<0",
+    "useCalculatedVisibility": true,
+    "color": "#2563eb",
+    "opacity": "fE\\left(4\\right)",
+    "size": "0",
+    "width": "3",
+    "expr": "_f(t)=Eloop\\left(t,\\ 1.369438,\\ 0.2,\\ 4,\\ -1\\right)",
+    "range": "\\left[0,\\ 2\\cdot \\pi\\right]",
+    "samples": "90"
+   },
+   "e41R": {
+    "type": "PARAMETRIC_CURVE",
+    "description": "E-line loop: half-wave 4, level 1, x>0",
+    "useCalculatedVisibility": true,
+    "color": "#2563eb",
+    "opacity": "fE\\left(4\\right)",
+    "size": "0",
+    "width": "3",
+    "expr": "_f(t)=Eloop\\left(t,\\ 1.047198,\\ 0.5,\\ 4,\\ 1\\right)",
+    "range": "\\left[0,\\ 2\\cdot \\pi\\right]",
+    "samples": "90"
+   },
+   "e41L": {
+    "type": "PARAMETRIC_CURVE",
+    "description": "E-line loop: half-wave 4, level 1, x<0",
+    "useCalculatedVisibility": true,
+    "color": "#2563eb",
+    "opacity": "fE\\left(4\\right)",
+    "size": "0",
+    "width": "3",
+    "expr": "_f(t)=Eloop\\left(t,\\ 1.047198,\\ 0.5,\\ 4,\\ -1\\right)",
+    "range": "\\left[0,\\ 2\\cdot \\pi\\right]",
+    "samples": "90"
+   },
+   "e42R": {
+    "type": "PARAMETRIC_CURVE",
+    "description": "E-line loop: half-wave 4, level 2, x>0",
+    "useCalculatedVisibility": true,
+    "color": "#2563eb",
+    "opacity": "fE\\left(4\\right)",
+    "size": "0",
+    "width": "3",
+    "expr": "_f(t)=Eloop\\left(t,\\ 0.643501,\\ 0.8,\\ 4,\\ 1\\right)",
+    "range": "\\left[0,\\ 2\\cdot \\pi\\right]",
+    "samples": "90"
+   },
+   "x42R": {
+    "type": "VECTOR",
+    "description": "E arrow on loop 4/2/R (outer vertical part, just above the equator)",
+    "useCalculatedVisibility": true,
+    "color": "#1d4ed8",
+    "opacity": "fE\\left(4\\right)",
+    "width": "2",
+    "components": "Ed\\left(0.22,\\ 0.643501,\\ 0.8,\\ 4,\\ 1\\right)",
+    "tail": "Eloop\\left(0.22,\\ 0.643501,\\ 0.8,\\ 4,\\ 1\\right)-0.5\\cdot Ed\\left(0.22,\\ 0.643501,\\ 0.8,\\ 4,\\ 1\\right)"
+   },
+   "e42L": {
+    "type": "PARAMETRIC_CURVE",
+    "description": "E-line loop: half-wave 4, level 2, x<0",
+    "useCalculatedVisibility": true,
+    "color": "#2563eb",
+    "opacity": "fE\\left(4\\right)",
+    "size": "0",
+    "width": "3",
+    "expr": "_f(t)=Eloop\\left(t,\\ 0.643501,\\ 0.8,\\ 4,\\ -1\\right)",
+    "range": "\\left[0,\\ 2\\cdot \\pi\\right]",
+    "samples": "90"
+   },
+   "x42L": {
+    "type": "VECTOR",
+    "description": "E arrow on loop 4/2/L (outer vertical part, just above the equator)",
+    "useCalculatedVisibility": true,
+    "color": "#1d4ed8",
+    "opacity": "fE\\left(4\\right)",
+    "width": "2",
+    "components": "Ed\\left(0.22,\\ 0.643501,\\ 0.8,\\ 4,\\ -1\\right)",
+    "tail": "Eloop\\left(0.22,\\ 0.643501,\\ 0.8,\\ 4,\\ -1\\right)-0.5\\cdot Ed\\left(0.22,\\ 0.643501,\\ 0.8,\\ 4,\\ -1\\right)"
+   },
+   "r10": {
+    "type": "PARAMETRIC_CURVE",
+    "description": "B ring: half-wave 1, ring 0 of 3 (equal flux)",
+    "useCalculatedVisibility": true,
+    "color": "#dc2626",
+    "opacity": "fB\\left(1,\\ -0.729728\\right)",
+    "size": "0",
+    "width": "3",
+    "expr": "_f(t)=\\left[rB\\left(1,\\ -0.729728\\right)\\cdot \\cos\\left(t\\right),\\ rB\\left(1,\\ -0.729728\\right)\\cdot \\sin\\left(t\\right),\\ 0\\right]",
+    "range": "\\left[0,\\ 2\\cdot \\pi\\right]",
+    "samples": "90"
+   },
+   "a10": {
+    "type": "VECTOR",
+    "description": "B arrow on ring 1/0",
+    "useCalculatedVisibility": true,
+    "color": "#dc2626",
+    "opacity": "fB\\left(1,\\ -0.729728\\right)",
+    "width": "2",
+    "components": "Bd\\left(1,\\ -0.729728,\\ 0.4\\right)",
+    "tail": "rB\\left(1,\\ -0.729728\\right)\\cdot \\left[\\cos\\left(0.4\\right),\\ \\sin\\left(0.4\\right),\\ 0\\right]-0.5\\cdot Bd\\left(1,\\ -0.729728,\\ 0.4\\right)"
+   },
+   "r11": {
+    "type": "PARAMETRIC_CURVE",
+    "description": "B ring: half-wave 1, ring 1 of 3 (equal flux)",
+    "useCalculatedVisibility": true,
+    "color": "#dc2626",
+    "opacity": "fB\\left(1,\\ 0.0\\right)",
+    "size": "0",
+    "width": "3",
+    "expr": "_f(t)=\\left[rB\\left(1,\\ 0.0\\right)\\cdot \\cos\\left(t\\right),\\ rB\\left(1,\\ 0.0\\right)\\cdot \\sin\\left(t\\right),\\ 0\\right]",
+    "range": "\\left[0,\\ 2\\cdot \\pi\\right]",
+    "samples": "90"
+   },
+   "a11": {
+    "type": "VECTOR",
+    "description": "B arrow on ring 1/1",
+    "useCalculatedVisibility": true,
+    "color": "#dc2626",
+    "opacity": "fB\\left(1,\\ 0.0\\right)",
+    "width": "2",
+    "components": "Bd\\left(1,\\ 0.0,\\ 1.3\\right)",
+    "tail": "rB\\left(1,\\ 0.0\\right)\\cdot \\left[\\cos\\left(1.3\\right),\\ \\sin\\left(1.3\\right),\\ 0\\right]-0.5\\cdot Bd\\left(1,\\ 0.0,\\ 1.3\\right)"
+   },
+   "r12": {
+    "type": "PARAMETRIC_CURVE",
+    "description": "B ring: half-wave 1, ring 2 of 3 (equal flux)",
+    "useCalculatedVisibility": true,
+    "color": "#dc2626",
+    "opacity": "fB\\left(1,\\ 0.729728\\right)",
+    "size": "0",
+    "width": "3",
+    "expr": "_f(t)=\\left[rB\\left(1,\\ 0.729728\\right)\\cdot \\cos\\left(t\\right),\\ rB\\left(1,\\ 0.729728\\right)\\cdot \\sin\\left(t\\right),\\ 0\\right]",
+    "range": "\\left[0,\\ 2\\cdot \\pi\\right]",
+    "samples": "90"
+   },
+   "a12": {
+    "type": "VECTOR",
+    "description": "B arrow on ring 1/2",
+    "useCalculatedVisibility": true,
+    "color": "#dc2626",
+    "opacity": "fB\\left(1,\\ 0.729728\\right)",
+    "width": "2",
+    "components": "Bd\\left(1,\\ 0.729728,\\ 2.2\\right)",
+    "tail": "rB\\left(1,\\ 0.729728\\right)\\cdot \\left[\\cos\\left(2.2\\right),\\ \\sin\\left(2.2\\right),\\ 0\\right]-0.5\\cdot Bd\\left(1,\\ 0.729728,\\ 2.2\\right)"
+   },
+   "r20": {
+    "type": "PARAMETRIC_CURVE",
+    "description": "B ring: half-wave 2, ring 0 of 3 (equal flux)",
+    "useCalculatedVisibility": true,
+    "color": "#dc2626",
+    "opacity": "fB\\left(2,\\ -0.729728\\right)",
+    "size": "0",
+    "width": "3",
+    "expr": "_f(t)=\\left[rB\\left(2,\\ -0.729728\\right)\\cdot \\cos\\left(t\\right),\\ rB\\left(2,\\ -0.729728\\right)\\cdot \\sin\\left(t\\right),\\ 0\\right]",
+    "range": "\\left[0,\\ 2\\cdot \\pi\\right]",
+    "samples": "90"
+   },
+   "a20": {
+    "type": "VECTOR",
+    "description": "B arrow on ring 2/0",
+    "useCalculatedVisibility": true,
+    "color": "#dc2626",
+    "opacity": "fB\\left(2,\\ -0.729728\\right)",
+    "width": "2",
+    "components": "Bd\\left(2,\\ -0.729728,\\ 3.1\\right)",
+    "tail": "rB\\left(2,\\ -0.729728\\right)\\cdot \\left[\\cos\\left(3.1\\right),\\ \\sin\\left(3.1\\right),\\ 0\\right]-0.5\\cdot Bd\\left(2,\\ -0.729728,\\ 3.1\\right)"
+   },
+   "r21": {
+    "type": "PARAMETRIC_CURVE",
+    "description": "B ring: half-wave 2, ring 1 of 3 (equal flux)",
+    "useCalculatedVisibility": true,
+    "color": "#dc2626",
+    "opacity": "fB\\left(2,\\ 0.0\\right)",
+    "size": "0",
+    "width": "3",
+    "expr": "_f(t)=\\left[rB\\left(2,\\ 0.0\\right)\\cdot \\cos\\left(t\\right),\\ rB\\left(2,\\ 0.0\\right)\\cdot \\sin\\left(t\\right),\\ 0\\right]",
+    "range": "\\left[0,\\ 2\\cdot \\pi\\right]",
+    "samples": "90"
+   },
+   "a21": {
+    "type": "VECTOR",
+    "description": "B arrow on ring 2/1",
+    "useCalculatedVisibility": true,
+    "color": "#dc2626",
+    "opacity": "fB\\left(2,\\ 0.0\\right)",
+    "width": "2",
+    "components": "Bd\\left(2,\\ 0.0,\\ 4.0\\right)",
+    "tail": "rB\\left(2,\\ 0.0\\right)\\cdot \\left[\\cos\\left(4.0\\right),\\ \\sin\\left(4.0\\right),\\ 0\\right]-0.5\\cdot Bd\\left(2,\\ 0.0,\\ 4.0\\right)"
+   },
+   "r22": {
+    "type": "PARAMETRIC_CURVE",
+    "description": "B ring: half-wave 2, ring 2 of 3 (equal flux)",
+    "useCalculatedVisibility": true,
+    "color": "#dc2626",
+    "opacity": "fB\\left(2,\\ 0.729728\\right)",
+    "size": "0",
+    "width": "3",
+    "expr": "_f(t)=\\left[rB\\left(2,\\ 0.729728\\right)\\cdot \\cos\\left(t\\right),\\ rB\\left(2,\\ 0.729728\\right)\\cdot \\sin\\left(t\\right),\\ 0\\right]",
+    "range": "\\left[0,\\ 2\\cdot \\pi\\right]",
+    "samples": "90"
+   },
+   "a22": {
+    "type": "VECTOR",
+    "description": "B arrow on ring 2/2",
+    "useCalculatedVisibility": true,
+    "color": "#dc2626",
+    "opacity": "fB\\left(2,\\ 0.729728\\right)",
+    "width": "2",
+    "components": "Bd\\left(2,\\ 0.729728,\\ 4.9\\right)",
+    "tail": "rB\\left(2,\\ 0.729728\\right)\\cdot \\left[\\cos\\left(4.9\\right),\\ \\sin\\left(4.9\\right),\\ 0\\right]-0.5\\cdot Bd\\left(2,\\ 0.729728,\\ 4.9\\right)"
+   },
+   "r30": {
+    "type": "PARAMETRIC_CURVE",
+    "description": "B ring: half-wave 3, ring 0 of 3 (equal flux)",
+    "useCalculatedVisibility": true,
+    "color": "#dc2626",
+    "opacity": "fB\\left(3,\\ -0.729728\\right)",
+    "size": "0",
+    "width": "3",
+    "expr": "_f(t)=\\left[rB\\left(3,\\ -0.729728\\right)\\cdot \\cos\\left(t\\right),\\ rB\\left(3,\\ -0.729728\\right)\\cdot \\sin\\left(t\\right),\\ 0\\right]",
+    "range": "\\left[0,\\ 2\\cdot \\pi\\right]",
+    "samples": "90"
+   },
+   "a30": {
+    "type": "VECTOR",
+    "description": "B arrow on ring 3/0",
+    "useCalculatedVisibility": true,
+    "color": "#dc2626",
+    "opacity": "fB\\left(3,\\ -0.729728\\right)",
+    "width": "2",
+    "components": "Bd\\left(3,\\ -0.729728,\\ 5.8\\right)",
+    "tail": "rB\\left(3,\\ -0.729728\\right)\\cdot \\left[\\cos\\left(5.8\\right),\\ \\sin\\left(5.8\\right),\\ 0\\right]-0.5\\cdot Bd\\left(3,\\ -0.729728,\\ 5.8\\right)"
+   },
+   "r31": {
+    "type": "PARAMETRIC_CURVE",
+    "description": "B ring: half-wave 3, ring 1 of 3 (equal flux)",
+    "useCalculatedVisibility": true,
+    "color": "#dc2626",
+    "opacity": "fB\\left(3,\\ 0.0\\right)",
+    "size": "0",
+    "width": "3",
+    "expr": "_f(t)=\\left[rB\\left(3,\\ 0.0\\right)\\cdot \\cos\\left(t\\right),\\ rB\\left(3,\\ 0.0\\right)\\cdot \\sin\\left(t\\right),\\ 0\\right]",
+    "range": "\\left[0,\\ 2\\cdot \\pi\\right]",
+    "samples": "90"
+   },
+   "a31": {
+    "type": "VECTOR",
+    "description": "B arrow on ring 3/1",
+    "useCalculatedVisibility": true,
+    "color": "#dc2626",
+    "opacity": "fB\\left(3,\\ 0.0\\right)",
+    "width": "2",
+    "components": "Bd\\left(3,\\ 0.0,\\ 6.7\\right)",
+    "tail": "rB\\left(3,\\ 0.0\\right)\\cdot \\left[\\cos\\left(6.7\\right),\\ \\sin\\left(6.7\\right),\\ 0\\right]-0.5\\cdot Bd\\left(3,\\ 0.0,\\ 6.7\\right)"
+   },
+   "r32": {
+    "type": "PARAMETRIC_CURVE",
+    "description": "B ring: half-wave 3, ring 2 of 3 (equal flux)",
+    "useCalculatedVisibility": true,
+    "color": "#dc2626",
+    "opacity": "fB\\left(3,\\ 0.729728\\right)",
+    "size": "0",
+    "width": "3",
+    "expr": "_f(t)=\\left[rB\\left(3,\\ 0.729728\\right)\\cdot \\cos\\left(t\\right),\\ rB\\left(3,\\ 0.729728\\right)\\cdot \\sin\\left(t\\right),\\ 0\\right]",
+    "range": "\\left[0,\\ 2\\cdot \\pi\\right]",
+    "samples": "90"
+   },
+   "a32": {
+    "type": "VECTOR",
+    "description": "B arrow on ring 3/2",
+    "useCalculatedVisibility": true,
+    "color": "#dc2626",
+    "opacity": "fB\\left(3,\\ 0.729728\\right)",
+    "width": "2",
+    "components": "Bd\\left(3,\\ 0.729728,\\ 7.6\\right)",
+    "tail": "rB\\left(3,\\ 0.729728\\right)\\cdot \\left[\\cos\\left(7.6\\right),\\ \\sin\\left(7.6\\right),\\ 0\\right]-0.5\\cdot Bd\\left(3,\\ 0.729728,\\ 7.6\\right)"
+   },
+   "r40": {
+    "type": "PARAMETRIC_CURVE",
+    "description": "B ring: half-wave 4, ring 0 of 3 (equal flux)",
+    "useCalculatedVisibility": true,
+    "color": "#dc2626",
+    "opacity": "fB\\left(4,\\ -0.729728\\right)",
+    "size": "0",
+    "width": "3",
+    "expr": "_f(t)=\\left[rB\\left(4,\\ -0.729728\\right)\\cdot \\cos\\left(t\\right),\\ rB\\left(4,\\ -0.729728\\right)\\cdot \\sin\\left(t\\right),\\ 0\\right]",
+    "range": "\\left[0,\\ 2\\cdot \\pi\\right]",
+    "samples": "90"
+   },
+   "a40": {
+    "type": "VECTOR",
+    "description": "B arrow on ring 4/0",
+    "useCalculatedVisibility": true,
+    "color": "#dc2626",
+    "opacity": "fB\\left(4,\\ -0.729728\\right)",
+    "width": "2",
+    "components": "Bd\\left(4,\\ -0.729728,\\ 8.5\\right)",
+    "tail": "rB\\left(4,\\ -0.729728\\right)\\cdot \\left[\\cos\\left(8.5\\right),\\ \\sin\\left(8.5\\right),\\ 0\\right]-0.5\\cdot Bd\\left(4,\\ -0.729728,\\ 8.5\\right)"
+   },
+   "r41": {
+    "type": "PARAMETRIC_CURVE",
+    "description": "B ring: half-wave 4, ring 1 of 3 (equal flux)",
+    "useCalculatedVisibility": true,
+    "color": "#dc2626",
+    "opacity": "fB\\left(4,\\ 0.0\\right)",
+    "size": "0",
+    "width": "3",
+    "expr": "_f(t)=\\left[rB\\left(4,\\ 0.0\\right)\\cdot \\cos\\left(t\\right),\\ rB\\left(4,\\ 0.0\\right)\\cdot \\sin\\left(t\\right),\\ 0\\right]",
+    "range": "\\left[0,\\ 2\\cdot \\pi\\right]",
+    "samples": "90"
+   },
+   "a41": {
+    "type": "VECTOR",
+    "description": "B arrow on ring 4/1",
+    "useCalculatedVisibility": true,
+    "color": "#dc2626",
+    "opacity": "fB\\left(4,\\ 0.0\\right)",
+    "width": "2",
+    "components": "Bd\\left(4,\\ 0.0,\\ 9.4\\right)",
+    "tail": "rB\\left(4,\\ 0.0\\right)\\cdot \\left[\\cos\\left(9.4\\right),\\ \\sin\\left(9.4\\right),\\ 0\\right]-0.5\\cdot Bd\\left(4,\\ 0.0,\\ 9.4\\right)"
+   },
+   "r42": {
+    "type": "PARAMETRIC_CURVE",
+    "description": "B ring: half-wave 4, ring 2 of 3 (equal flux)",
+    "useCalculatedVisibility": true,
+    "color": "#dc2626",
+    "opacity": "fB\\left(4,\\ 0.729728\\right)",
+    "size": "0",
+    "width": "3",
+    "expr": "_f(t)=\\left[rB\\left(4,\\ 0.729728\\right)\\cdot \\cos\\left(t\\right),\\ rB\\left(4,\\ 0.729728\\right)\\cdot \\sin\\left(t\\right),\\ 0\\right]",
+    "range": "\\left[0,\\ 2\\cdot \\pi\\right]",
+    "samples": "90"
+   },
+   "a42": {
+    "type": "VECTOR",
+    "description": "B arrow on ring 4/2",
+    "useCalculatedVisibility": true,
+    "color": "#dc2626",
+    "opacity": "fB\\left(4,\\ 0.729728\\right)",
+    "width": "2",
+    "components": "Bd\\left(4,\\ 0.729728,\\ 10.3\\right)",
+    "tail": "rB\\left(4,\\ 0.729728\\right)\\cdot \\left[\\cos\\left(10.3\\right),\\ \\sin\\left(10.3\\right),\\ 0\\right]-0.5\\cdot Bd\\left(4,\\ 0.729728,\\ 10.3\\right)"
+   },
+   "q01": {
+    "type": "PARAMETRIC_CURVE",
+    "description": "Probe: E envelope (along z)",
+    "useCalculatedVisibility": true,
+    "color": "#1d4ed8",
+    "size": "0",
+    "expr": "_f(t)=\\left[t,\\ 0,\\ 1.5\\cdot aP\\left(t\\right)\\cdot wv\\left(t\\right)\\right]",
+    "range": "\\left[1,\\ 6.6\\right]",
+    "samples": "90"
+   },
+   "q02": {
+    "type": "PARAMETRIC_CURVE",
+    "description": "Probe: B envelope (along y, perpendicular to E)",
+    "useCalculatedVisibility": true,
+    "color": "#b91c1c",
+    "size": "0",
+    "expr": "_f(t)=\\left[t,\\ -1.5\\cdot aP\\left(t\\right)\\cdot wv\\left(t\\right),\\ 0\\right]",
+    "range": "\\left[1,\\ 6.6\\right]",
+    "samples": "90"
+   },
+   "q03": {
+    "type": "PARAMETRIC_SURFACE",
+    "description": "Probe: E fill",
+    "useCalculatedVisibility": true,
+    "color": "#2563eb",
+    "opacity": "0.18",
+    "shaded": false,
+    "expr": "_f(u,v)=\\left[u,\\ 0,\\ v\\cdot1.5\\cdot aP\\left(u\\right)\\cdot wv\\left(u\\right)\\right]",
+    "rangeU": "\\left[1,\\ 6.6\\right]",
+    "rangeV": "\\left[0,\\ 1\\right]",
+    "gridOpacity": "0",
+    "gridWidth": "1",
+    "uSamples": "60",
+    "vSamples": "2",
+    "gridU": "0",
+    "gridV": "0"
+   },
+   "q04": {
+    "type": "PARAMETRIC_SURFACE",
+    "description": "Probe: B fill",
+    "useCalculatedVisibility": true,
+    "color": "#dc2626",
+    "opacity": "0.18",
+    "shaded": false,
+    "expr": "_f(u,v)=\\left[u,\\ -1.5\\cdot v\\cdot aP\\left(u\\right)\\cdot wv\\left(u\\right),\\ 0\\right]",
+    "rangeU": "\\left[1,\\ 6.6\\right]",
+    "rangeV": "\\left[0,\\ 1\\right]",
+    "gridOpacity": "0",
+    "gridWidth": "1",
+    "uSamples": "60",
+    "vSamples": "2",
+    "gridU": "0",
+    "gridV": "0"
+   }
+  },
+  "sliderValues": {
+   "s01": 2.484375
+  }
+ }
+}
