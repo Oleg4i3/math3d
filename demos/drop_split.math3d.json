@@ -1,0 +1,121 @@
+{
+ "format": "math3d-scene",
+ "version": 1,
+ "dehydrated": {
+  "metadata": {
+   "title": "A drop that divides into two (slider d)",
+   "versionAtCreation": "1.3.0"
+  },
+  "sortableTree": {
+   "root": [
+    "mainFolder"
+   ],
+   "mainFolder": [
+    "s_d",
+    "v_zm",
+    "f_s",
+    "f_r",
+    "f_S",
+    "drop",
+    "c0",
+    "c1"
+   ]
+  },
+  "mathGraphics": {
+   "drop": {
+    "type": "PARAMETRIC_SURFACE",
+    "description": "The drop (Cassini oval turned around the vertical axis)",
+    "color": "#38bdf8",
+    "opacity": "0.75",
+    "expr": "_f(u,v)=Sf\\left(u,v\\right)",
+    "rangeU": "\\left[-\\pi,\\ \\pi\\right]",
+    "rangeV": "\\left[-\\frac{\\pi}{2},\\ \\frac{\\pi}{2}\\right]",
+    "uSamples": "48",
+    "vSamples": "120",
+    "gridU": "12",
+    "gridV": "0"
+   },
+   "c0": {
+    "type": "POINT",
+    "description": "A centre of the drop (the two centres move apart)",
+    "color": "#ef4444",
+    "size": "12",
+    "coords": "\\left[0,\\ 0,\\ d\\right]"
+   },
+   "c1": {
+    "type": "POINT",
+    "description": "A centre of the drop (the two centres move apart)",
+    "color": "#ef4444",
+    "size": "12",
+    "coords": "\\left[0,\\ 0,\\ -d\\right]"
+   },
+   "camera": {
+    "type": "CAMERA",
+    "computedPosition": "\\left[-2,\\ -4.6,\\ 1.8\\right]",
+    "computedLookAt": "\\left[0,\\ 0,\\ 0\\right]",
+    "useComputed": true
+   },
+   "axis-x": {
+    "type": "AXIS",
+    "visible": false
+   },
+   "axis-y": {
+    "type": "AXIS",
+    "visible": false
+   },
+   "axis-z": {
+    "type": "AXIS",
+    "visible": false
+   },
+   "grid-xy": {
+    "type": "GRID",
+    "visible": false
+   }
+  },
+  "folders": {
+   "mainFolder": {
+    "description": "Two centres move apart (red points). The surface where the product of the distances to them equals 1 is one drop, then a drop with a neck, then two drops."
+   }
+  },
+  "mathSymbols": {
+   "s_d": {
+    "type": "VARIABLE_SLIDER",
+    "name": "d",
+    "min": "0",
+    "max": "1.6",
+    "description": "Distance between the two centres: 0 is one round drop, 1 is the moment of splitting, more: two drops",
+    "isAnimating": true,
+    "speedMultiplier": 0.25,
+    "endDelay": 1,
+    "pingPong": true
+   },
+   "v_zm": {
+    "type": "VARIABLE",
+    "name": "zm",
+    "value": "\\sqrt{d^{2}+1}",
+    "description": "Half-height of the drop"
+   },
+   "f_s": {
+    "type": "VARIABLE",
+    "name": "ss\\left(z\\right)",
+    "value": "\\sqrt{1+4\\cdot d^{2}\\cdot z^{2}}-z^{2}-d^{2}",
+    "description": "Squared radius of the drop at the height z: the product of the distances to the two centres (0,0,d), (0,0,-d) equals 1"
+   },
+   "f_r": {
+    "type": "VARIABLE",
+    "name": "rr\\left(z\\right)",
+    "value": "if\\left(ss\\left(z\\right)\\geq 0,\\ \\sqrt{ss\\left(z\\right)},\\ NaN\\right)",
+    "description": "Radius of the drop (no surface where the squared radius is negative: the gap between the drops)"
+   },
+   "f_S": {
+    "type": "VARIABLE",
+    "name": "Sf\\left(u,v\\right)",
+    "value": "\\matrixcol{rr\\left(zm\\cdot \\sin\\left(v\\right)\\right)\\cdot \\cos\\left(u\\right)}{rr\\left(zm\\cdot \\sin\\left(v\\right)\\right)\\cdot \\sin\\left(u\\right)}{zm\\cdot \\sin\\left(v\\right)}",
+    "description": "Surface of revolution: u is the angle around the axis, v sets the height"
+   }
+  },
+  "sliderValues": {
+   "s_d": 0
+  }
+ }
+}

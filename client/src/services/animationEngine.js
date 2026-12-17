@@ -35,7 +35,8 @@ const notify = (id, value) => {
 function buildPlan(state) {
   const { mathSymbols, mathGraphics, sliderValues } = state
 
-  const symbols = {}
+  // same index base as the main scope: x_{k}, M_{i,j} are compiled to sub_(..., _ib, ...)
+  const symbols = { _ib: `_ib=${(state.metadata && state.metadata.indexBase) || 0}` }
   const seen = new Set()
   const animated = [] // [id, name]
   Object.keys(mathSymbols).forEach(id => {
@@ -47,6 +48,8 @@ function buildPlan(state) {
     else if (value === null && type === 'VARIABLE_SLIDER') {
       expr = `${lhs}=${sliderValues[id]}`
     }
+    // x_k=[...] declares the array x (same rule as the main scope)
+    expr = expr.replace(/^([a-zA-Z]+)_(\{[a-zA-Z]\}|[a-zA-Z])(?==\s*(\\left\[|\[|\\matrix))/, '$1')
     let name
     try { name = parser.parse(expr).name }
     catch (err) { return }

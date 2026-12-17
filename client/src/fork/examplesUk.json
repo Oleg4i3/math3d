@@ -290,5 +290,19 @@
  "Edge v = -pi, point 4 of 5, same colour as above": "Край v = -pi, точка 4 з 5, той самий колір, що й вище",
  "Edge v = pi, point 5 of 5": "Край v = pi, точка 5 з 5",
  "Edge v = -pi, point 5 of 5, same colour as above": "Край v = -pi, точка 5 з 5, той самий колір, що й вище",
- "Same as Mt but never exactly the identity: for the identity every direction is singular, and the axes would jump when t leaves 0": "Те саме, що Mt, але ніколи не тотожна: для тотожної матриці будь-який напрям сингулярний, і осі стрибали б, коли t залишає 0"
+ "Same as Mt but never exactly the identity: for the identity every direction is singular, and the axes would jump when t leaves 0": "Те саме, що Mt, але ніколи не тотожна: для тотожної матриці будь-який напрям сингулярний, і осі стрибали б, коли t залишає 0",
+ "Switch: 1 shows a cube and a cylinder transformed by the same matrix": "Перемикач: 1 показує куб і циліндр, перетворені тією самою матрицею",
+ "Face x+ of the cube [-0.8, 0.8]^3 after the map": "Грань x+ куба [-0.8, 0.8]^3 після відображення",
+ "Face x- of the cube [-0.8, 0.8]^3 after the map": "Грань x- куба [-0.8, 0.8]^3 після відображення",
+ "Face y+ of the cube [-0.8, 0.8]^3 after the map": "Грань y+ куба [-0.8, 0.8]^3 після відображення",
+ "Face y- of the cube [-0.8, 0.8]^3 after the map": "Грань y- куба [-0.8, 0.8]^3 після відображення",
+ "Face z+ of the cube [-0.8, 0.8]^3 after the map": "Грань z+ куба [-0.8, 0.8]^3 після відображення",
+ "Face z- of the cube [-0.8, 0.8]^3 after the map": "Грань z- куба [-0.8, 0.8]^3 після відображення",
+ "Side of the cylinder (radius 0.6, height from -1 to 1) after the map": "Бічна поверхня циліндра (радіус 0.6, висота від -1 до 1) після відображення",
+ "Cap + of the cylinder after the map": "Основа + циліндра після відображення",
+ "Cap - of the cylinder after the map": "Основа - циліндра після відображення",
+ "Switch: 1 shows a cube transformed by the same matrix": "Перемикач: 1 показує куб, перетворений тією самою матрицею",
+ "Switch: 1 shows a cylinder transformed by the same matrix": "Перемикач: 1 показує циліндр, перетворений тією самою матрицею",
+ "Switch: on shows a cube transformed by the same matrix": "Перемикач: увімкнено показує куб, перетворений тією самою матрицею",
+ "Switch: on shows a cylinder transformed by the same matrix": "Перемикач: увімкнено показує циліндр, перетворений тією самою матрицею"
 }

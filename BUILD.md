@@ -154,3 +154,11 @@ MathBoxComponents.js: (1) syncClipped (обрезка поверхности с 
 - Matrix UI fix (template.html CSS): `.mq-mtx-grid` uses `max-content` columns, so the closing bracket no longer lands in the middle of a long formula.
 - Ukrainian texts of the torus / Klein / linear scenes added to `fork/examplesUk.json`.
 - v31.1: at t=0 the matrix is the identity and every direction is singular, so the ellipsoid axes sat on x/y/z and jumped when t left 0. The singular functions now take `Ms` (t clamped to >= 0.003), which gives the limit axes (eigenvectors of the symmetric part of M-I).
+- v31.2: fix in `services/animationEngine.js` `buildPlan`: the per-frame scope now defines `_ib` (index base from the scene metadata) and treats `x_k=[...]`/`\matrix` declarations like the main scope. Before, the animated frame evaluated `sgm_{0}`, `EV_{0,k}` etc. with the wrong index base / array declaration, so lines and points of the linear-map example did not follow the slider while it was animating (only when moved by hand).
+
+## v33 — drop example, cube/cylinder switch
+- `demos/drop_split.math3d.json` (tools/make_drop.py; not embedded in the Examples list): Cassini ovals rotated about z, r^2 = sqrt(1+4d^2 z^2) - z^2 - d^2, NaN where negative (gap between the two drops). Slider d 0..1.6 (ping-pong).
+- linear_transform: slider `sh` (step 1) switches a cube and a cylinder transformed by Mt (calculatedVisibility `sh>0.5`).
+- v33.2: two switches (kub, cyl) instead of one (sh); each slider needs an entry in sliderValues or the app crashes on load.
+- v33.3: slider property `isToggle` (VariableSlider): shown as an on/off switch (value 0/1). Slider rows have a small "switch" link, toggle rows a "slider" link. linear_transform uses it for kub / cyl.
+- v33.4: the slider is unchanged again (isToggle removed); kub / cyl in linear_transform are the stock BOOLEAN_VARIABLE objects (Add Object > toggle switch), used directly as calculatedVisibility.

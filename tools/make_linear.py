@@ -13,6 +13,8 @@ def add(key, obj): sym[key] = obj; order.append(key)
 cl = lambda P, k: 'cl\\left(%s,%d\\right)' % (P, k)
 add('s_t', slider('t', 0, 1, 'Blend: t = 0 is the identity (a sphere), t = 1 is the matrix M', True, 0.4, delay=1.5, ping_pong=True))
 M = [1.5, 0.9, 0.3, 0, 1, 0.8, 0, 0, 0.5]
+for key, nm, what in (('b_kub', 'kub', 'a cube'), ('b_cyl', 'cyl', 'a cylinder')):
+    add(key, {"type": "BOOLEAN_VARIABLE", "name": nm, "value": False, "description": 'Switch: on shows %s transformed by the same matrix' % what})
 add('v_M', var('Mm', '\\matrix' + ''.join('{%s}' % x for x in M), 'The matrix M (edit the numbers). With complex eigenvalues the eigen lines are hidden'))
 add('v_Mt', var('Mt', '\\left(1-t\\right)\\cdot identity\\left(3\\right)+t\\cdot Mm', 'Current matrix: from the identity to M'))
 add('v_Ms', var('Ms', '\\left(1-\\max\\left(t,\\ 0.003\\right)\\right)\\cdot identity\\left(3\\right)+\\max\\left(t,\\ 0.003\\right)\\cdot Mm', 'Same as Mt but never exactly the identity: for the identity every direction is singular, and the axes would jump when t leaves 0'))
@@ -53,6 +55,21 @@ for k in range(3):
     gfx['sp%d' % k] = {"type": "POINT", "description": "Right singular vector +-v on the sphere: it goes to the end of the ellipsoid axis", "color": SR[k], "size": "11",
                        "coords": "list\\left(\\left(2\\cdot q-1\\right)\\cdot Mt\\cdot %s,\\ q,\\ 2\\right)" % cl('SV', k)}
     ids += ['sl%d' % k, 'sp%d' % k]
+RNG = lambda a, b: "\\left[%s,\\ %s\\right]" % (a, b)
+def face(key, desc, color, e, ru, rv, gu='3', gv='3', sw='kub'):
+    gfx[key] = dict({"type": "PARAMETRIC_SURFACE", "description": desc, "color": color, "opacity": "0.35", "expr": "_f(u,v)=Mt\\cdot \\matrixcol" + e,
+                     "rangeU": ru, "rangeV": rv, "uSamples": "8", "vSamples": "8", "gridU": gu, "gridV": gv, "gridWidth": "1"}, useCalculatedVisibility=True, calculatedVisibility=sw)
+    ids.append(key)
+m1 = RNG("-0.8", "0.8")
+for n, e in (('x+', '{0.8}{u}{v}'), ('x-', '{-0.8}{u}{v}'), ('y+', '{u}{0.8}{v}'), ('y-', '{u}{-0.8}{v}'), ('z+', '{u}{v}{0.8}'), ('z-', '{u}{v}{-0.8}')):
+    face('cube' + n, 'Face %s of the cube [-0.8, 0.8]^3 after the map' % n, '#f97316', e, m1, m1, '4', '4')
+face('cylS', 'Side of the cylinder (radius 0.6, height from -1 to 1) after the map', '#22c55e', '{0.6\\cdot \\cos\\left(u\\right)}{0.6\\cdot \\sin\\left(u\\right)}{v}',
+     RNG("-\\pi", "\\pi"), RNG("-1", "1"), '12', '4', sw='cyl')
+gfx['cylS']['uSamples'] = '40'
+for n, z in (('+', '1'), ('-', '-1')):
+    face('cylC' + n, 'Cap %s of the cylinder after the map' % n, '#22c55e', '{v\\cdot \\cos\\left(u\\right)}{v\\cdot \\sin\\left(u\\right)}{%s}' % z,
+         RNG("-\\pi", "\\pi"), RNG("0", "0.6"), '12', '2', sw='cyl')
+    gfx['cylC' + n]['uSamples'] = '40'
 for a, c in (('x', 'x'), ('y', 'y'), ('z', 'z')):
     gfx['axis-' + a] = {"type": "AXIS", "label": a, "axis": a, "min": "-3", "max": "3", "scale": "1", "color": "#808080", "labelVisible": True, "ticksVisible": False, "size": "2", "width": "1"}
 gfx['camera'] = camera([5.5, -6.5, 4.2], [0, 0, 0.3])
