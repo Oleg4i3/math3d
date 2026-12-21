@@ -1,23 +1,9 @@
-# math3d fork — сборка из исходников
+# math3d (форк): збірка з вихідного коду і список змін
 
-База: ChristopherChudzicki/math3d-react, коммит ead46e6 (2026-11-10, #399).
-Наши правки лежат поверх неё:
+База: ChristopherChudzicki/math3d-react, коміт ead46e6 (2026-11-10, #399).
+Наші правки лежать поверх неї. Результат збірки — один автономний файл `math3d.html`.
 
-| Где | Что |
-|---|---|
-| client/src/components/MathBox/MathBoxComponents.js | ImplicitSurface (marching cubes, сглаживание, цветовые карты, линии сетки) и VectorField (линии поля, стрелки, срез, тепловая карта, автопосев, патч симметрии/утончения) |
-| client/src/containers/MathObjects/MathGraphics/metadata.js | поля настроек для этих двух объектов |
-| client/src/containers/MathObjects/MathGraphics/{ImplicitSurface,VectorField}/ | формы настроек, вкладка Color Map |
-| client/src/containers/MathObjects/MathSymbols/VariableSlider/ | поле step слайдера и шаг кнопками |
-| client/src/fork/matrixPre.js, matrixUI.js | матрицы 3x3 / столбцы, Ctrl+M, «Add slider for ...» |
-| client/src/fork/{Open,Save}JsonButton.js, ExamplesFromFiles.js | JSON-файлы без сервера, примеры |
-| client/src/views/MainView/{Header,Examples}/ | шапка (Matrix/Column/Examples/Open/Save), панель примеров |
-| client/src/index.js | HashRouter (работает с file://), без аналитики |
-| tools/apply_vendor_patches.py | правки node_modules: фабрика WebGL2-рендерера (threestrap), индикатор загрузки, нормали strip (mathbox), кэш select() |
-| tools/template.html | голова страницы: WebGL2-совместимость, диагностика, MathQuill с командами матриц, примеры |
-| tools/build_standalone.py | сборка одного автономного math3d.html |
-
-## Сборка (Node 22)
+## Збірка (Node 22)
 
     cd client
     npm ci --ignore-scripts
@@ -25,140 +11,116 @@
     NODE_PATH=src NODE_OPTIONS=--openssl-legacy-provider CI=false GENERATE_SOURCEMAP=false npx react-scripts build
     python3 ../tools/build_standalone.py ../dist/math3d.html
 
-Лёгкие примеры встроены в tools/template.html как window.__M3D_EXAMPLES (кнопка Examples).
-Если меняете набор примеров, замените этот блок или положите рядом examples.json.
-Тяжёлые и вспомогательные сцены лежат в demos/*.json и открываются через Open JSON
-(demos/electric_charged_cylinder.json открывается ~10 с, это нормально).
+- `apply_vendor_patches.py` можна запускати повторно: уже застосовані правки він пропускає («already patched»).
+- `help.html` лежить поруч із `math3d.html` (посилання Help у шапці).
+- Під час збірки є попередження компілятора (стиль коду з оригіналу) — це нормально.
 
-## Правки декабря 2026 (v2)
+### Приклади
+- Вбудовані приклади (меню **Examples**) записані в `tools/template.html` між `<!--M3D_EXAMPLES_BEGIN-->` і `<!--M3D_EXAMPLES_END-->` як `window.__M3D_EXAMPLES`.
+- Додати або замінити приклад: `python3 tools/embed_examples.py demos/<файл>.json`, потім нова збірка (останні два кроки вище).
+- У `demos/` лежать усі сцени як файли (відкриваються через **Open JSON**); частини з них немає в **Examples** (`drop_split`, `electric_charged_cylinder`, який відкривається близько 10 с).
+- Описи об’єктів у прикладах перекладено в `client/src/fork/examplesUk.json`: ключ — англійський текст, значення — український.
 
-| Где | Что |
+### Генератори сцен
+Сцени `torus_fold`, `klein_bottle`, `linear_transform`, `drop_split` створюють скрипти `tools/make_*.py` на основі `tools/scene_lib.py`:
+
+    python3 tools/make_klein.py demos/klein_bottle.math3d.json
+
+Що треба знати, коли пишеш такі сцени:
+- вирази — це LaTeX (`\left(…\right)`, `\cdot`, `\matrixcol{…}{…}{…}`, `if\left(умова,a,b\right)`, `NaN`); функції користувача — змінні з іменем на кшталт `Sf\left(u,v\right)`;
+- не писати `\mathrm{ім’я}`: ім’я функції йде звичайними літерами;
+- для кожного слайдера в `sliderValues` має бути початкове значення, інакше застосунок падає при відкритті;
+- камера діє лише з `"useComputed": true`;
+- осі й сітку не додавати в дерево об’єктів: вони вже є у стандартному дереві (дубль дає порожній екран);
+- номери в `P_{0,k}` залежать від бази індексів; сцена зберігає її в `metadata.indexBase`.
+
+### Перевірка лінійної алгебри
+`tools/linalg_test/`: `ltest.mjs` рахує функції з `linalg.js`, `cmp.py` порівнює з numpy.
+Набір: 360 матриць (випадкові, вироджені, симетричні, з кратними коренями, дефектні, з комплексними коренями). Розбіжностей немає.
+
+## Де що змінено
+
+| Де | Що |
 |---|---|
-| client/src/fork/prefs.js, GeneralSettings.js, ComputedOutput.js | общие настройки (localStorage): показ вычисленных значений (по умолчанию выкл.), вставка примера при добавлении объектов (по умолчанию вкл.) |
-| client/src/fork/undo.js, store/reducer.js, store/index.js | Undo: кнопка в шапке и Ctrl+Z (снимки сцены, набор текста склеивается) |
-| client/src/fork/collapsed.js, MathObjects/components/{MathObjectUI,DeleteButton}.js | иконка удаления и кнопка сворачивания объекта |
-| client/src/fork/PerspectiveSlider.js, Camera/index.js, MathBoxComponents.js (Camera) | слайдер глубины перспективы (0 = как ортографическая) |
-| MathBoxComponents.js (Axis) | цвет оси красит и тики/подписи, толщина — и тики |
-| utils/mathParsing/{preprocessors/preprocessMathQuill,Parser}.js, fork/matrixUI.js | векторное произведение \times (через оператор %, приоритет умножения) и кнопка Cross × |
-| tools/template.html | диагностика удалена; пример диполя Герца (фаза 0..3) |
+| `client/src/components/MathBox/MathBoxComponents.js` | неявні поверхні (marching cubes, згладжування, колірні карти, лінії сітки), векторні поля, обрізання поверхонь з «дірами», папки-перетворення, підписи, камера, осі |
+| `client/src/containers/MathObjects/MathGraphics/metadata.js`, `{ImplicitSurface,VectorField}/` | налаштування цих об’єктів, вкладка Color Map |
+| `client/src/containers/MathObjects/MathSymbols/VariableSlider/` | поле `step`, налаштування анімації: «Туди й назад» (`pingPong`), «Пауза на кінцях» (`endDelay`) |
+| `client/src/services/animationEngine.js` | покадрова анімація слайдерів поза Redux: крок `step`, пінг-понг, пауза, база індексів `_ib` у покадровому розрахунку |
+| `client/src/utils/mathjs/` | `indexing.js` (індекси, `list`, `if`), `extra.js` (додаткові функції), `linalg.js` (власні та сингулярні значення) |
+| `client/src/utils/mathParsing/preprocessors/preprocessMathQuill.js` | розпізнавання операторів у LaTeX (`abs`, `eigvals` та ін.) |
+| `client/src/fork/` | матриці (`matrixPre.js`, `matrixUI.js`), JSON-файли, Undo, налаштування, мова EN/UA (`i18n.js`, `hints.js`, `words.js`), стартова сцена, прогрес завантаження, сенсорні клавіші |
+| `client/src/views/MainView/` | шапка (Matrices / Examples / Open / Save / Help / UA), панель прикладів |
+| `tools/apply_vendor_patches.py` | правки `node_modules`: WebGL2-фабрика (threestrap), індикатор завантаження, нормалі strip (mathbox), кеш `select()`, швидкий warmup, наконечник стрілки по хорді, освітлення шейдера |
+| `tools/template.html` | голова сторінки: сумісність із WebGL2, MathQuill з командами матриць, стилі матриць, вбудовані приклади |
+| `tools/build_standalone.py` | збирання одного `math3d.html` |
+| `help.html` | довідка (EN/UA) |
 
-## Правки декабря 2026 (v3)
+## Журнал змін
 
-| Где | Что |
-|---|---|
-| MathGraphics/metadata.js (`labeled`), MathBoxComponents.js (Point/Line/Vector/Axis) | подпись объекта того же цвета, что объект; размер подписи — настройка `label size` (по умолчанию 16); у оси размер относится к названию оси, не к тикам |
-| fork/defaultRanges.js, ControllerHeader.js | при выключенном «Fill in an example…» пределы аргументов остаются: декартовы −5..5, u/v/θ/t — [−π, π], r — [0, 5] |
-| fork/autoName.js, MathObjects/MathObjectUI.js, MathSymbols/*/metadata.js, UserControls/ControlsDrawer.js | заголовок переменной/функции/слайдера/переключателя по умолчанию пуст и показывает имя (f(x), V_iso); свой заголовок имеет приоритет; подписи в меню Add Object заданы отдельно |
+### v2–v10: основа форка
+- Загальні налаштування (`localStorage`): показ обчислених значень (вимкнено), вставка прикладу при додаванні об’єктів (ввімкнено).
+- **Undo**: кнопка та `Ctrl+Z`, набір тексту склеюється. Згортання та видалення об’єктів.
+- Слайдер глибини перспективи (0 = ортографічна проєкція).
+- Векторний добуток `×`; колір осі фарбує й тики; підписи мають колір об’єкта, розмір — налаштування `label size`.
+- Діапазони за замовчуванням, коли «Fill in an example» вимкнено (декартові −5..5, кутові [−π, π], r — [0, 5]).
+- Порожній заголовок змінної, функції, слайдера показує ім’я (`fork/autoName.js`).
+- `if()`, індекси (база 0 або 1 у сцені), сітка, обрізана по області визначення (`buildClipped`/`syncClipped`).
+- Правка mathjs у `apply_vendor_patches.py` (п. 5): функції з `rawArgs` (`if`, `sub_`, `at_`, `list`) отримують дочірній scope замість повної копії.
+- Анімація слайдера стартує і при повторному використанні компонента; кнопки клонування; видалення папки з вмістом (одним кроком Undo).
+- Видимість папки (око) і перетворення папки `p' = M·p + S` (`fork/folderTransform.js`).
+- Стартова сцена «шматок сиру» та вікно «Do not show this example again».
+- Нові кольори для нових графіків (`fork/nextColor.js`); `isPanEnabled` за замовчуванням увімкнено.
+- Наконечник стрілки йде по хорді кривої (`apply_vendor_patches.py`, п. 7).
 
-## v4
-if(), индексы (utils/mathjs/indexing.js, настройка 0/1 в сцене), обрезанная по области определения сетка (buildClipped/syncClipped), jQuery встроен в template.html.
+### v11–v21: приклади та дрібні поліпшення
+- Анімація йде за `step`; Line приймає масив відрізків `[[p,q],[r,s],…]` (`list([p, q_k], k, n)`).
+- Миша в стартовому сирі (папки Mouse tail / Mouse head), конус на кінці хвоста, голова виходить із бічної грані.
+- Старт із порожнього проєкту, демо завантажується за кнопкою.
+- Соленоїд: квадратура з 6 вузлів, потім повернено оригінальну 4-вузлову модель; лінії поля стартують усередині обмотки (`seedPlane`).
+- Панель клавіш для сенсорних екранів (`fork/touchKeys.js`).
+- `abs` при вводі перетворюється на `|…|`.
 
-## v6
-Примеры: индексы с 0, движущиеся заряды через list(expr,k,n). Новые функции at_/list в indexing.js.
+### v22–v25: функції, довідка, мова
+- Нові функції (`utils/mathjs/extra.js`): `ln logb root range identity heaviside cases and/or/not`, орти, арк-функції; виправлено `max`, `min`.
+- `help.html` (EN/UA), посилання Help у шапці.
+- Мова інтерфейсу EN/UA (`fork/i18n.js`), меню Matrices; переклад налаштувань, камери, колірної карти, підказки (`fork/hints.js`); прибрано плашку Unstable.
+- Переклад описів у прикладах (`fork/examplesUk.json`); стрілки на осях (налаштування `arrow`, вимкнено).
 
-## Правки декабря 2026 (v7)
+### v26: швидкий старт демо
+Демо (сир і миша) завантажувалося дуже довго: 109 шейдерних програм, розрахунок сітки ×15. У `MathBoxComponents.js`:
+1. `syncClipped` (обрізання поверхні з «дірами») викликався після кожного обробника властивостей, тобто близько 15 разів поспіль, і щоразу заново рахував усю сітку через mathjs. Тепер важка частина виконується лише при зміні властивостей, від яких вона залежить (`clipKey`), значення вершин кешуються.
+2. Лінії сітки `gridU`/`gridV` і вузли обрізання створюються лише за потреби. Раніше кожна поверхня мала по 5 об’єктів, і mathbox на warmup компілював шейдер для кожного, навіть прихованого.
 
-| Где | Что |
-|---|---|
-| tools/apply_vendor_patches.py (п. 5) | mathjs FunctionNode: функции с rawArgs (if, sub_, at_, list) внутри пользовательских функций получали полную копию scope на каждый вызов; теперь дочерний scope через Object.create |
-| client/src/utils/mathjs/indexing.js | кэш compile() узлов, if() считает условие один раз, list() работает с дочерним scope |
-| VariableSlider/components/AnimationControls.js, services/animationEngine.js | анимация слайдера стартует и при повторном использовании компонента (одинаковый id в соседних сценах); метод isRunning |
-| client/src/fork/cloneDelete.js, containers/MathObjects/{MathObjectUI,components/MathObjectUI,components/DeleteButton}.js | кнопки «клонировать объект/папку» и глаз у папки; удаление папки с содержимым (подтверждение, один шаг Undo, уведомление с Undo); имена клонов переменных получают суффикс a_{2} |
-| client/src/fork/folderVisibility.js, containers/MathBoxScene/index.js, Folder/metadata.js | свойство папки hidden: графика скрытой папки рисуется невидимой, собственные флаги visible объектов не трогаются |
-| client/src/fork/{startScene,StartExampleModal,prefs,GeneralSettings}.js, store/index.js, views/MainView/index.js | стартовая сцена «кусочек сыра» и окно «Do not show this example again» (флаг hideStartExample в localStorage, возвращается в Settings) |
-| tools/template.html | пример «Planet and satellite»: период M = 2π; пример «заряженный цилиндр» убран из встроенных (demos/) |
-| demos/ | cheese.math3d.json (стартовая сцена), electric_charged_cylinder.json (тяжёлый пример) |
+Результат: 109 → 51 програма, завантаження 6,9 с → 2,5 с (програмний GL), результат піксель-в-піксель той самий.
 
-Известное: у активного объекта с длинной формулой шапка расширяется, и кнопки в углу сдвигаются
-в момент нажатия, поэтому первый клик по ним у такого объекта может не сработать (так же у «Удалить»).
-Тесты: 8 падающих тестов (7 файлов) были и в v6 (импорт three в jest, один тест постпроцессоров).
+### v27: відсотки на кнопці «Так»
+Сцена завантажується порціями (по одному об’єкту), між порціями йде перемальовування (`fork/StartExampleModal.js`). Найдовше блокування потоку близько 0,15 с замість кількох секунд.
 
-## v8
-Быстрый старт: mathbox warmup 2 → 64, inspect выключен (tools/apply_vendor_patches.py, п. 6). Кольца на заставке скрыты (tools/template.html).
+### v28: освітлення
+`apply_vendor_patches.py`, п. 8 (`mesh.fragment.shaded`): до єдиного світла додано слабку підсвітку від камери, фон піднято з 5% до 20%. Раніше поверхні, відвернуті від світла (миша, зрізи сиру), ставали майже чорними. Зачіпає всі затінені поверхні.
 
-## v9
-Папка: поля M (3×3) и t, все её графики преобразуются как p' = M p + t (fork/folderTransform.js, FolderTransform.js, FolderGroup в MathBoxComponents.js, animationEngine.js). Стартовый сыр вращается: слайдер a, матрица R.
+### v29–v30: тор, пляшка Клейна, пауза та «туди й назад»
+- Налаштування анімації слайдера (випливне вікно біля кнопки відтворення): «Туди й назад» (`pingPong`) і «Пауза на кінцях, с» (`endDelay`, за замовчуванням 0). Рух слайдера рукою скасовує паузу. Рушій: `services/animationEngine.js`, інтерфейс: `VariableSlider/components/AnimationControls.js`.
+- Приклад `torus_fold` (`tools/make_torus.py`): квадрат згортається в трубку (t 0…1), потім вигинається в тор (t 1…2). Склеєні краї позначено точками: великі — край `v = π`, малі — `v = −π`.
+- Приклад `klein_bottle` (`tools/make_klein.py`): класична пляшка «шийка крізь стінку» (t 0…3). Графік складання підібрано поетапно: нахил перерізу, вигин осі й прохід крізь стінку йдуть у різний час. Лінійний графік давав майже плоску форму при t≈1,5…1,6: переріз повертався навколо осі, яка не встигала повернутися слідом. Мінімальна площа елемента поверхні — близько 0,12 від нормальної; помітне звуження залишається біля t≈2,2.
+- Складання не ізометричне: склеєні сторони при цьому розтягуються.
+- Виправлення стилів матриці в `tools/template.html`: `.mq-mtx-grid` отримала стовпці `max-content`. Раніше сітка стискалася до ширини вікна, а закрита дужка опинялася посеред довгої формули.
 
-## v10
-Пустая сцена действительно пустая; новые графики получают разные цвета (fork/nextColor.js), подсказка на кружке цвета; isPanEnabled по умолчанию true; поле сдвига папки называется S, в демо S=[-3,-2,-1]; курсор в полях M/S не прыгает; наконечник стрелки идёт по хорде кривой (apply_vendor_patches.py, п. 7).
+### v31: власні та сингулярні значення, лінійне відображення
+- `client/src/utils/mathjs/linalg.js` (чистий JS, без залежностей): `eigvals`, `eigvalsim`, `eigvecs`, `svdvals`, `svdU`, `svdV` для матриць 3×3 (SVD також для 2×2 і 4×4). Зареєстровано в `extra.js`, імена операторів — у `preprocessMathQuill.js` і `MathInput.js` (`autoOperatorNames`), опис — у `help.html`.
+- Порядок: власні значення за спаданням модуля; пара комплексних значень дає стовпці NaN в `eigvecs` (так само відсутні вектори дефектної матриці); сингулярні числа за спаданням; знак: найбільша компонента кожного власного вектора та правого сингулярного вектора додатна.
+- Метод: власні значення — з характеристичного кубічного рівняння з поліруванням Ньютона, вектори — з ядра `M − λI` через SVD (однобічний метод Якобі).
+- Приклад `linear_transform` (`tools/make_linear.py`): одинична сфера → еліпсоїд; слайдер `t` переводить тотожну матрицю в `M` (туди й назад). Теплі лінії — власні прямі, холодні товсті — осі еліпсоїда (сингулярні вектори). Матриця `Mm` редагується; для комплексних власних значень відповідні прямі приховані (видимість `andf(abs(lamI_{k})<0.000001, abs(EV_{0,k})>=0)`).
+- Виправлення: при `t=0` матриця одинична, і будь-який напрям сингулярний, тому осі стояли на x/y/z і стрибали, щойно `t` виходило з 0. Тепер сингулярні функції беруть `Ms` (`t` обмежено знизу значенням 0,003): це дає граничні осі.
+- Виправлення в `animationEngine.js` (`buildPlan`): покадровий scope тепер визначає `_ib` (базу індексів зі сцени) і читає оголошення масивів і матриць як основний scope. Раніше `sgm_{0}`, `EV_{0,k}` у кадрах анімації рахувалися з хибним індексом, і лінії та точки не йшли за слайдером, поки він крутився сам (лише при русі рукою).
+- Українські тексти прикладів додано в `fork/examplesUk.json`.
 
-## v11
-Анимация слайдера идёт по шагу step; Line принимает массив отрезков [[p,q],[r,s],...] (например list([p, q_k], k, n)). Демо demos/mouse.math3d.json.
+### v33: крапля, куб і циліндр
+- `demos/drop_split.math3d.json` (`tools/make_drop.py`, у **Examples** не вбудовано): овали Кассіні, обертані навколо вертикальної осі, `r² = sqrt(1 + 4d²z²) − z² − d²`; де значення від’ємне, повертається NaN (проміжок між двома краплями). Слайдер `d` 0…1,6 (туди й назад): одна крапля, перетяжка, дотик при `d=1`, дві краплі.
+- У `linear_transform` куб (±0,8) і циліндр (радіус 0,6, висота −1…1), перетворені тією самою матрицею, вмикаються двома штатними перемикачами `kub` і `cyl` (об’єкт «toggle switch» з **Add Object**, тип `BOOLEAN_VARIABLE`). Ім’я перемикача безпосередньо задає обчислювану видимість граней.
 
-## v12
-Мышь встроена в стартовый сыр: папки Mouse tail / Mouse head, сдвиг R·смещение + S.
-
-## v13
-Голова мыши торчит из боковой грани сыра.
-
-## v14
-На конце хвоста мыши длинный конус (объект Tail tip).
-
-## v15
-Tail tip: shaded выключен.
-
-## v16
-README переписан: только отличия форка.
-
-## v17
-README: украинская часть вместо русской.
-
-## v18
-Старт с пустого проекта, демо загружается по кнопке; до загрузки кода видна надпись Loading.
-
-## v19
-Соленоид: квадратура из 6 узлов вместо 4 (убрана ложная петля поля). На линиях поля только конусы. Длинное название не выталкивает меню. Панель клавиш для сенсорных экранов (fork/touchKeys.js). Длинные формулы ограничены шириной экрана и сворачиваются по клику на сцену.
-
-## v20
-Соленоид: возвращена исходная 4-точечная модель; линии стартуют только внутри обмотки (seedPlane [ось, смещение, радиус]).
-
-## v21
-abs при вводе превращается в |…|; |x| вычисляется (число: модуль, вектор: длина).
-
-## v22
-Новые функции (utils/mathjs/extra.js): ln logb root range identity heaviside cases and/or/not, орты, arc-функции; починены max, min. help.html (EN/UA), ссылка Help в шапке.
-
-## v23
-Язык интерфейса EN/UA (fork/i18n.js, кнопка в шапке, при переключении сцена сохраняется). Матричные инструменты собраны в меню Matrices.
-
-## v24
-Перевод настроек, камеры, цветовой карты, названий объектов; подсказки к настройкам (fork/hints.js); прокрутка окна настроек; убрана плашка Unstable; раздел справки о векторном поле.
-
-## v25
-Описания объектов в примерах переведены (fork/examplesUk.json); две строки в Settings; стрелки на осях (настройка arrow у оси, выключена по умолчанию).
-
-## v26
-Быстрый старт демо (сыр+мышь): 109 → 51 шейдерная программа, расчёт сетки ×15 → ×1.
-MathBoxComponents.js: (1) syncClipped (обрезка поверхности с «дырами») вызывался после КАЖДОГО обработчика свойств, т.е. ~15 раз подряд при создании объекта, и каждый раз заново считал всю сетку через mathjs; теперь тяжёлая часть выполняется только при изменении свойств, от которых она зависит (clipKey), значения вершин кэшируются; (2) линии сетки gridU/gridV и узлы обрезки (.clip) создаются только когда нужны (сетка > 0, поверхность действительно с дырами) — раньше у каждой поверхности было по 5 отрисовываемых объектов, и mathbox на warmup компилировал шейдер для каждого, даже для скрытых.
-
-## v27
-Кнопка «Да» на старте показывает процент загрузки демо: сцена грузится порциями (по одному объекту, ~20 шагов) с перерисовкой между ними (fork/StartExampleModal.js). Самая длинная блокировка потока ~0.15 с вместо нескольких секунд; полное время загрузки немного больше (~+1 с в тестовом окружении).
-
-## v28
-Освещение (vendor patch 8, mesh.fragment.shaded): к единственному мировому свету добавлена слабая подсветка от камеры и фон поднят с 5% до 20% — раньше всё, что отвернулось от света (мышь при вращении, срезы сыра), становилось почти чёрным. Затрагивает все затенённые поверхности.
-
-## v29
-Новый пример «Torus and Klein bottle» (Examples): квадрат сворачивается в цилиндр (t 0..1), затем изгибается в тор (kl=0) или бутылку Клейна (kl=1; сечение трубки превращается в «восьмёрку» и поворачивается на пол-оборота). Две склеиваемые стороны отмечены рядами точек (большие — v=π, маленькие — v=−π): у тора внутри и снаружи цвета совпадают, у Клейна — нет. Генератор: tools/make_torus_klein.py. Сцены лежат в demos/; tools/embed_examples.py добавляет сцену в список Examples (tools/template.html).
-
-
-## v30 — slider pause / ping-pong, new torus & classic Klein bottle
-- Slider animation settings (popover next to play): "Back and forth" (`pingPong`) and "Pause at the ends, s" (`endDelay`, default 0). Engine: `services/animationEngine.js`; UI: `VariableSlider/components/AnimationControls.js`.
-- Examples live in `demos/`: `torus_fold.math3d.json` (tools/make_torus.py), `klein_bottle.math3d.json` (classic "neck through the wall", tools/make_klein.py, tuned staged schedule). Use plain `sm\left(..\right)` names in generated LaTeX, not `\mathrm{}`.
-- Re-embed: `python3 tools/embed_examples.py demos/<file>`; then build + `tools/build_standalone.py`.
-
-## v31 — eigen / singular functions, linear-map example
-- `client/src/utils/mathjs/linalg.js` (pure JS, no deps): `eigvals eigvalsim eigvecs svdvals svdU svdV` (3x3; SVD also for 2x2/4x4), registered in `extra.js`, operator names in `preprocessMathQuill.js` and `MathInput.js` (autoOperatorNames), documented in `help.html` (EN/UA).
-  Order: eigenvalues by decreasing modulus; complex pair -> NaN eigenvector columns (also missing vectors of defective matrices); singular values descending; sign: largest component of each eigenvector / right singular vector is positive.
-- Tests against numpy: `tools/linalg_test/` (`ltest.mjs` reads /tmp/claude-0/cases.json written by numpy, `cmp.py` compares; 360 matrices incl. singular, symmetric, repeated, defective, complex: 0 failures).
-- Example `demos/linear_transform.math3d.json` (tools/make_linear.py): sphere -> ellipsoid, slider t blends I into M (ping-pong), warm = eigen lines, cool = singular axes. Scene metadata sets `indexBase: 0` (matrix elements `P_{0,k}`).
-- Matrix UI fix (template.html CSS): `.mq-mtx-grid` uses `max-content` columns, so the closing bracket no longer lands in the middle of a long formula.
-- Ukrainian texts of the torus / Klein / linear scenes added to `fork/examplesUk.json`.
-- v31.1: at t=0 the matrix is the identity and every direction is singular, so the ellipsoid axes sat on x/y/z and jumped when t left 0. The singular functions now take `Ms` (t clamped to >= 0.003), which gives the limit axes (eigenvectors of the symmetric part of M-I).
-- v31.2: fix in `services/animationEngine.js` `buildPlan`: the per-frame scope now defines `_ib` (index base from the scene metadata) and treats `x_k=[...]`/`\matrix` declarations like the main scope. Before, the animated frame evaluated `sgm_{0}`, `EV_{0,k}` etc. with the wrong index base / array declaration, so lines and points of the linear-map example did not follow the slider while it was animating (only when moved by hand).
-
-## v33 — drop example, cube/cylinder switch
-- `demos/drop_split.math3d.json` (tools/make_drop.py; not embedded in the Examples list): Cassini ovals rotated about z, r^2 = sqrt(1+4d^2 z^2) - z^2 - d^2, NaN where negative (gap between the two drops). Slider d 0..1.6 (ping-pong).
-- linear_transform: slider `sh` (step 1) switches a cube and a cylinder transformed by Mt (calculatedVisibility `sh>0.5`).
-- v33.2: two switches (kub, cyl) instead of one (sh); each slider needs an entry in sliderValues or the app crashes on load.
-- v33.3: slider property `isToggle` (VariableSlider): shown as an on/off switch (value 0/1). Slider rows have a small "switch" link, toggle rows a "slider" link. linear_transform uses it for kub / cyl.
-- v33.4: the slider is unchanged again (isToggle removed); kub / cyl in linear_transform are the stock BOOLEAN_VARIABLE objects (Add Object > toggle switch), used directly as calculatedVisibility.
+## Відомі проблеми
+- В активного об’єкта з довгою формулою шапка розширюється, і кнопки в куті зсуваються в момент натискання, тож перший клік по них може не спрацювати (так само для «Видалити»).
+- Клони змінних отримують суфікс (`a` → `a_{2}`); формули зі старими іменами не переписуються.
+- Тести: 8 тестів у 7 файлах падають, як і в оригіналі (jest не вміє імпортувати `three`, один тест постпроцесорів).
+- Складання тора й пляшки Клейна не ізометричне; у пляшки Клейна є помітне звуження форми біля t≈2,2.

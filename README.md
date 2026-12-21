@@ -13,7 +13,9 @@ It builds into **one self-contained `math3d.html`** that opens straight from dis
 - **Indices**: `x[0]`, `x_k`, `M_{i,j}`, counted from 0 or 1 (Settings; saved with the scene).
   A subscript of two or more letters (`V_{iso}`) is part of the name.
 - **`list(expression, k, n)`**: an array of `n` values of the expression.
-- **`if(condition, a, b)`**. Where a surface is undefined, its grid is clipped along the boundary.
+- **`if(condition, a, b)`**. Where a surface is undefined (`NaN`), it is left open and its grid is clipped along the boundary.
+- **Eigenvalues and singular values** of a 3×3 matrix: `eigvals`, `eigvalsim`, `eigvecs`, `svdvals`, `svdU`, `svdV`
+  (checked against numpy; see `help.html`). Also `ln`, `logb`, `root`, `range`, `identity`, `cases`, `heaviside`, arc functions.
 
 ### Objects
 - **Implicit surfaces** (marching cubes, smoothing, color maps, grid lines).
@@ -32,9 +34,13 @@ It builds into **one self-contained `math3d.html`** that opens straight from dis
 
 ### Interface
 - Sliders have a `step` field, respected by the buttons and the animation.
+- **Animation settings** of a slider: *Back and forth* (min→max→min) and *Pause at the ends* (0 by default).
 - **Undo** (button and `Ctrl+Z`), collapsible objects, computed values of variables (optional).
 - Perspective depth slider; panning is on by default.
-- Scenes are files: **Open JSON** / **Save JSON**; built-in **Examples**.
+- Scenes are files: **Open JSON** / **Save JSON**; built-in **Examples**, including a square folding into a torus and a Klein bottle
+  and a 3×3 linear map with its eigenvectors and singular vectors.
+- The matrix in a formula keeps its closing bracket at the end of a long formula; faster loading of the start demo (with a percentage on the button);
+  softer lighting, so surfaces turned away from the light are not black.
 - On touch screens a key bar (cursor, select, delete, copy, paste) helps to edit formulas.
 - English or Ukrainian interface (**UA** / **EN** button).
 - Works offline, no analytics.
@@ -47,8 +53,8 @@ It builds into **one self-contained `math3d.html`** that opens straight from dis
 | `help.html` | help, English and Ukrainian (keep it next to `math3d.html`) |
 | `client/` | sources (React) |
 | `tools/` | page template, dependency patches, standalone builder |
-| `demos/` | scenes as JSON, open them with **Open JSON** |
-| `BUILD.md` | build notes and change log (Russian) |
+| `demos/` | scenes as JSON, open them with **Open JSON** (also `drop_split`, a drop that divides into two, which is not in **Examples**) |
+| `BUILD.md` | build notes and change log (Ukrainian) |
 
 ## Build (Node 22)
 
@@ -57,6 +63,9 @@ It builds into **one self-contained `math3d.html`** that opens straight from dis
     python3 ../tools/apply_vendor_patches.py
     NODE_PATH=src NODE_OPTIONS=--openssl-legacy-provider CI=false GENERATE_SOURCEMAP=false npx react-scripts build
     python3 ../tools/build_standalone.py ../dist/math3d.html
+
+Scene generators are in `tools/make_*.py`; `tools/embed_examples.py demos/<file>` adds a scene to **Examples**.
+Checks of the linear algebra functions: `tools/linalg_test/`.
 
 ## Known issues
 
@@ -81,7 +90,9 @@ License: that of the upstream project.
 - **Індекси**: `x[0]`, `x_k`, `M_{i,j}`, з 0 або з 1 (Settings; зберігається в сцені).
   Індекс із двох і більше літер (`V_{iso}`) вважається частиною назви.
 - **`list(вираз, k, n)`**: масив із `n` значень виразу.
-- **`if(умова, a, b)`**. Де поверхня не визначена, сітка обрізається по межі.
+- **`if(умова, a, b)`**. Де поверхня не визначена (`NaN`), вона лишається відкритою, а сітка обрізається по межі.
+- **Власні та сингулярні значення** матриці 3×3: `eigvals`, `eigvalsim`, `eigvecs`, `svdvals`, `svdU`, `svdV`
+  (звірено з numpy; див. `help.html`). Також `ln`, `logb`, `root`, `range`, `identity`, `cases`, `heaviside`, арк-функції.
 
 ### Об’єкти
 - **Неявно задані поверхні** (marching cubes, згладжування, колірні карти, лінії сітки).
@@ -100,14 +111,19 @@ License: that of the upstream project.
 
 ### Інтерфейс
 - Слайдери мають поле `step`, його враховують кнопки та анімація.
+- **Налаштування анімації** слайдера: *Туди й назад* (min→max→min) і *Пауза на кінцях* (за замовчуванням 0).
 - **Undo** (кнопка та `Ctrl+Z`), згортання об’єктів, обчислені значення змінних (за бажанням).
 - Слайдер глибини перспективи; панорамування ввімкнене за замовчуванням.
-- Сцени зберігаються у файлах: **Open JSON** / **Save JSON**; є вбудовані **Examples**.
+- Сцени зберігаються у файлах: **Open JSON** / **Save JSON**; є вбудовані **Examples**, зокрема квадрат, що згортається в тор і пляшку Клейна,
+  та лінійне відображення 3×3 з власними й сингулярними векторами.
+- Закрита дужка матриці стоїть наприкінці довгої формули; швидший старт демо (з відсотками на кнопці);
+  м’якше освітлення, тож поверхні, відвернуті від світла, не чорні.
 - На сенсорних екранах є панель клавіш для редагування формул (курсор, виділення, видалення, копіювання, вставка).
 - Інтерфейс англійською або українською (кнопка **UA** / **EN**).
 - Працює без мережі, без аналітики.
 
 ## Файли, збірка, відомі проблеми
 
-`math3d.html` — готова збірка, `client/` — вихідний код, `tools/` — шаблон і збирач, `demos/` — сцени,
-`BUILD.md` — список змін (російською). Команди збірки та відомі проблеми — в англійській частині вище.
+`math3d.html` — готова збірка, `help.html` — довідка, `client/` — вихідний код, `tools/` — шаблон, збирач і генератори сцен (`make_*.py`),
+`demos/` — сцени (є й `drop_split` — крапля, що ділиться на дві, її немає в **Examples**), `BUILD.md` — нотатки зі збірки та список змін (українською).
+Команди збірки та відомі проблеми — в англійській частині вище.
