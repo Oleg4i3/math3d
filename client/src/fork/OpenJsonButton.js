@@ -5,6 +5,7 @@ import { Icon, message } from 'antd'
 import { connect } from 'react-redux'
 import { loadDehydratedState } from 'store/actions'
 import { setLastSavedState } from 'services/lastSavedState/actions'
+import { loadProgressively } from 'fork/progressiveLoad'
 
 class OpenJsonButton extends PureComponent {
   input = null
@@ -19,8 +20,7 @@ class OpenJsonButton extends PureComponent {
         const parsed = JSON.parse(reader.result)
         const state = parsed && parsed.dehydrated ? parsed.dehydrated : parsed
         if (!state || typeof state !== 'object') throw new Error('not a scene object')
-        this.props.loadDehydratedState(state)
-        this.props.setLastSavedState()
+        loadProgressively(state).catch((err) => message.error(`Cannot open scene: ${err.message}`))
       } catch (err) {
         message.error(`Cannot open scene: ${err.message}`)
       }

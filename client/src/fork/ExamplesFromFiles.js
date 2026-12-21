@@ -6,6 +6,7 @@ import { connect } from 'react-redux'
 import { loadDehydratedState } from 'store/actions'
 import { setLastSavedState } from 'services/lastSavedState/actions'
 import { closeDrawer } from 'containers/Drawer/actions'
+import { loadProgressively } from 'fork/progressiveLoad'
 
 function ExamplesFromFiles(props) {
   const [list, setList] = useState(window.__M3D_EXAMPLES || [])
@@ -41,9 +42,8 @@ function ExamplesFromFiles(props) {
     try {
       const state = tScene(sc && sc.dehydrated ? sc.dehydrated : sc)
       if (!state || typeof state !== 'object') throw new Error('not a scene object')
-      props.loadDehydratedState(state)
-      props.setLastSavedState()
       props.closeDrawer('examples')
+      loadProgressively(state).catch((er) => message.error(`Cannot open example: ${er.message}`))
     } catch (er) {
       message.error(`Cannot open example: ${er.message}`)
     }
