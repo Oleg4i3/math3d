@@ -39,6 +39,7 @@ It builds into **one self-contained `math3d.html`** that opens straight from dis
 - Perspective depth slider; panning is on by default.
 - Scenes are files: **Open JSON** / **Save JSON**; built-in **Examples**, including a square folding into a torus and a Klein bottle
   and a 3×3 linear map with its eigenvectors and singular vectors.
+- Big scenes (**Examples**, **Open JSON**) load in portions with a percentage indicator instead of freezing the page.
 - The matrix in a formula keeps its closing bracket at the end of a long formula; faster loading of the start demo (with a percentage on the button);
   softer lighting, so surfaces turned away from the light are not black.
 - On touch screens a key bar (cursor, select, delete, copy, paste) helps to edit formulas.
@@ -116,6 +117,7 @@ License: that of the upstream project.
 - Слайдер глибини перспективи; панорамування ввімкнене за замовчуванням.
 - Сцени зберігаються у файлах: **Open JSON** / **Save JSON**; є вбудовані **Examples**, зокрема квадрат, що згортається в тор і пляшку Клейна,
   та лінійне відображення 3×3 з власними й сингулярними векторами.
+- Великі сцени (**Examples**, **Open JSON**) завантажуються порціями з відсотками, а не «підвішують» сторінку.
 - Закрита дужка матриці стоїть наприкінці довгої формули; швидший старт демо (з відсотками на кнопці);
   м’якше освітлення, тож поверхні, відвернуті від світла, не чорні.
 - На сенсорних екранах є панель клавіш для редагування формул (курсор, виділення, видалення, копіювання, вставка).
